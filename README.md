@@ -16,6 +16,11 @@ npm run preview    # serves out/
   MoonToolX's `moon_de440.bin`. Without the file or after that date the page shows a fixed, dated reading.
 * **Below a domain root** (for example a GitHub project page): `BASE_PATH=/mysite npm run build`.
 
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/publish.yml`). In the
+repository, **Settings > Pages > Source** must be set to **GitHub Actions**.
+
 ## Scroll effects and galleries
 
 - `src/components/Particles.tsx` forms pictures and line drawings from a particle cloud (canvas) as they scroll into view.

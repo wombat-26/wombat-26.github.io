@@ -1,0 +1,45 @@
+'use client';
+
+import {Link} from '@astryxdesign/core/Link';
+import {Table} from '@astryxdesign/core/Table';
+import type {Copy} from './copy';
+
+type Project = Copy['index']['rows'][number];
+
+export function ProjectTable({t, newTab}: {t: Copy['index']; newTab: string}) {
+  return (
+    <div className="projects">
+      <Table<Project>
+        data={t.rows}
+        idKey="id"
+        density="spacious"
+        columns={[
+          {key: 'name', header: t.cols.name, renderCell: p => <Link href={`#${p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
+          {key: 'what', header: t.cols.what},
+          {key: 'on', header: t.cols.on},
+          {key: 'since', header: t.cols.since, renderCell: p => <span className="num">{p.since}</span>},
+          {
+            key: 'get',
+            header: t.cols.get,
+            renderCell: p => (p.href ? <Link href={p.href} isExternalLink newTabLabel={newTab} hasUnderline>{p.get}</Link> : p.get),
+          },
+        ]}
+      />
+    </div>
+  );
+}
+
+export function ClassTable({t}: {t: Copy['burst']}) {
+  return (
+    <div className="classes"><Table
+      data={t.rows}
+      idKey="id"
+      density="spacious"
+      columns={[
+        {key: 'kind', header: t.cols.kind},
+        {key: 'score', header: t.cols.score, renderCell: r => <span className="num">{r.score}</span>},
+        {key: 'nice', header: t.cols.nice, align: 'end', renderCell: r => <span className="num">{r.nice}</span>},
+      ]}
+    /></div>
+  );
+}

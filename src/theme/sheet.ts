@@ -1,0 +1,71 @@
+import {defineTheme} from '@astryxdesign/core/theme';
+import {neutralTheme} from '@astryxdesign/theme-neutral';
+
+/** One mode only: a Prussian blue drafting sheet with white line ink. */
+export const colorModes = ['dark'];
+
+// The values live in src/app/globals.css, so each colour is set in one place.
+const paper = 'var(--color-paper)';
+const paper2 = 'var(--color-paper-2)';
+const paper3 = 'var(--color-paper-3)';
+const ink = 'var(--color-ink)';
+const ink2 = 'var(--color-ink-2)';
+const muted = 'var(--color-muted)';
+const rule = 'var(--color-rule)';
+const rule2 = 'var(--color-rule-2)';
+const onInk = 'var(--color-on-ink)';
+
+export const sheetTheme = defineTheme({
+  name: 'sheet',
+  extends: neutralTheme,
+  typography: {
+    scale: {base: 16, ratio: 1.25},
+    body: {family: 'IBM Plex Sans', fallbacks: 'ui-sans-serif, sans-serif'},
+    heading: {family: 'Chakra Petch', fallbacks: 'ui-sans-serif, sans-serif', weight: 'semibold'},
+    code: {family: 'IBM Plex Mono', fallbacks: 'ui-monospace, monospace'},
+  },
+  radius: {base: 0, multiplier: 0},
+  tokens: {
+    '--color-background-body': paper,
+    '--color-background-surface': paper,
+    '--color-background-card': paper3,
+    '--color-background-popover': paper3,
+    '--color-background-muted': paper2,
+    '--color-text-primary': ink,
+    '--color-text-secondary': ink2,
+    '--color-text-accent': ink,
+    '--color-icon-primary': ink,
+    '--color-icon-secondary': muted,
+    '--color-icon-accent': ink,
+    '--color-accent': ink,
+    '--color-accent-muted': rule2,
+    '--color-on-accent': onInk,
+    '--color-border': rule2,
+    '--color-border-emphasized': rule,
+    '--color-border-control': rule,
+    '--color-neutral': paper2,
+    '--color-syntax-background': paper3,
+    '--color-syntax-comment': muted,
+    '--color-syntax-keyword': ink,
+    '--color-syntax-tag': ink,
+    '--color-syntax-attribute': muted,
+    '--color-syntax-string': ink2,
+    '--color-syntax-punctuation': muted,
+    '--color-syntax-operator': muted,
+    '--color-syntax-property': ink,
+    '--color-syntax-function': ink,
+    '--color-syntax-variable': ink,
+    '--color-syntax-constant': ink2,
+    '--color-syntax-number': ink2,
+    '--color-syntax-type': ink,
+  },
+  components: {
+    button: {
+      base: {minHeight: '48px', paddingInline: '24px', fontWeight: '500'},
+      'variant:secondary': {
+        backgroundColor: 'transparent',
+        border: `1px solid ${rule}`,
+      },
+    },
+  },
+});

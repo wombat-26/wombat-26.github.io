@@ -15,3 +15,10 @@ npm run preview    # serves out/
 * **Moon distance:** `src/components/moon.ts` reads `public/data/moon.bin`, a ten year excerpt (until December 2036) of
   MoonToolX's `moon_de440.bin`. Without the file or after that date the page shows a fixed, dated reading.
 * **Below a domain root** (for example a GitHub project page): `BASE_PATH=/mysite npm run build`.
+
+## Scroll effects and galleries
+
+- `src/components/Particles.tsx` forms pictures and line drawings from a particle cloud (canvas) as they scroll into view.
+- Headings and panels appear through a grid of dots, in CSS only (`from-dots` in `src/app/globals.css`). Browsers without scroll-driven animations show them at once.
+- With reduced motion, or without JavaScript, everything is simply there.
+- `src/components/Gallery.tsx` shows the back and forward arrows only when a row is wider than the page.

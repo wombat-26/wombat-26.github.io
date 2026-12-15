@@ -1,8 +1,8 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
-/** One mode only: a Prussian blue drafting sheet with white line ink. */
-export const colorModes = ['dark'];
+/** One mode only: a warm off-white drafting sheet with dark blue line ink. */
+export const colorModes = ['light'];
 
 // The values live in src/app/globals.css, so each colour is set in one place.
 const paper = 'var(--color-paper)';

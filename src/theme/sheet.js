@@ -558,4 +558,4 @@ export const sheetTheme = {
 };
 
 export { themeIcons };
-export const colorModes = ["dark"];
+export const colorModes = ["light"];

@@ -6,7 +6,7 @@ import {sheetTheme} from '@/theme/sheet.js';
 
 export function Providers({children}: {children: ReactNode}) {
   return (
-    <Theme theme={sheetTheme} mode="dark">
+    <Theme theme={sheetTheme} mode="light">
       {children}
     </Theme>
   );

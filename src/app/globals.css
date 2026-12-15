@@ -14,18 +14,16 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
-  --hue: 256;
-  --hue-ink: 242;
-  --color-paper: oklch(38.5% 0.105 var(--hue));
-  --color-paper-2: oklch(34% 0.1 var(--hue));
-  --color-paper-3: oklch(29% 0.09 var(--hue));
-  --color-ink: oklch(97% 0.012 var(--hue-ink));
-  --color-ink-2: oklch(90% 0.025 var(--hue-ink));
-  --color-muted: oklch(80% 0.045 var(--hue-ink));
-  --color-rule: oklch(93% 0.02 var(--hue-ink) / 0.85);
-  --color-rule-2: oklch(93% 0.02 var(--hue-ink) / 0.32);
-  --color-line-soft: oklch(65% 0.075 var(--hue));
-  --color-on-ink: oklch(33% 0.105 var(--hue));
+  --color-paper: #f0eee9;
+  --color-paper-2: oklch(90.5% 0.011 88);
+  --color-paper-3: oklch(86.5% 0.015 88);
+  --color-ink: oklch(27% 0.1 260);
+  --color-ink-2: oklch(34% 0.085 258);
+  --color-muted: oklch(42% 0.07 256);
+  --color-rule: oklch(30% 0.1 260 / 0.85);
+  --color-rule-2: oklch(30% 0.1 260 / 0.26);
+  --color-line-soft: oklch(62% 0.06 256);
+  --color-on-ink: var(--color-paper);
   --color-focus: var(--color-ink);
 
   --font-display: 'Chakra Petch', ui-sans-serif, sans-serif;
@@ -64,7 +62,7 @@ body {
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   background: var(--color-paper);
   -webkit-text-size-adjust: 100%;
 }
@@ -461,17 +459,116 @@ main > .hero {
   height: auto;
 }
 
-.plates {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr);
-  align-items: end;
+/* Galleries: one row that scrolls sideways, with arrows when it is wider than the page */
+
+.gallery-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin-block: calc(-48px - var(--space-md)) var(--space-md); /* In the gap below the heading */
+  visibility: hidden;
+}
+
+.gallery-arrows[data-on] {
+  visibility: visible;
+}
+
+.gallery-arrows button {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.gallery-track {
+  display: flex;
+  align-items: start;
   gap: var(--gap-columns);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track > figure {
+  flex: 0 0 min(var(--shot), 76vw);
+  scroll-snap-align: start;
 }
 
 .phones {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gap-columns);
+  --shot: 336px;
+}
+
+.plates {
+  --shot: 385px;
+}
+
+/* The plate is wider than the screenshots; this width gives it the same height. */
+.plates .gallery-track > :first-child {
+  flex-basis: min(436px, 85vw);
+}
+
+/* Particles: the script draws the cloud and sets --form from 0 to 1 */
+
+.particles {
+  position: relative;
+}
+
+.particles > canvas {
+  position: absolute;
+  inset: -140px;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+}
+
+.particles[data-formed] > canvas {
+  display: block;
+}
+
+.particles[data-formed] :is(.frame, figcaption, .gallery-arrows, [data-hairline]) {
+  opacity: var(--form, 1);
+}
+
+/* Headings and panels come together from a grid of dots while they enter the page. */
+
+@property --dot {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes from-dots {
+  0% {
+    --dot: 1px;
+    opacity: 0.6;
+    mask-image: radial-gradient(circle, black var(--dot), transparent calc(var(--dot) + 0.5px));
+  }
+
+  99% {
+    --dot: 6px;
+    opacity: 1;
+    mask-image: radial-gradient(circle, black var(--dot), transparent calc(var(--dot) + 0.5px));
+  }
+
+  100% {
+    --dot: 6px;
+    opacity: 1;
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :is(.head, .conversion, .facts, .projects) {
+      mask: radial-gradient(circle, black var(--dot), transparent calc(var(--dot) + 0.5px)) 0 0 / 7px 7px;
+      animation: from-dots linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
 }
 
 .aside-row {
@@ -497,10 +594,6 @@ main > .hero {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
   gap: var(--space-2xl);
-}
-
-main > .burst {
-  padding-block-start: 0;
 }
 
 .burst .head {
@@ -537,6 +630,7 @@ main > .burst {
 .footer {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
   gap: var(--space-lg) var(--gap-columns);
   padding-block: var(--space-2xl);
 }
@@ -546,11 +640,6 @@ main > .burst {
   margin: 0;
   color: var(--color-ink-2);
   font-size: var(--text-sm);
-}
-
-.footer p:first-child {
-  color: var(--color-ink);
-  font-size: var(--text-md);
 }
 
 @media (max-width: 60rem) {
@@ -584,17 +673,16 @@ main > .burst {
     margin-block-start: var(--space-2xl);
   }
 
-  .phones {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-xl) var(--space-lg);
-  }
-
   .close .actions {
     justify-content: flex-start;
   }
 }
 
 @media (max-width: 40rem) {
+  .gallery-arrows {
+    margin-block-start: -48px;
+  }
+
   .nav-row {
     flex-wrap: wrap;
     gap: 0 var(--space-lg);
@@ -606,14 +694,6 @@ main > .burst {
     gap: 0 var(--space-lg);
   }
 
-  .plates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-xl) var(--space-lg);
-  }
-
-  .plates > :first-child {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 48rem) {
@@ -692,6 +772,71 @@ main > .burst {
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* Legal pages */
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+}
+
+.footer-legal [aria-current] {
+  text-decoration: none;
+}
+
+.legal > * {
+  max-width: 68ch;
+}
+
+.legal h1 {
+  font-size: var(--text-section);
+}
+
+.legal h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.legal .lead {
+  margin-block: var(--space-lg) 0;
+}
+
+.legal section {
+  margin-block-start: var(--space-xl);
+}
+
+.legal :is(section p, address, ul) {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-ink-2);
+  font-style: normal;
+}
+
+.legal ul {
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+
+.legal a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-date {
+  margin-block-start: var(--space-xl);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
 }
 
 /* German words run longer; one step smaller keeps the second sentence on one line. */

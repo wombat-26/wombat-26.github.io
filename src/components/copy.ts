@@ -195,7 +195,7 @@ const de: typeof en = {
     secondary: 'Quellcode auf GitHub',
   },
   eintracht: {
-    head: 'Was die Eintracht an diesem Tag spielte',
+    head: 'Wie die Eintracht an diesem Tag spielte',
     lead: 'Mehr als 3.500 Spiele seit 1960, Männer und Frauen, nach Kalendertag sortiert.',
     shots: [
       ['match', 'Das Spiel des Tages mit Torschützen'],

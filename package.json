@@ -17,6 +17,7 @@
     "@fontsource/ibm-plex-sans": "5.3.1",
     "@lucasmarkes/hairline": "0.5.1",
     "@stylexjs/stylex": "0.19.2",
+    "jsoncrack-react": "1.0.5",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"

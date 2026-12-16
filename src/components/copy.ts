@@ -11,6 +11,7 @@ export const links = {
   mycologiaSource: 'https://github.com/wombat-26/Mycologia',
   eintrachtStore: 'https://apps.apple.com/de/app/eintrachtheute/id6785388496',
   eintrachtData: 'https://github.com/wombat-26/eintracht-heute-data',
+  eintrachtJson: 'https://raw.githubusercontent.com/wombat-26/eintracht-heute-data/main/data/seed_matches.json',
   github: 'https://github.com/wombat-26',
   linkedin: 'https://www.linkedin.com/in/meckardt26/',
 };
@@ -108,6 +109,23 @@ const en = {
     primary: 'View in the App Store',
     secondary: 'Match data on GitHub',
   },
+  json: {
+    head: 'The data behind the app',
+    lead: 'Each match is one JSON object with teams, score, season and source. JSON Crack draws it as a graph: the large box is the match, and lines lead to one box per goal, with minute and scorer. Choose a day and a match, then drag or zoom.',
+    open: 'Open the match JSON',
+    close: 'Close',
+    note: 'Read-only. Your browser fetches the data from GitHub when you open it. Nothing is written back.',
+    failed: 'GitHub did not deliver the data. Please try again.',
+    day: 'Day',
+    month: 'Month',
+    match: 'Match',
+    all: 'All matches of the day',
+    none: 'No match on this day',
+    graph: 'Match data as a graph',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fit: 'Show everything',
+  },
   burst: {
     head: 'Which process deserves the processor',
     lead: 'BurstManager brings ideas from the Linux scheduler BORE to the Mac, as a CLI tool.',
@@ -128,7 +146,7 @@ const en = {
   },
   colophon: 'Set in Chakra Petch and IBM Plex. Line figures: Hairline by Lucas Marques. Interface: Astryx. Moon image: NASA SVS, LRO. Plates: public domain, via Artvee.',
   legalNav: 'Legal',
-  gallery: {back: 'Back', forward: 'Forward', devices: 'Device', halfOpen: 'The same screen, half open'},
+  gallery: {back: 'Back', forward: 'Forward', devices: 'Device', halfOpen: 'The same screen, unfolded'},
   newTab: '(opens in new tab)',
 };
 
@@ -225,6 +243,23 @@ const de: typeof en = {
     primary: 'Im App Store ansehen',
     secondary: 'Spieldaten auf GitHub',
   },
+  json: {
+    head: 'Die Daten hinter der App',
+    lead: 'Jedes Spiel ist ein JSON-Objekt mit Mannschaften, Ergebnis, Saison und Quelle. JSON Crack zeichnet es als Graph: Der große Kasten ist das Spiel, Linien führen zu je einem Kasten pro Tor mit Minute und Torschütze. Wählen Sie Tag und Spiel, dann ziehen oder zoomen Sie.',
+    open: 'Spiel-JSON öffnen',
+    close: 'Schließen',
+    note: 'Nur lesen. Ihr Browser holt die Daten beim Öffnen von GitHub. Es wird nichts zurückgeschrieben.',
+    failed: 'GitHub hat die Daten nicht geliefert. Bitte versuchen Sie es noch einmal.',
+    day: 'Tag',
+    month: 'Monat',
+    match: 'Spiel',
+    all: 'Alle Spiele des Tages',
+    none: 'Kein Spiel an diesem Tag',
+    graph: 'Spieldaten als Graph',
+    zoomIn: 'Vergrößern',
+    zoomOut: 'Verkleinern',
+    fit: 'Alles zeigen',
+  },
   burst: {
     head: 'Welcher Prozess Vorrang verdient',
     lead: 'BurstManager bringt Ideen aus dem Linux-Scheduler BORE auf den Mac, als CLI-Werkzeug.',
@@ -245,7 +280,7 @@ const de: typeof en = {
   },
   colophon: 'Gesetzt in Chakra Petch und IBM Plex. Strichzeichnungen: Hairline von Lucas Marques. Oberfläche: Astryx. Mondbild: NASA SVS, LRO. Tafeln: gemeinfrei, über Artvee.',
   legalNav: 'Rechtliches',
-  gallery: {back: 'Zurück', forward: 'Weiter', devices: 'Gerät', halfOpen: 'Dieselbe Ansicht, halb aufgeklappt'},
+  gallery: {back: 'Zurück', forward: 'Weiter', devices: 'Gerät', halfOpen: 'Dieselbe Ansicht, aufgeklappt'},
   newTab: '(öffnet in neuem Tab)',
 };
 

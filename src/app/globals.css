@@ -287,12 +287,19 @@ main > .hero {
   border-block-start: 2px solid var(--color-rule);
 }
 
-.projects th:nth-child(2) {
-  width: 36%;
+/* Columns as wide as their content, instead of Astryx's equal shares (set inline, hence !important). */
+.projects table {
+  min-width: 0 !important;
+  table-layout: auto;
 }
 
-.projects th:nth-child(4) {
-  width: 10%;
+.projects th {
+  width: auto !important;
+}
+
+.projects :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* Converter */
@@ -459,12 +466,63 @@ main > .hero {
   margin-block: var(--space-lg) 0;
 }
 
+.faq-list details {
+  border-block-start: 1px solid var(--color-rule-2);
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 56px;
+  padding-block: var(--space-sm);
+  box-sizing: border-box;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Plus, and minus once open */
+.faq-list summary::after {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+
+.faq-list [open] > summary::after {
+  background-size: 100% 1.5px, 0 0;
+}
+
+.faq-list p {
+  max-width: 68ch;
+  margin: 0;
+  padding-block-end: var(--space-lg);
+  color: var(--color-ink-2);
+}
+
 #converter .head {
   margin-block-end: var(--space-lg);
 }
 
+.converter-start {
+  margin-block: var(--space-lg) var(--space-2xl);
+}
+
 .converter-answer {
-  margin-block-end: var(--space-2xl);
   color: var(--color-ink);
 }
 
@@ -473,7 +531,7 @@ main > .hero {
 }
 
 @media (min-width: 48rem) {
-  :is(.converter-facts, .faq-list) > div {
+  .converter-facts > div {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: var(--gap-columns);
@@ -828,12 +886,21 @@ main > .hero {
   .nav-row {
     flex-wrap: wrap;
     gap: 0 var(--space-lg);
+    position: relative;
     padding-block: var(--space-xs);
+  }
+
+  /* The language switch moves up beside the name, so the menu keeps to one line. */
+  .nav nav .nav-lang {
+    position: absolute;
+    inset-block-start: var(--space-xs);
+    inset-inline-end: var(--gutter);
+    padding-block: 2px;
   }
 
   .nav nav {
     flex-wrap: wrap;
-    gap: 0 var(--space-lg);
+    gap: 0 clamp(var(--space-sm), 4.4vw, var(--space-lg));
   }
 
 }

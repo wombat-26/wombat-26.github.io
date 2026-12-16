@@ -24,15 +24,15 @@ const en = {
   description:
     'Technical writer in Munich. My MadCap Converter turns Flare projects into AsciiDoc or Writerside, no Flare licence needed. Plus three Apple apps and a CLI tool.',
   skip: 'Skip to content',
-  nav: {label: 'Main', projects: 'Projects', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
+  nav: {label: 'Main', projects: 'Projects', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['I document software by day.', 'These five I built.'],
-    lede: 'Senior technical writer in Munich. One converter, three Apple apps, one command line tool.',
+    lede: 'Senior technical writer in Munich with over 12 years in software documentation, mostly for enterprise and SaaS. On the side: one converter, three Apple apps, one command line tool.',
     primary: 'See the projects',
     secondary: 'Read my CV',
     figure: 'Ten crooked lines of a file; the pointer runs down them and each line snaps straight',
-    caption: 'Just a bit of fun, not a real feature: run the mouse over the lines and they snap straight.',
+    caption: 'Just for fun: run the mouse over the lines and they snap straight.',
   },
   index: {
     head: 'Five projects since 2024',
@@ -182,15 +182,15 @@ const de: typeof en = {
   description:
     'Technical Writer in München. Mein MadCap Converter macht aus Flare-Projekten AsciiDoc oder Writerside, ohne Flare-Lizenz. Dazu drei Apple-Apps und ein CLI-Tool.',
   skip: 'Zum Inhalt springen',
-  nav: {label: 'Hauptnavigation', projects: 'Projekte', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
+  nav: {label: 'Hauptnavigation', projects: 'Projekte', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
     head: ['Ich dokumentiere Software.', 'Fünf habe ich gebaut.'],
-    lede: 'Senior Technical Writer in München. Ein Konverter, drei Apple-Apps, ein Kommandozeilenwerkzeug.',
+    lede: 'Senior Technical Writer in München mit über 12 Jahren Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld. Nebenbei entstanden: ein Konverter, drei Apple-Apps, ein Kommandozeilenwerkzeug.',
     primary: 'Projekte ansehen',
     secondary: 'Lebenslauf lesen',
     figure: 'Zehn schiefe Zeilen einer Datei; der Mauszeiger fährt darüber und jede Zeile rückt gerade',
-    caption: 'Nur eine Spielerei, keine echte Funktion: Mit der Maus über die Zeilen fahren, dann rücken sie gerade.',
+    caption: 'Reine Spielerei: Fahren Sie mit der Maus über die Zeilen, dann rücken sie gerade.',
   },
   index: {
     head: 'Fünf Projekte seit 2024',

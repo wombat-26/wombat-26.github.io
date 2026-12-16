@@ -17,9 +17,10 @@ export function Frame({lang, page, children}: {lang: Lang; page?: LegalPage; chi
           <a className="wordmark" href={home}>Matthias Eckardt</a>
           <nav aria-label={t.nav.label}>
             <a href={section('projects')}>{t.nav.projects}</a>
+            <a href={section('blog')}>{t.nav.blog}</a>
             <a href={section('contact')}>{t.nav.contact}</a>
             <a className="nav-cv" href={t.cv}>{t.nav.cv}</a>
-            <a href={asset(other)} lang={t.nav.otherLang} hrefLang={t.nav.otherLang}>{t.nav.other}</a>
+            <a className="nav-lang" href={asset(other)} lang={t.nav.otherLang} hrefLang={t.nav.otherLang}>{t.nav.other}</a>
           </nav>
         </div>
       </header>

@@ -65,6 +65,10 @@ export function Site({lang}: {lang: Lang}) {
           <div className="wrap">
             <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
             <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong> {t.converter.cost}</p>
+            <div className="actions converter-start">
+              <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
+              <Link href="#converter-questions" hasUnderline>{t.converter.faqHead}</Link>
+            </div>
             <Conversion t={t.converter} />
             <dl className="facts converter-facts">
               {t.converter.facts.map(([term, text]) => (
@@ -79,15 +83,16 @@ export function Site({lang}: {lang: Lang}) {
               <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
             </div>
             <div className="faq">
-              <Heading level={3}>{t.converter.faqHead}</Heading>
-              <dl className="facts faq-list">
+              <Heading level={3} id="converter-questions">{t.converter.faqHead}</Heading>
+              {/* Native details: the answers stay in the page source, and find in page opens them. */}
+              <div className="facts faq-list">
                 {t.converter.faq.map(([question, answer]) => (
-                  <div key={question}>
-                    <dt>{question}</dt>
-                    <dd>{answer}</dd>
-                  </div>
+                  <details key={question}>
+                    <summary>{question}</summary>
+                    <p>{answer}</p>
+                  </details>
                 ))}
-              </dl>
+              </div>
             </div>
           </div>
         </section>

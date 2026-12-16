@@ -46,8 +46,9 @@ const en = {
   converter: {
     head: 'A Flare topic goes in, AsciiDoc comes out',
     lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
-    answer: 'MadCap Converter reads the Flare source itself and turns it into AsciiDoc books or Writerside help modules.',
+    answer: 'My tool MadCap Converter reads in the complete Flare project and turns it into AsciiDoc books or Writerside help modules.',
     licence: 'You do not need a Flare licence.',
+    cost: 'Elsewhere you pay for a migration project. That cost usually falls away, and you can switch to a new platform without a long wait.',
     facts: [
       ['Whole projects', 'Tables of contents become books. Variables, glossary, images and cross-references come along, and snippets can stay separate files.'],
       ['Conditions and targets', 'Resolved by Flare’s own rules, with one output per target, or kept as conditions in AsciiDoc and Writerside'],
@@ -188,8 +189,9 @@ const de: typeof en = {
   converter: {
     head: 'Aus einem Flare-Topic wird AsciiDoc',
     lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',
-    answer: 'MadCap Converter liest die Flare-Quellen selbst und macht daraus AsciiDoc-Bücher oder Writerside-Hilfemodule.',
+    answer: 'Mein Tool MadCap Converter liest das komplette Flare-Projekt ein und macht daraus AsciiDoc-Bücher oder Writerside-Hilfemodule.',
     licence: 'Es wird keine Flare-Lizenz benötigt.',
+    cost: 'Woanders zahlen Sie für ein Migrationsprojekt. Diese Kosten entfallen in der Regel, und Sie können zeitnah umsteigen und die Plattform wechseln.',
     facts: [
       ['Ganze Projekte', 'Inhaltsverzeichnisse werden zu Büchern. Variablen, Glossar, Bilder und Querverweise kommen mit, Snippets bleiben auf Wunsch eigene Dateien.'],
       ['Bedingungen und Targets', 'Nach Flares eigenen Regeln aufgelöst, mit einer Ausgabe pro Target, oder als Bedingungen in AsciiDoc und Writerside erhalten'],

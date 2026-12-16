@@ -64,7 +64,7 @@ export function Site({lang}: {lang: Lang}) {
         <section className="band" id="converter" aria-labelledby="converter-title">
           <div className="wrap">
             <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
-            <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong></p>
+            <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong> {t.converter.cost}</p>
             <Conversion t={t.converter} />
             <dl className="facts converter-facts">
               {t.converter.facts.map(([term, text]) => (

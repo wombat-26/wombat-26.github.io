@@ -2,11 +2,9 @@
  * Legal notice and privacy policy. Update both languages together, and check the policy
  * again before adding anything that stores data or loads from another server.
  */
+/** Street, city, phone and email are kept encoded in encoded.ts. */
 export const owner = {
   name: 'Matthias Eckardt',
-  street: 'Fischer-von-Erlach-Str. 7d',
-  city: '80689 München',
-  phone: '+49 170 8052141',
 };
 
 export type LegalPage = 'imprint' | 'privacy';
@@ -20,7 +18,7 @@ const en: Record<LegalPage, Page> & {phone: string; email: string; country: stri
   phone: 'Phone',
   email: 'Email',
   country: 'Germany',
-  noScript: 'The email address needs JavaScript. Please call instead.',
+  noScript: 'Street, phone number and email address need JavaScript. Please switch it on to see them.',
   imprint: {
     title: 'Legal notice',
     intro: 'Information according to section 5 of the German Digital Services Act (DDG).',
@@ -95,7 +93,7 @@ const de: typeof en = {
   phone: 'Telefon',
   email: 'E-Mail',
   country: 'Deutschland',
-  noScript: 'Die E-Mail-Adresse braucht JavaScript. Bitte rufen Sie stattdessen an.',
+  noScript: 'Anschrift, Telefonnummer und E-Mail-Adresse brauchen JavaScript. Bitte schalten Sie es ein, um sie zu sehen.',
   imprint: {
     title: 'Impressum',
     intro: 'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).',

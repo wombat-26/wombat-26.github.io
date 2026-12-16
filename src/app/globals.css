@@ -712,9 +712,15 @@ main > .hero {
 
 .close {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: end;
-  gap: var(--space-xl);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: var(--space-xl) var(--space-2xl);
+}
+
+.portrait {
+  grid-row: span 2;
+  max-width: 400px;
 }
 
 .close .head {
@@ -725,8 +731,14 @@ main > .hero {
   max-width: 56ch;
 }
 
-.close .actions {
-  justify-content: flex-end;
+@media (max-width: 47.99rem) {
+  .close {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    max-width: 240px;
+  }
 }
 
 .footer {
@@ -749,7 +761,6 @@ main > .hero {
   .conversion,
   .moon-app,
   .burst,
-  .close,
   .aside-row,
   .footer {
     grid-template-columns: minmax(0, 1fr);
@@ -773,10 +784,6 @@ main > .hero {
 
   .moon-app {
     margin-block-start: var(--space-2xl);
-  }
-
-  .close .actions {
-    justify-content: flex-start;
   }
 }
 

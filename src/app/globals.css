@@ -446,6 +446,27 @@ main > .hero {
   color: var(--color-ink-2);
 }
 
+#converter .head {
+  margin-block-end: var(--space-lg);
+}
+
+.converter-answer {
+  margin-block-end: var(--space-2xl);
+  color: var(--color-ink);
+}
+
+.converter-answer strong {
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .converter-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap-columns);
+  }
+}
+
 /* Pictures: a double keyline, as on a drawing sheet */
 
 .frame {

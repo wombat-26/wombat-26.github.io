@@ -45,7 +45,15 @@ const en = {
   },
   converter: {
     head: 'A Flare topic goes in, AsciiDoc comes out',
-    lead: 'MadCap Converter reads the Flare source, so variables, cross-references and warnings survive.',
+    lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
+    answer: 'MadCap Converter reads the Flare source itself and turns it into AsciiDoc books or Writerside help modules.',
+    licence: 'You do not need a Flare licence.',
+    facts: [
+      ['Whole projects', 'Tables of contents become books. Variables, glossary, images and cross-references come along, and snippets can stay separate files.'],
+      ['Conditions and targets', 'Resolved by Flare’s own rules, with one output per target, or kept as conditions in AsciiDoc and Writerside'],
+      ['Word too', 'Turns .docx files into the same formats'],
+      ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
+    ],
     source: 'Flare topic',
     formats: 'Output format',
     caption: 'A sample topic and the unedited output of version 1.2.0.',
@@ -179,7 +187,15 @@ const de: typeof en = {
   },
   converter: {
     head: 'Aus einem Flare-Topic wird AsciiDoc',
-    lead: 'MadCap Converter liest die Flare-Quellen. Variablen, Querverweise und Warnhinweise bleiben erhalten.',
+    lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',
+    answer: 'MadCap Converter liest die Flare-Quellen selbst und macht daraus AsciiDoc-Bücher oder Writerside-Hilfemodule.',
+    licence: 'Es wird keine Flare-Lizenz benötigt.',
+    facts: [
+      ['Ganze Projekte', 'Inhaltsverzeichnisse werden zu Büchern. Variablen, Glossar, Bilder und Querverweise kommen mit, Snippets bleiben auf Wunsch eigene Dateien.'],
+      ['Bedingungen und Targets', 'Nach Flares eigenen Regeln aufgelöst, mit einer Ausgabe pro Target, oder als Bedingungen in AsciiDoc und Writerside erhalten'],
+      ['Auch Word', 'Wandelt .docx-Dateien in dieselben Formate um'],
+      ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
+    ],
     source: 'Flare-Topic',
     formats: 'Ausgabeformat',
     caption: 'Ein Beispiel-Topic und die unbearbeitete Ausgabe von Version 1.2.0.',

@@ -78,6 +78,17 @@ export function Site({lang}: {lang: Lang}) {
               <Button label={t.converter.primary} href={links.converterApp} {...ext} />
               <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
             </div>
+            <div className="faq">
+              <Heading level={3}>{t.converter.faqHead}</Heading>
+              <dl className="facts faq-list">
+                {t.converter.faq.map(([question, answer]) => (
+                  <div key={question}>
+                    <dt>{question}</dt>
+                    <dd>{answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 
@@ -151,6 +162,11 @@ export function Site({lang}: {lang: Lang}) {
             <ClassTable t={t.burst} />
             <p className="burst-note">{t.burst.note}</p>
           </div>
+        </section>
+
+        <section className="wrap blog" id="blog" aria-labelledby="blog-title">
+          <Head id="blog" title={t.blog.head}>{t.blog.lead}</Head>
+          <Button label={t.blog.primary} href={links.blog} />
         </section>
 
         <section className="band" id="contact" aria-labelledby="contact-title">

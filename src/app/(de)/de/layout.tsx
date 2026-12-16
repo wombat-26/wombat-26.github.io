@@ -1,10 +1,10 @@
 import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
 import '@/app/globals.css';
-import {copy} from '@/components/copy';
 import {Providers} from '@/components/Providers';
+import {siteMetadata} from '@/components/seo';
 
-export const metadata: Metadata = {title: copy.de.title, description: copy.de.description};
+export const metadata: Metadata = siteMetadata;
 
 export default function Layout({children}: {children: ReactNode}) {
   return (

@@ -7,5 +7,5 @@ export default {
   basePath,
   env: {NEXT_PUBLIC_BASE_PATH: basePath},
   images: {unoptimized: true},
-  experimental: {optimizePackageImports: ['@astryxdesign/core']},
+  experimental: {globalNotFound: true, optimizePackageImports: ['@astryxdesign/core']},
 };

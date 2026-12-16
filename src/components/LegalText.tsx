@@ -11,6 +11,7 @@ import {legal, legalPath, owner, type LegalPage} from './legal';
 export const legalMetadata = (lang: Lang, page: LegalPage): Metadata => ({
   title: `${legal[lang][page].title} · ${owner.name}`,
   description: legal[lang][page].intro,
+  alternates: {canonical: legalPath[lang][page], languages: {en: legalPath.en[page], de: legalPath.de[page]}},
   robots: {index: false, follow: true},
 });
 

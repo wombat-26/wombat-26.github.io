@@ -37,6 +37,7 @@ const en: Record<LegalPage, Page> & {phone: string; email: string; country: stri
         text: [
           'This website sets no cookies and stores nothing in your browser’s local storage. It uses no analytics, no advertising, no contact forms and no embedded content from social networks. That is why there is no cookie banner.',
           'Fonts, images and scripts come from the same server as the page. The Moon distance and the scroll effects are calculated in your browser; nothing is sent.',
+          'One exception: if you select “Open the match JSON”, your browser fetches the match data from raw.githubusercontent.com, a server of GitHub. GitHub then receives your IP address, as described under “Hosting on GitHub Pages”.',
         ],
       },
       {
@@ -111,6 +112,7 @@ const de: typeof en = {
         text: [
           'Diese Website setzt keine Cookies und legt nichts im lokalen Speicher Ihres Browsers ab. Sie verwendet keine Besucherstatistik, keine Werbung, keine Kontaktformulare und keine eingebetteten Inhalte sozialer Netzwerke. Deshalb gibt es auch kein Cookie-Banner.',
           'Schriften, Bilder und Skripte kommen vom selben Server wie die Seite. Die Mondentfernung und die Scroll-Effekte berechnet Ihr Browser selbst; dabei wird nichts übertragen.',
+          'Eine Ausnahme: Wenn Sie „Spiel-JSON öffnen“ wählen, holt Ihr Browser die Spieldaten von raw.githubusercontent.com, einem Server von GitHub. GitHub erhält dabei Ihre IP-Adresse, wie unter „Hosting bei GitHub Pages“ beschrieben.',
         ],
       },
       {

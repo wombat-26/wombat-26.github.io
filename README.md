@@ -14,6 +14,8 @@ npm run preview    # serves out/
 * **Astryx theme:** `src/theme/sheet.ts`. After a change run `npx astryx theme build src/theme/sheet.ts`.
 * **Moon distance:** `src/components/moon.ts` reads `public/data/moon.bin`, a ten year excerpt (until December 2036) of
   MoonToolX's `moon_de440.bin`. Without the file or after that date the page shows a fixed, dated reading.
+* **Match JSON:** `src/components/MatchJson.tsx` fetches the public data of EintrachtHeute on request and draws one calendar
+  day with [JSON Crack](https://github.com/AykutSarac/jsoncrack.com) (`jsoncrack-react`, Apache-2.0). Read-only.
 * **Below a domain root** (for example a GitHub project page): `BASE_PATH=/mysite npm run build`.
 
 ## Publishing

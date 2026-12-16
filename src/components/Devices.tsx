@@ -9,7 +9,7 @@ import {Pill} from './Pill';
 type View = {folder: string; width: number; height: number};
 type Film = {name: string; caption: string; label: string};
 
-/** The iPhone Duo shows each screen twice: on the front display and half open. */
+/** The iPhone Duo shows each screen twice: on the front display and unfolded. */
 const devices: {id: string; name: string; views: View[]}[] = [
   {id: 'air', name: 'iPhone Air', views: [{folder: 'air', width: 672, height: 1459}]},
   {id: 'duo', name: 'iPhone Duo', views: [{folder: 'duo-front', width: 770, height: 1120}, {folder: 'duo-half', width: 1592, height: 1120}]},

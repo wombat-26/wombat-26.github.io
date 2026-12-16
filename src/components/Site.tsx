@@ -9,6 +9,7 @@ import {asset, copy, links, type Lang} from './copy';
 import {Devices} from './Devices';
 import {Email} from './Email';
 import {Frame} from './Frame';
+import {MatchJson} from './MatchJson';
 import {MoonDistance} from './MoonDistance';
 import {Particles} from './Particles';
 import {ClassTable, ProjectTable} from './Tables';
@@ -86,6 +87,7 @@ export function Site({lang}: {lang: Lang}) {
               <Text as="p" display="block" color="secondary">{t.eintracht.note}</Text>
             </div>
           </div>
+          <MatchJson t={t.json} locale={t.locale} />
         </section>
 
         <section className="wrap" id="moon" aria-labelledby="moon-title">

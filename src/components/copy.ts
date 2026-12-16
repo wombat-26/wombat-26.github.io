@@ -17,7 +17,7 @@ export const links = {
 
 const en = {
   locale: 'en-GB',
-  title: 'Matthias Eckardt: five software projects',
+  title: 'Matthias Eckardt: five software projects, one technical writer',
   description:
     'Matthias Eckardt, senior technical writer in Munich, shows a MadCap Flare converter, three Apple apps and a macOS command line tool.',
   skip: 'Skip to content',
@@ -132,7 +132,7 @@ const en = {
 
 const de: typeof en = {
   locale: 'de-DE',
-  title: 'Matthias Eckardt: fünf Softwareprojekte',
+  title: 'Matthias Eckardt: fünf Softwareprojekte, ein Technical Writer',
   description:
     'Matthias Eckardt, Senior Technical Writer in München, zeigt einen Konverter für MadCap Flare, drei Apple-Apps und ein Kommandozeilenwerkzeug für macOS.',
   skip: 'Zum Inhalt springen',

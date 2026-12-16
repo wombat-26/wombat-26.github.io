@@ -60,6 +60,8 @@ export const sheetTheme = defineTheme({
     '--color-syntax-type': ink,
   },
   components: {
+    tab: {base: {minHeight: '44px', paddingInline: '18px'}},
+    'tab-indicator': {base: {display: 'none'}}, // The glass pill marks the selected tab
     button: {
       base: {minHeight: '48px', paddingInline: '24px', fontWeight: '500'},
       'variant:secondary': {

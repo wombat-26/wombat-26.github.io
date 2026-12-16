@@ -478,6 +478,17 @@ export const sheetTheme = {
       "base": {
         "padding": "var(--spacing-3)"
       }
+    },
+    "tab": {
+      "base": {
+        "minHeight": "44px",
+        "paddingInline": "18px"
+      }
+    },
+    "tab-indicator": {
+      "base": {
+        "display": "none"
+      }
     }
   },
   __onDark: {

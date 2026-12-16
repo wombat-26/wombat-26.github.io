@@ -161,6 +161,7 @@ export function Particles({children, className}: {children: ReactNode; className
     addEventListener('scroll', wake, {passive: true});
     addEventListener('resize', moved);
     el.addEventListener('scroll', moved, {passive: true, capture: true}); // A gallery inside was turned
+    el.addEventListener('load', moved, true); // Another tab brought new pictures
     return () => {
       gone = true;
       near.disconnect();
@@ -169,6 +170,7 @@ export function Particles({children, className}: {children: ReactNode; className
       removeEventListener('scroll', wake);
       removeEventListener('resize', moved);
       el.removeEventListener('scroll', moved, {capture: true});
+      el.removeEventListener('load', moved, true);
       delete el.dataset.formed;
     };
   }, []);

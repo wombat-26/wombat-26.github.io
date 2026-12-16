@@ -7,14 +7,14 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Selector} from '@astryxdesign/core/Selector';
 import {links, type Copy} from './copy';
 
-type Match = {id: string; date: string; homeTeam: string; awayTeam: string; homeScore: number | null; awayScore: number | null};
+type Match = {id: string; date: string; homeTeam: string; awayTeam: string; homeScore: number | null; awayScore: number | null; isFinished: boolean};
 const two = (n: number) => String(n).padStart(2, '0');
 
 /** JSON Crack and its layout engine are large, so they load only when someone opens the data. */
 const MatchGraph = dynamic(() => import('./MatchGraph'), {ssr: false, loading: () => <div className="json-canvas" />});
 
 /**
- * Opens the match data of EintrachtHeute, one calendar day at a time.
+ * Opens the match data of EintrachtHeute at the last match played; any other calendar day can be chosen.
  * Read-only: one GET request to the public data repository, no token, and nothing that could send data back.
  */
 export function MatchJson({t, locale}: {t: Copy['json']; locale: string}) {
@@ -26,13 +26,17 @@ export function MatchJson({t, locale}: {t: Copy['json']; locale: string}) {
   const open = async () => {
     setState('loading');
     try {
-      if (!matches) {
+      let all = matches;
+      if (!all) {
         const response = await fetch(links.eintrachtJson, {credentials: 'omit', referrerPolicy: 'no-referrer'});
         if (!response.ok) throw new Error(String(response.status));
-        setMatches((await response.json()).matches);
-        const now = new Date();
-        setDay({month: now.getMonth() + 1, date: now.getDate()});
+        all = (await response.json()).matches as Match[];
+        setMatches(all);
       }
+      // Always start with the last match played; the data also holds fixtures still to come.
+      const latest = all.filter(m => m.isFinished).reduce((a, b) => (b.date > a.date ? b : a));
+      setDay({month: Number(latest.date.slice(5, 7)), date: Number(latest.date.slice(8, 10))});
+      setPick(latest.id);
       setState('open');
     } catch {
       setState('failed');

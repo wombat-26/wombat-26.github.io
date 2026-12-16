@@ -20,6 +20,7 @@ export const links = {
 const en = {
   locale: 'en-GB',
   title: 'Matthias Eckardt: technical writer, MadCap Flare converter, apps',
+  shareTitle: 'Matthias Eckardt: Senior Technical Writer, MadCap Flare converter, apps',
   description:
     'Technical writer in Munich. My MadCap Converter turns Flare projects into AsciiDoc or Writerside, no Flare licence needed. Plus three Apple apps and a CLI tool.',
   skip: 'Skip to content',
@@ -177,6 +178,7 @@ const en = {
 const de: typeof en = {
   locale: 'de-DE',
   title: 'Matthias Eckardt: Technical Writer, MadCap-Flare-Konverter, Apps',
+  shareTitle: 'Matthias Eckardt: Senior Technical Writer, MadCap-Flare-Konverter, Apps',
   description:
     'Technical Writer in München. Mein MadCap Converter macht aus Flare-Projekten AsciiDoc oder Writerside, ohne Flare-Lizenz. Dazu drei Apple-Apps und ein CLI-Tool.',
   skip: 'Zum Inhalt springen',

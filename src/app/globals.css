@@ -321,7 +321,7 @@ main > .hero {
 }
 
 .conversion + .actions,
-.plates + .actions {
+#mycologia .phones + .actions {
   margin-block-start: var(--space-xl);
 }
 
@@ -453,7 +453,7 @@ main > .hero {
   border: 1px solid var(--color-rule);
 }
 
-.frame img {
+.frame :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
@@ -589,15 +589,6 @@ main > .hero {
 
 .device-ipad {
   --shot: 540px;
-}
-
-.plates {
-  --shot: 385px;
-}
-
-/* The plate is wider than the screenshots; this width gives it the same height. */
-.plates .gallery-track > :first-child {
-  flex-basis: min(436px, 85vw);
 }
 
 /* Particles: the script draws the cloud and sets --form from 0 to 1 */

@@ -9,7 +9,6 @@ import {asset, copy, links, type Lang} from './copy';
 import {Devices} from './Devices';
 import {Email} from './Email';
 import {Frame} from './Frame';
-import {Gallery} from './Gallery';
 import {MoonDistance} from './MoonDistance';
 import {Particles} from './Particles';
 import {ClassTable, ProjectTable} from './Tables';
@@ -75,7 +74,7 @@ export function Site({lang}: {lang: Lang}) {
         <section className="wrap" id="eintracht" aria-labelledby="eintracht-title">
           <Head id="eintracht" title={t.eintracht.head}>{t.eintracht.lead}</Head>
           <Particles className="phones">
-            <Devices lang={lang} t={t.eintracht} arrows={t.gallery} />
+            <Devices app="eintracht" shots={t.eintracht.shots} label={t.eintracht.gallery} lang={lang} t={t.gallery} />
           </Particles>
           <div className="aside-row">
             <div className="actions">
@@ -117,17 +116,14 @@ export function Site({lang}: {lang: Lang}) {
         <section className="band band-deep" id="mycologia" aria-labelledby="mycologia-title">
           <div className="wrap">
             <Head id="mycologia" title={t.mycologia.head}>{t.mycologia.lead}</Head>
-            <Particles className="plates">
-              <Gallery label={t.mycologia.gallery} t={t.gallery}>
-              <Shot src="plate-12" alt={t.mycologia.plateAlt} width={1200} height={1543}
-                caption={<>{t.mycologia.plate[0]} <i lang="la">{t.mycologia.plate[1]}</i></>} />
-              <Shot src={`mycologia-lens-${lang}`} alt={t.mycologia.lensAlt} width={1398} height={2034} caption={t.mycologia.lens} />
-              <Shot src={`mycologia-herbarium-${lang}`} alt={t.mycologia.herbAlt} width={1398} height={2034} caption={t.mycologia.herb} />
-              <Shot src={`mycologia-folio-${lang}`} alt={t.mycologia.folioAlt} width={1398} height={2034} caption={t.mycologia.folio} />
-              <Shot src={`mycologia-sheet-${lang}`} alt={t.mycologia.sheetAlt} width={1398} height={2034} caption={t.mycologia.sheet} />
-              </Gallery>
+            <Particles className="phones">
+              <Devices
+                app="mycologia" shots={t.mycologia.shots} label={t.mycologia.gallery} lang={lang} t={t.gallery}
+                film={{name: 'film', caption: t.mycologia.film, label: t.mycologia.filmLabel}}
+              />
             </Particles>
             <div className="actions">
+              <Text as="p" display="block">{t.mycologia.store}</Text>
               <Link href={links.mycologiaSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.mycologia.secondary}</Link>
             </div>
           </div>

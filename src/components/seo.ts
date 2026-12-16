@@ -8,7 +8,7 @@ const languages = {en: home.en, de: home.de, 'x-default': home.en};
 
 export function homeMetadata(lang: Lang): Metadata {
   const {title, description} = copy[lang];
-  const image = {url: `/img/og-${lang}.png`, width: 1200, height: 630, alt: title};
+  const image = {url: `/img/quelltext-klartext-${lang}.png`, width: 1200, height: 630, alt: title};
   return {
     title,
     description,

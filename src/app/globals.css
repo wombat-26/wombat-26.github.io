@@ -446,6 +446,19 @@ main > .hero {
   color: var(--color-ink-2);
 }
 
+.faq {
+  margin-block-start: var(--space-2xl);
+}
+
+.faq h3 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.faq-list {
+  margin-block: var(--space-lg) 0;
+}
+
 #converter .head {
   margin-block-end: var(--space-lg);
 }
@@ -460,7 +473,7 @@ main > .hero {
 }
 
 @media (min-width: 48rem) {
-  .converter-facts > div {
+  :is(.converter-facts, .faq-list) > div {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: var(--gap-columns);
@@ -1071,4 +1084,11 @@ main > .hero {
   display: flex;
   gap: var(--space-xs);
   background: var(--color-paper);
+}
+
+/* Page not found */
+
+.not-found h1,
+.not-found .lead + .actions {
+  margin-block: var(--space-lg);
 }

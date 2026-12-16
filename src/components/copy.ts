@@ -13,14 +13,15 @@ export const links = {
   eintrachtData: 'https://github.com/wombat-26/eintracht-heute-data',
   eintrachtJson: 'https://raw.githubusercontent.com/wombat-26/eintracht-heute-data/main/data/seed_matches.json',
   github: 'https://github.com/wombat-26',
+  blog: 'https://wombat-26.github.io/me/blog/manni-blogbeitrag-v3.html',
   linkedin: 'https://www.linkedin.com/in/meckardt26/',
 };
 
 const en = {
   locale: 'en-GB',
-  title: 'Matthias Eckardt: 5 projects, one technical writer',
+  title: 'Matthias Eckardt: technical writer, MadCap Flare converter, apps',
   description:
-    'Matthias Eckardt, senior technical writer in Munich, shows a MadCap Flare converter, three Apple apps and a macOS command line tool.',
+    'Technical writer in Munich. My MadCap Converter turns Flare projects into AsciiDoc or Writerside, no Flare licence needed. Plus three Apple apps and a CLI tool.',
   skip: 'Skip to content',
   nav: {label: 'Main', projects: 'Projects', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://wombat-26.github.io/me/cv-english.html',
@@ -54,6 +55,15 @@ const en = {
       ['Conditions and targets', 'Resolved by Flare’s own rules, with one output per target, or kept as conditions in AsciiDoc and Writerside'],
       ['Word too', 'Turns .docx files into the same formats'],
       ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
+    ],
+    faqHead: 'Questions about moving away from Flare',
+    faq: [
+      ['Can I convert a MadCap Flare project without a Flare licence?', 'Yes. MadCap Converter reads the project files directly, that is the Content and Project folders. Flare does not have to be installed.'],
+      ['What is kept when Flare becomes AsciiDoc?', 'Variables become AsciiDoc attributes, tables of contents become books, and snippets can become includes. Conditions are resolved or kept, and glossary, images and cross-references come along.'],
+      ['How is this different from Pandoc?', 'Pandoc reads Flare topics as plain HTML and does not know Flare’s variables, snippets and conditions. MadCap Converter evaluates them by Flare’s rules.'],
+      ['Should I choose AsciiDoc or Writerside?', 'AsciiDoc suits books, PDF and teams that want to stay independent of a tool. Writerside suits teams in JetBrains IDEs that want ready-made online help.'],
+      ['Do my files leave my computer?', 'With the command line tool they do not: it runs on your own machine. The web app converts uploaded files on a server.'],
+      ['What does MadCap Converter cost?', 'Nothing. The source code is on GitHub under the ISC licence.'],
     ],
     source: 'Flare topic',
     formats: 'Output format',
@@ -101,7 +111,7 @@ const en = {
   },
   eintracht: {
     head: 'Every Eintracht match on this day',
-    lead: 'More than 3,500 matches since 1960, men and women, sorted by calendar day.',
+    lead: 'EintrachtHeute holds more than 3,500 matches since 1960, men and women, sorted by calendar day.',
     shots: [
       ['match', 'The match of the day, with scorers'],
       ['player', 'Every scorer with a profile'],
@@ -147,9 +157,14 @@ const en = {
     ],
     note: 'Still an experimental prototype; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
   },
+  blog: {
+    head: 'When docs must prove they still hold true',
+    lead: 'A default value changes in the code, the docs keep the old one, and no link checker notices. My blog post of September 2026 looks at manni, a command line toolkit that checks sentences in the docs against lines of source code.',
+    primary: 'Read the post (in German)',
+  },
   close: {
     head: 'Documentation is my day job',
-    lead: 'Over 12 years of technical documentation: docs-as-code, API portals, release notes. I build with Swift, TypeScript and Python, and with Claude Code.',
+    lead: 'Over 12 years of software documentation, mostly in enterprise and SaaS environments: docs-as-code, API portals, release notes. I build with Swift, TypeScript and Python, and with Claude Code.',
     email: 'Write an email',
     primary: 'Read my CV',
   },
@@ -161,9 +176,9 @@ const en = {
 
 const de: typeof en = {
   locale: 'de-DE',
-  title: 'Matthias Eckardt: 5 Projekte, ein Technical Writer',
+  title: 'Matthias Eckardt: Technical Writer, MadCap-Flare-Konverter, Apps',
   description:
-    'Matthias Eckardt, Senior Technical Writer in München, zeigt einen Konverter für MadCap Flare, drei Apple-Apps und ein Kommandozeilenwerkzeug für macOS.',
+    'Technical Writer in München. Mein MadCap Converter macht aus Flare-Projekten AsciiDoc oder Writerside, ohne Flare-Lizenz. Dazu drei Apple-Apps und ein CLI-Tool.',
   skip: 'Zum Inhalt springen',
   nav: {label: 'Hauptnavigation', projects: 'Projekte', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://wombat-26.github.io/me/',
@@ -197,6 +212,15 @@ const de: typeof en = {
       ['Bedingungen und Targets', 'Nach Flares eigenen Regeln aufgelöst, mit einer Ausgabe pro Target, oder als Bedingungen in AsciiDoc und Writerside erhalten'],
       ['Auch Word', 'Wandelt .docx-Dateien in dieselben Formate um'],
       ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
+    ],
+    faqHead: 'Fragen zum Umstieg von Flare',
+    faq: [
+      ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],
+      ['Was bleibt erhalten, wenn aus Flare AsciiDoc wird?', 'Variablen werden zu AsciiDoc-Attributen, Inhaltsverzeichnisse zu Büchern und Snippets auf Wunsch zu Includes. Bedingungen werden aufgelöst oder beibehalten. Glossar, Bilder und Querverweise kommen mit.'],
+      ['Was ist der Unterschied zu Pandoc?', 'Pandoc liest Flare-Topics als einfaches HTML und kennt Flares Variablen, Snippets und Bedingungen nicht. MadCap Converter wertet sie nach Flares Regeln aus.'],
+      ['AsciiDoc oder Writerside: Was passt besser?', 'AsciiDoc passt für Bücher, PDF und Teams, die unabhängig von einem Werkzeug bleiben wollen. Writerside passt für Teams in JetBrains-IDEs, die eine fertige Online-Hilfe wollen.'],
+      ['Verlassen meine Dateien den Rechner?', 'Mit dem Kommandozeilenwerkzeug nicht: Es läuft auf Ihrem eigenen Rechner. Die Web-App wandelt hochgeladene Dateien auf einem Server um.'],
+      ['Was kostet MadCap Converter?', 'Nichts. Der Quellcode steht unter der ISC-Lizenz auf GitHub.'],
     ],
     source: 'Flare-Topic',
     formats: 'Ausgabeformat',
@@ -244,7 +268,7 @@ const de: typeof en = {
   },
   eintracht: {
     head: 'Wie die Eintracht an diesem Tag spielte',
-    lead: 'Mehr als 3.500 Spiele seit 1960, Männer und Frauen, nach Kalendertag sortiert.',
+    lead: 'EintrachtHeute kennt mehr als 3.500 Spiele seit 1960, Männer und Frauen, nach Kalendertag sortiert.',
     shots: [
       ['match', 'Das Spiel des Tages mit Torschützen'],
       ['player', 'Jeder Torschütze mit Steckbrief'],
@@ -290,9 +314,14 @@ const de: typeof en = {
     ],
     note: 'Noch ein experimenteller Prototyp, Veröffentlichung offen. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
   },
+  blog: {
+    head: 'Wenn die Doku beweisen muss, dass sie noch stimmt',
+    lead: 'Im Code ändert sich ein Standardwert, in der Doku steht weiter der alte, und kein Linkchecker merkt es. Mein Blogbeitrag vom September 2026 stellt manni vor: Kommandozeilenwerkzeuge, die Sätze der Doku gegen Zeilen im Quellcode prüfen.',
+    primary: 'Blogbeitrag lesen',
+  },
   close: {
     head: 'Dokumentation ist mein Hauptberuf',
-    lead: 'Über 12 Jahre Technische Dokumentation: Docs-as-Code, API-Portale, Release Notes. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
+    lead: 'Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
     email: 'E-Mail schreiben',
     primary: 'Lebenslauf lesen',
   },

@@ -1,0 +1,37 @@
+# Matthias Eckardt
+
+> Senior technical writer in Munich, Germany. Builds his own software: MadCap Converter (MadCap Flare to AsciiDoc or Writerside), three Apple apps and a macOS command line tool. The website is available in English and German.
+
+Matthias Eckardt has over 12 years of experience in software documentation, mostly in enterprise and SaaS environments: docs-as-code, API portals, release notes, knowledge bases. He builds with Swift, TypeScript and Python, and with Claude Code. Contact: see the contact section of the website or LinkedIn.
+
+## MadCap Converter
+
+MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Writerside help modules. It reads the Flare source files directly, so no MadCap Flare licence is needed. Variables, snippets, conditions, targets, glossary, images, cross-references and tables of contents are carried over. It also converts Word files (.docx). General converters such as Pandoc see only the HTML of a Flare topic and do not know these Flare features. It runs as a web app or on the command line; the source is on GitHub under the ISC licence. Not affiliated with MadCap Software.
+
+- [Web app](https://madcapflare.netlify.app): convert files or a whole project folder in the browser
+- [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
+- [Description with sample topic, output and questions](https://wombat-26.github.io/#converter)
+
+## Apple apps and tools
+
+- [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone, iPad and Mac app that shows what Eintracht Frankfurt played on this day. More than 3,500 matches since 1960, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
+- [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
+- [MoonToolX](https://github.com/wombat-26/MoonToolX): app and widget for macOS 27 that shows the distance between Earth and Moon to the second, based on JPL DE440 data
+- [Mycologia](https://github.com/wombat-26/Mycologia): iPhone and iPad app with 140 mushroom plates by Anna Maria Hussey and Frances Reed, 1847 and 1855
+- [BurstManager](https://wombat-26.github.io/#burstmanager): macOS command line prototype that scores processes and suggests a priority, after the Linux scheduler BORE
+
+## Writing
+
+- [Wenn die Doku beweisen muss, dass sie noch stimmt](https://wombat-26.github.io/me/blog/manni-blogbeitrag-v3.html): blog post in German, September 2026, about manni, a command line toolkit that checks documentation against JSON schemas, source code lines and axe-core
+
+## About the author
+
+- [CV in English](https://wombat-26.github.io/me/cv-english.html)
+- [CV in German](https://wombat-26.github.io/me/)
+- [Portfolio of writing samples](https://wombat-26.github.io/me/portfolio-page.html)
+- [LinkedIn](https://www.linkedin.com/in/meckardt26/)
+- [GitHub](https://github.com/wombat-26)
+
+## Optional
+
+- [German version of the website](https://wombat-26.github.io/de/)

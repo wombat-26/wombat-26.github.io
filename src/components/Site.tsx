@@ -6,6 +6,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Format, Terminal} from '@lucasmarkes/hairline/react';
 import {Conversion} from './Conversion';
 import {asset, copy, links, type Lang} from './copy';
+import {Devices} from './Devices';
 import {Email} from './Email';
 import {Frame} from './Frame';
 import {Gallery} from './Gallery';
@@ -74,11 +75,7 @@ export function Site({lang}: {lang: Lang}) {
         <section className="wrap" id="eintracht" aria-labelledby="eintracht-title">
           <Head id="eintracht" title={t.eintracht.head}>{t.eintracht.lead}</Head>
           <Particles className="phones">
-            <Gallery label={t.eintracht.gallery} t={t.gallery}>
-              {t.eintracht.shots.map(([name, caption]) => (
-                <Shot key={name} src={`eintracht-${name}-${lang}`} alt="" width={640} height={1391} caption={caption} />
-              ))}
-            </Gallery>
+            <Devices lang={lang} t={t.eintracht} arrows={t.gallery} />
           </Particles>
           <div className="aside-row">
             <div className="actions">

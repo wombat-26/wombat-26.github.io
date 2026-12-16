@@ -501,6 +501,71 @@ main > .hero {
   --shot: 336px;
 }
 
+/* Device tabs: they share one line with the gallery's arrows. */
+
+.device-switch {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-end: var(--space-md);
+  padding: 2px;
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+  box-shadow:
+    inset 0 1px 3px color-mix(in oklab, var(--color-ink) 16%, transparent),
+    inset 0 -1px 0 rgb(255 255 255 / 0.7);
+}
+
+/* Clear glass: light falls in from above, gathers along the lower rim and throws a soft shadow. */
+.pill {
+  position: absolute;
+  inset-block: 2px;
+  left: 0;
+  z-index: -1;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 80% at 50% 115%, rgb(255 255 255 / 0.85), transparent 60%),
+    linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.34) 46%, rgb(255 255 255 / 0.5));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255),
+    inset 0 -1px 1px rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    inset 0 -5px 8px -5px color-mix(in oklab, var(--color-ink) 26%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--color-ink) 22%, transparent),
+    0 3px 9px -2px color-mix(in oklab, var(--color-ink) 30%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill[data-on] {
+  opacity: 1;
+  will-change: transform, width;
+}
+
+.device-switch .astryx-tab {
+  border-radius: 22px;
+  background: transparent;
+}
+
+/* Inside the tab: the strip would clip a ring around it. */
+.device-switch .astryx-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.device-duo {
+  --shot: 385px;
+}
+
+/* As tall as the front display beside it */
+.device-duo .gallery-track > .shot-duo-half {
+  flex-basis: min(785px, 76vw);
+}
+
+.device-ipad {
+  --shot: 540px;
+}
+
 .plates {
   --shot: 385px;
 }
@@ -528,7 +593,7 @@ main > .hero {
   display: block;
 }
 
-.particles[data-formed] :is(.frame, figcaption, .gallery-arrows, [data-hairline]) {
+.particles[data-formed] :is(.frame, figcaption, .gallery-arrows, .device-switch, [data-hairline]) {
   opacity: var(--form, 1);
 }
 
@@ -681,6 +746,11 @@ main > .hero {
 @media (max-width: 40rem) {
   .gallery-arrows {
     margin-block-start: -48px;
+  }
+
+  /* No room for both on one line: the row is swiped here. */
+  .device .gallery-arrows {
+    display: none;
   }
 
   .nav-row {
@@ -842,4 +912,11 @@ main > .hero {
 /* German words run longer; one step smaller keeps the second sentence on one line. */
 :lang(de) main h1 {
   font-size: clamp(2.25rem, 1.3rem + 3.2vw, 3.625rem);
+}
+
+/* Keeps all three device tabs in view on the narrowest phones */
+@media (max-width: 22rem) {
+  .device-switch .astryx-tab {
+    padding-inline: 12px;
+  }
 }

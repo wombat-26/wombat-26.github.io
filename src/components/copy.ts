@@ -24,7 +24,7 @@ const en = {
   nav: {label: 'Main', projects: 'Projects', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://wombat-26.github.io/me/cv-english.html',
   hero: {
-    head: ['I document software.', 'These five I built.'],
+    head: ['I document software by day.', 'These five I built.'],
     lede: 'Senior technical writer in Munich. One converter, three Apple apps, one command line tool.',
     primary: 'See the projects',
     secondary: 'Read my CV',
@@ -90,10 +90,16 @@ const en = {
     lead: 'More than 3,500 matches since 1960, men and women, sorted by calendar day.',
     shots: [
       ['match', 'The match of the day, with scorers'],
+      ['player', 'Every scorer with a profile'],
+      ['facts', 'Titles, milestones and records'],
       ['record', 'The record against any opponent'],
       ['season', 'Every season as a table'],
       ['quiz', 'A quiz on real final scores'],
+      ['reminder', 'A reminder every morning'],
+      ['date', 'Any calendar day you like'],
     ],
+    devices: 'Device',
+    halfOpen: 'The same screen, half open',
     gallery: 'Screenshots from EintrachtHeute',
     data: 'A GitHub Action refreshes the match data three times a day. The app speaks German, English, French and Turkish.',
     note: 'A fan project, not affiliated with Eintracht Frankfurt.',
@@ -102,7 +108,7 @@ const en = {
   },
   burst: {
     head: 'Which process deserves the processor',
-    lead: 'BurstManager brings ideas from the Linux scheduler BORE to the Mac, in one Swift file.',
+    lead: 'BurstManager brings ideas from the Linux scheduler BORE to the Mac, as a CLI tool.',
     figure: 'A terminal window with its history in rows',
     cols: {kind: 'Class', score: 'Burst score', nice: 'Nice value'},
     rows: [
@@ -199,10 +205,16 @@ const de: typeof en = {
     lead: 'Mehr als 3.500 Spiele seit 1960, Männer und Frauen, nach Kalendertag sortiert.',
     shots: [
       ['match', 'Das Spiel des Tages mit Torschützen'],
+      ['player', 'Jeder Torschütze mit Steckbrief'],
+      ['facts', 'Titel, Jubiläen und Rekorde'],
       ['record', 'Die Bilanz gegen jeden Gegner'],
       ['season', 'Jede Saison als Tabelle'],
       ['quiz', 'Ein Quiz mit echten Ergebnissen'],
+      ['reminder', 'Jeden Morgen eine Erinnerung'],
+      ['date', 'Jeder Kalendertag nach Wunsch'],
     ],
+    devices: 'Gerät',
+    halfOpen: 'Dieselbe Ansicht, halb aufgeklappt',
     gallery: 'Screenshots aus EintrachtHeute',
     data: 'Eine GitHub Action aktualisiert die Spieldaten dreimal täglich. Die App spricht Deutsch, Englisch, Französisch und Türkisch.',
     note: 'Ein Fanprojekt, kein offizielles Angebot von Eintracht Frankfurt.',
@@ -211,7 +223,7 @@ const de: typeof en = {
   },
   burst: {
     head: 'Welcher Prozess Vorrang verdient',
-    lead: 'BurstManager bringt Ideen aus dem Linux-Scheduler BORE auf den Mac, in einer einzigen Swift-Datei.',
+    lead: 'BurstManager bringt Ideen aus dem Linux-Scheduler BORE auf den Mac, als CLI-Werkzeug.',
     figure: 'Ein Terminalfenster mit seinem Verlauf in Zeilen',
     cols: {kind: 'Klasse', score: 'Burst-Wert', nice: 'Nice-Wert'},
     rows: [

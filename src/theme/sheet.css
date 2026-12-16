@@ -591,6 +591,22 @@
     --astryx-section-padding: var(--spacing-3);
   }
 
+  .astryx-tab {
+    min-height: 44px;
+    padding-inline: 18px;
+    --_tab-inset-inline-start: 18px;
+    --_tab-inset-inline-end: 18px;
+  }
+
+  .astryx-tab-list {
+    --_tab-list-inset-start: 18px;
+    --_tab-list-inset-end: 18px;
+  }
+
+  .astryx-tab-indicator {
+    display: none;
+  }
+
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
 
   .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }

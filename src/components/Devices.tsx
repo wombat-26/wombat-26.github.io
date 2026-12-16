@@ -1,0 +1,46 @@
+'use client';
+
+import {useState} from 'react';
+import {Tab, TabList} from '@astryxdesign/core/TabList';
+import {asset, type Copy, type Lang} from './copy';
+import {Gallery} from './Gallery';
+import {Pill} from './Pill';
+
+type View = {folder: string; width: number; height: number};
+
+/** The iPhone Duo shows each screen twice: on the front display and half open. */
+const devices: {id: string; name: string; views: View[]}[] = [
+  {id: 'air', name: 'iPhone Air', views: [{folder: 'air', width: 672, height: 1459}]},
+  {id: 'duo', name: 'iPhone Duo', views: [{folder: 'duo-front', width: 770, height: 1120}, {folder: 'duo-half', width: 1592, height: 1120}]},
+  {id: 'ipad', name: 'iPad', views: [{folder: 'ipad', width: 1080, height: 1440}]},
+];
+
+/** Screenshots of one app, with a tab for each device. */
+export function Devices({lang, t, arrows}: {lang: Lang; t: Copy['eintracht']; arrows: Copy['gallery']}) {
+  const [id, setId] = useState('air');
+  const device = devices.find(d => d.id === id) ?? devices[0];
+  return (
+    <>
+      <Pill value={id}>
+        <TabList role="tablist" aria-label={t.devices} value={id} onChange={setId} size="lg" edge="bleed">
+          {devices.map(d => <Tab key={d.id} value={d.id} label={d.name} panelId="devices-panel" />)}
+        </TabList>
+      </Pill>
+      <div id="devices-panel" role="tabpanel" aria-label={device.name} className={`device device-${device.id}`}>
+        <Gallery key={device.id} label={`${t.gallery}, ${device.name}`} t={arrows}>
+          {t.shots.flatMap(([name, caption]) => device.views.map((view, i) => (
+            <figure key={view.folder + name} className={`shot-${view.folder}`}>
+              <div className="frame">
+                <img
+                  src={asset(`/img/eintracht/${view.folder}-${name}-${lang}.webp`)} alt=""
+                  width={view.width} height={view.height} loading="lazy" decoding="async"
+                />
+              </div>
+              <figcaption>{i === 0 ? caption : t.halfOpen}</figcaption>
+            </figure>
+          )))}
+        </Gallery>
+      </div>
+    </>
+  );
+}

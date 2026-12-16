@@ -4,6 +4,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {asset, copy, type Lang} from './copy';
 import {Contact} from './Contact';
 import {Frame} from './Frame';
+import {Particles} from './Particles';
 import {legal, legalPath, owner, type LegalPage} from './legal';
 
 /** Kept out of search results, so that the postal address does not turn up there. */
@@ -29,9 +30,11 @@ export function Legal({lang, page}: {lang: Lang; page: LegalPage}) {
             {s.contact && page === 'privacy' && contact}
             {s.contact && page === 'imprint' && (
               <div className="legal-contact">
-                <div className="frame">
-                  <img src={asset('/img/portrait.webp')} alt={owner.name} width={735} height={980} decoding="async" />
-                </div>
+                <Particles timed>
+                  <div className="frame">
+                    <img src={asset('/img/portrait.webp')} alt={owner.name} width={735} height={980} decoding="async" />
+                  </div>
+                </Particles>
                 {contact}
               </div>
             )}

@@ -155,9 +155,11 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="band" id="contact" aria-labelledby="contact-title">
           <div className="wrap close">
-            <div className="frame portrait">
-              <img src={asset('/img/portrait.webp')} alt="Matthias Eckardt" width={735} height={980} loading="lazy" decoding="async" />
-            </div>
+            <Particles className="portrait">
+              <div className="frame">
+                <img src={asset('/img/portrait.webp')} alt="Matthias Eckardt" width={735} height={980} loading="lazy" decoding="async" />
+              </div>
+            </Particles>
             <Head id="contact" title={t.close.head}>{t.close.lead}</Head>
             <div className="actions">
               <Email label={t.close.email} />

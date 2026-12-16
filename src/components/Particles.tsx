@@ -5,6 +5,9 @@ import {useEffect, useRef, type ReactNode} from 'react';
 /** Room around the content in which the cloud may drift, in px. */
 const BLEED = 140;
 
+/** How long the picture takes to form when it does not follow the scroll position, in ms. */
+const DURATION = 1800;
+
 type Particle = {x: number; y: number; dx: number; dy: number; bend: number; wait: number; size: number; color: string};
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -61,8 +64,10 @@ function fromDrawing(svg: SVGSVGElement, box: DOMRect, out: Particle[]) {
  * Forms its pictures and drawings out of a cloud of particles while they scroll into view,
  * and dissolves them again on the way back. Without a script, or with reduced motion,
  * the content is simply there.
+ *
+ * `timed`: for content at the top of a page, where there is nothing to scroll. It forms once, by itself.
  */
-export function Particles({children, className}: {children: ReactNode; className?: string}) {
+export function Particles({children, className, timed = false}: {children: ReactNode; className?: string; timed?: boolean}) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -78,8 +83,10 @@ export function Particles({children, className}: {children: ReactNode; className
     let stale = true;
     let ready = false;
     let gone = false;
+    let start = 0; // Time of the first frame, for `timed`
 
     const progress = () => {
+      if (timed) return start ? clamp((performance.now() - start) / DURATION) : 0;
       const page = document.documentElement;
       if (page.scrollTop + innerHeight >= page.scrollHeight - 2) return 1;
       return clamp((innerHeight * 0.98 - el.getBoundingClientRect().top) / (innerHeight * 0.62));
@@ -126,14 +133,15 @@ export function Particles({children, className}: {children: ReactNode; className
 
     const tick = () => {
       frame = 0;
+      start ||= performance.now();
       const goal = progress();
       const gap = goal - shown;
-      shown = shown < 0 || Math.abs(gap) < 0.002 ? goal : shown + gap * 0.16;
+      shown = timed || shown < 0 || Math.abs(gap) < 0.002 ? goal : shown + gap * 0.16;
       draw(shown);
-      if (shown !== goal) wake();
+      if (shown !== goal || (timed && goal < 1)) wake();
     };
     const wake = () => {
-      if (ready && !frame && (stale || shown !== progress())) frame = requestAnimationFrame(tick);
+      if (ready && !frame && (stale || shown !== progress() || (timed && shown < 1))) frame = requestAnimationFrame(tick);
     };
     const moved = () => {
       stale = true;
@@ -153,6 +161,7 @@ export function Particles({children, className}: {children: ReactNode; className
       shown = progress();
       draw(shown);
       el.dataset.formed = '';
+      wake();
     }, {rootMargin: '1200px 0px'});
     near.observe(el);
 
@@ -173,10 +182,10 @@ export function Particles({children, className}: {children: ReactNode; className
       el.removeEventListener('load', moved, true);
       delete el.dataset.formed;
     };
-  }, []);
+  }, [timed]);
 
   return (
-    <div className={`particles${className ? ` ${className}` : ''}`} ref={root}>
+    <div data-timed={timed || undefined} className={`particles${className ? ` ${className}` : ''}`} ref={root}>
       {children}
       <canvas ref={canvas} aria-hidden="true" />
     </div>

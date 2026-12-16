@@ -13,7 +13,7 @@ export const links = {
   eintrachtData: 'https://github.com/wombat-26/eintracht-heute-data',
   eintrachtJson: 'https://raw.githubusercontent.com/wombat-26/eintracht-heute-data/main/data/seed_matches.json',
   github: 'https://github.com/wombat-26',
-  blog: 'https://wombat-26.github.io/me/blog/manni-blogbeitrag-v3.html',
+  blog: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
   linkedin: 'https://www.linkedin.com/in/meckardt26/',
 };
 
@@ -24,7 +24,7 @@ const en = {
     'Technical writer in Munich. My MadCap Converter turns Flare projects into AsciiDoc or Writerside, no Flare licence needed. Plus three Apple apps and a CLI tool.',
   skip: 'Skip to content',
   nav: {label: 'Main', projects: 'Projects', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
-  cv: 'https://wombat-26.github.io/me/cv-english.html',
+  cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['I document software by day.', 'These five I built.'],
     lede: 'Senior technical writer in Munich. One converter, three Apple apps, one command line tool.',
@@ -181,7 +181,7 @@ const de: typeof en = {
     'Technical Writer in München. Mein MadCap Converter macht aus Flare-Projekten AsciiDoc oder Writerside, ohne Flare-Lizenz. Dazu drei Apple-Apps und ein CLI-Tool.',
   skip: 'Zum Inhalt springen',
   nav: {label: 'Hauptnavigation', projects: 'Projekte', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
-  cv: 'https://wombat-26.github.io/me/',
+  cv: 'https://quelltext-klartext.de/me/',
   hero: {
     head: ['Ich dokumentiere Software.', 'Fünf habe ich gebaut.'],
     lede: 'Senior Technical Writer in München. Ein Konverter, drei Apple-Apps, ein Kommandozeilenwerkzeug.',

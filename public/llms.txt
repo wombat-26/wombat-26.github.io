@@ -10,7 +10,7 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 
 - [Web app](https://madcapflare.netlify.app): convert files or a whole project folder in the browser
 - [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
-- [Description with sample topic, output and questions](https://wombat-26.github.io/#converter)
+- [Description with sample topic, output and questions](https://quelltext-klartext.de/#converter)
 
 ## Apple apps and tools
 
@@ -18,20 +18,20 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 - [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
 - [MoonToolX](https://github.com/wombat-26/MoonToolX): app and widget for macOS 27 that shows the distance between Earth and Moon to the second, based on JPL DE440 data
 - [Mycologia](https://github.com/wombat-26/Mycologia): iPhone and iPad app with 140 mushroom plates by Anna Maria Hussey and Frances Reed, 1847 and 1855
-- [BurstManager](https://wombat-26.github.io/#burstmanager): macOS command line prototype that scores processes and suggests a priority, after the Linux scheduler BORE
+- [BurstManager](https://quelltext-klartext.de/#burstmanager): macOS command line prototype that scores processes and suggests a priority, after the Linux scheduler BORE
 
 ## Writing
 
-- [Wenn die Doku beweisen muss, dass sie noch stimmt](https://wombat-26.github.io/me/blog/manni-blogbeitrag-v3.html): blog post in German, September 2026, about manni, a command line toolkit that checks documentation against JSON schemas, source code lines and axe-core
+- [Wenn die Doku beweisen muss, dass sie noch stimmt](https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html): blog post in German, September 2026, about manni, a command line toolkit that checks documentation against JSON schemas, source code lines and axe-core
 
 ## About the author
 
-- [CV in English](https://wombat-26.github.io/me/cv-english.html)
-- [CV in German](https://wombat-26.github.io/me/)
-- [Portfolio of writing samples](https://wombat-26.github.io/me/portfolio-page.html)
+- [CV in English](https://quelltext-klartext.de/me/cv-english.html)
+- [CV in German](https://quelltext-klartext.de/me/)
+- [Portfolio of writing samples](https://quelltext-klartext.de/me/portfolio-page.html)
 - [LinkedIn](https://www.linkedin.com/in/meckardt26/)
 - [GitHub](https://github.com/wombat-26)
 
 ## Optional
 
-- [German version of the website](https://wombat-26.github.io/de/)
+- [German version of the website](https://quelltext-klartext.de/de/)

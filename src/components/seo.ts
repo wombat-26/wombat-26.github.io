@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import {copy, links, type Lang} from './copy';
 
 /** Search engines and AI assistants: page metadata and structured data (schema.org). Facts here must also be visible on the page. */
-export const origin = 'https://wombat-26.github.io';
+export const origin = 'https://quelltext-klartext.de';
 const home: Record<Lang, string> = {en: '/', de: '/de/'};
 const languages = {en: home.en, de: home.de, 'x-default': home.en};
 
@@ -44,14 +44,14 @@ export function structuredData(lang: Lang) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Person', '@id': person, name: 'Matthias Eckardt', url: origin, image: `${origin}/img/portrait.webp`,
+        '@type': 'Person', '@id': person, name: 'Matthias Eckardt', url: `${origin}/`, image: `${origin}/img/portrait.webp`,
         jobTitle: 'Senior Technical Writer', description: t.hero.lede,
         address: {'@type': 'PostalAddress', addressLocality: lang === 'en' ? 'Munich' : 'München', addressCountry: 'DE'},
         knowsAbout: ['Technical writing', 'Docs-as-code', 'API documentation', 'MadCap Flare', 'AsciiDoc', 'Writerside', 'SwiftUI'],
         knowsLanguage: ['de', 'en'],
         sameAs: [links.linkedin, links.github],
       },
-      {'@type': 'WebSite', '@id': `${origin}/#website`, name: 'Matthias Eckardt', url: origin, inLanguage: ['en', 'de'], publisher: {'@id': person}},
+      {'@type': 'WebSite', '@id': `${origin}/#website`, name: 'Matthias Eckardt', alternateName: ['Quelltext Klartext', 'quelltext-klartext.de'], url: `${origin}/`, inLanguage: ['en', 'de'], publisher: {'@id': person}},
       {
         '@type': 'ProfilePage', '@id': `${url}#page`, url, name: t.title, description: t.description, inLanguage: lang,
         isPartOf: {'@id': `${origin}/#website`}, mainEntity: {'@id': person},

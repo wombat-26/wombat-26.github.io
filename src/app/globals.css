@@ -936,6 +936,18 @@ main > .hero {
   font-style: normal;
 }
 
+.legal-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-lg) var(--space-xl);
+  margin-block-start: var(--space-md);
+}
+
+.legal-contact .frame {
+  width: 200px;
+}
+
 .legal ul {
   padding-inline-start: 1.25em;
   list-style: disc;

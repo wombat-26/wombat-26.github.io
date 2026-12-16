@@ -64,7 +64,16 @@ export function Site({lang}: {lang: Lang}) {
         <section className="band" id="converter" aria-labelledby="converter-title">
           <div className="wrap">
             <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
+            <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong></p>
             <Conversion t={t.converter} />
+            <dl className="facts converter-facts">
+              {t.converter.facts.map(([term, text]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
             <div className="actions">
               <Button label={t.converter.primary} href={links.converterApp} {...ext} />
               <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>

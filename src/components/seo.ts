@@ -7,17 +7,17 @@ const home: Record<Lang, string> = {en: '/', de: '/de/'};
 const languages = {en: home.en, de: home.de, 'x-default': home.en};
 
 export function homeMetadata(lang: Lang): Metadata {
-  const {title, description} = copy[lang];
-  const image = {url: `/img/quelltext-klartext-${lang}.png`, width: 1200, height: 630, alt: title};
+  const {title, shareTitle, description} = copy[lang]; // shareTitle: link cards (LinkedIn etc.)
+  const image = {url: `/img/senior-technical-writer-${lang}.png`, width: 1200, height: 630, alt: shareTitle};
   return {
     title,
     description,
     alternates: {canonical: home[lang], languages},
     openGraph: {
-      type: 'website', url: home[lang], siteName: 'Matthias Eckardt', title, description, images: [image],
+      type: 'website', url: home[lang], siteName: 'Matthias Eckardt', title: shareTitle, description, images: [image],
       locale: lang === 'en' ? 'en_GB' : 'de_DE', alternateLocale: lang === 'en' ? 'de_DE' : 'en_GB',
     },
-    twitter: {card: 'summary_large_image', title, description, images: [image]},
+    twitter: {card: 'summary_large_image', title: shareTitle, description, images: [image]},
     robots: {index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1},
   };
 }

@@ -620,6 +620,11 @@ main > .hero {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  touch-action: manipulation; /* Two quick taps turn twice instead of zooming */
+}
+
+.gallery-track:is([data-back][data-side='-1'], [data-forward][data-side='1']) {
+  cursor: pointer;
 }
 
 .gallery-track::-webkit-scrollbar {

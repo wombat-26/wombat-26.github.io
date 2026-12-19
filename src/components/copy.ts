@@ -64,7 +64,7 @@ const en = {
       ['Word too', 'Turns .docx files into the same formats'],
       ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
     ],
-    faqHead: 'Questions about moving away from Flare',
+    faqHead: 'FAQs about moving away from Flare',
     faq: [
       ['Can I convert a MadCap Flare project without a Flare licence?', 'Yes. MadCap Converter reads the project files directly, that is the Content and Project folders. Flare does not have to be installed.'],
       ['What is kept when Flare becomes AsciiDoc?', 'Variables become AsciiDoc attributes, tables of contents become books, and snippets can become includes. Conditions are resolved or kept, and glossary, images and cross-references come along.'],
@@ -222,7 +222,7 @@ const de: typeof en = {
       ['Auch Word', 'Wandelt .docx-Dateien in dieselben Formate um'],
       ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
     ],
-    faqHead: 'Fragen zum Umstieg von Flare',
+    faqHead: 'FAQs zum Umstieg von Flare',
     faq: [
       ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],
       ['Was bleibt erhalten, wenn aus Flare AsciiDoc wird?', 'Variablen werden zu AsciiDoc-Attributen, Inhaltsverzeichnisse zu Büchern und Snippets auf Wunsch zu Includes. Bedingungen werden aufgelöst oder beibehalten. Glossar, Bilder und Querverweise kommen mit.'],

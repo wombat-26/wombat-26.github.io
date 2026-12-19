@@ -5,6 +5,7 @@ import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {Text} from '@astryxdesign/core/Text';
 import type {Copy} from './copy';
+import {asciidocLanguage, writersideLanguage} from './codeLanguages';
 import {asciidoc, flare, writerside} from './sampleTopic';
 
 export function Conversion({t}: {t: Copy['converter']}) {
@@ -26,6 +27,7 @@ export function Conversion({t}: {t: Copy['converter']}) {
         </div>
         <CodeBlock
           code={format === 'asciidoc' ? asciidoc : writerside}
+          language={format === 'asciidoc' ? asciidocLanguage : writersideLanguage}
           title={format === 'asciidoc' ? 'CreateActivity.adoc' : 'create-an-activity.md'}
           hasLanguageLabel={false}
           hasCopyButton={false}

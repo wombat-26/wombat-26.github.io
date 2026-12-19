@@ -23,6 +23,10 @@
   --color-rule: oklch(30% 0.1 260 / 0.85);
   --color-rule-2: oklch(30% 0.1 260 / 0.26);
   --color-line-soft: oklch(62% 0.06 256);
+  /* Syntax colours: a red correction pencil, a moss green and a sepia beside the blue ink */
+  --color-pencil: oklch(47% 0.135 32);
+  --color-moss: oklch(44% 0.075 160);
+  --color-sepia: oklch(45% 0.085 70);
   --color-on-ink: var(--color-paper);
   --color-focus: var(--color-ink);
 

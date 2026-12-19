@@ -14,6 +14,9 @@ const muted = 'var(--color-muted)';
 const rule = 'var(--color-rule)';
 const rule2 = 'var(--color-rule-2)';
 const onInk = 'var(--color-on-ink)';
+const pencil = 'var(--color-pencil)';
+const moss = 'var(--color-moss)';
+const sepia = 'var(--color-sepia)';
 
 export const sheetTheme = defineTheme({
   name: 'sheet',
@@ -46,18 +49,18 @@ export const sheetTheme = defineTheme({
     '--color-neutral': paper2,
     '--color-syntax-background': paper3,
     '--color-syntax-comment': muted,
-    '--color-syntax-keyword': ink,
+    '--color-syntax-keyword': pencil,
     '--color-syntax-tag': ink,
-    '--color-syntax-attribute': muted,
-    '--color-syntax-string': ink2,
+    '--color-syntax-attribute': pencil,
+    '--color-syntax-string': moss,
     '--color-syntax-punctuation': muted,
-    '--color-syntax-operator': muted,
-    '--color-syntax-property': ink,
+    '--color-syntax-operator': pencil,
+    '--color-syntax-property': pencil,
     '--color-syntax-function': ink,
     '--color-syntax-variable': ink,
-    '--color-syntax-constant': ink2,
-    '--color-syntax-number': ink2,
-    '--color-syntax-type': ink,
+    '--color-syntax-constant': sepia,
+    '--color-syntax-number': sepia,
+    '--color-syntax-type': ink2,
   },
   components: {
     tab: {base: {minHeight: '44px', paddingInline: '18px'}},

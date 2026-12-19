@@ -301,7 +301,7 @@ const de: typeof en = {
     lead: 'Jedes Spiel ist ein JSON-Objekt mit Mannschaften, Ergebnis, Saison und Quelle. JSON Crack zeichnet es als Graph: Der große Kasten ist das Spiel, Linien führen zu je einem Kasten pro Tor mit Minute und Torschütze. Zuerst sehen Sie das zuletzt gespielte Spiel. Wählen Sie einen anderen Tag oder ein anderes Spiel, ziehen oder zoomen Sie.',
     open: 'JSON des letzten Spiels öffnen',
     close: 'Schließen',
-    note: 'Nur lesen. Ihr Browser holt die Daten beim Öffnen von GitHub. Es wird nichts zurückgeschrieben.',
+    note: 'Nur lesender Zugriff. Ihr Browser holt die Daten beim Öffnen von GitHub. Es wird nichts zurückgeschrieben.',
     failed: 'GitHub hat die Daten nicht geliefert. Bitte versuchen Sie es noch einmal.',
     day: 'Tag',
     month: 'Monat',

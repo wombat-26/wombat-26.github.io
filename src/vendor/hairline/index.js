@@ -5948,6 +5948,13 @@ var LAY_HELP = [
   ], sel: [91.5, 19.5, 111.5, 24.5] }
 ];
 var mountHelp = layered(LAY_HELP);
+/** Moves a figure as if the pointer were at pt (viewBox units, 400 x 320); null lets it go. */
+function steer(el, pt) {
+  const on = handlers.get(el);
+  if (!on) return;
+  if (pt) on.move(pt);
+  else on.leave({ pointerType: "mouse" });
+}
 function help(el, options) {
   return create({
     id: "help",
@@ -5958,6 +5965,7 @@ function help(el, options) {
 }
 export {
   help,
+  steer,
   basket,
   branches,
   cabinet,

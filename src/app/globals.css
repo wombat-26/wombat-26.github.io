@@ -522,6 +522,37 @@ main > .hero {
   margin-block-end: var(--space-lg);
 }
 
+.converter-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.converter-figure {
+  --hairline-plate: var(--color-paper-2);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: var(--color-ink-2);
+  --hairline-mid: var(--color-muted);
+  --hairline-lo: var(--color-line-soft);
+  --hairline-stroke: 1.25;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+
+@media (max-width: 60rem) {
+  .converter-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .converter-figure {
+    max-width: 420px;
+    margin-block-end: var(--space-xl);
+  }
+}
+
 .converter-start {
   margin-block: var(--space-lg) var(--space-2xl);
 }

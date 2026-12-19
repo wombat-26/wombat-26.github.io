@@ -65,6 +65,8 @@ const en = {
       ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
     ],
     faqHead: 'FAQs about moving away from Flare',
+    figureSettle: 'Twelve crooked tiles around a hub; as the pointer comes near, they slide into a tree',
+    figureExploded: 'An app window in four layers; moving across opens the gap, moving down picks a layer',
     faq: [
       ['Can I convert a MadCap Flare project without a Flare licence?', 'Yes. MadCap Converter reads the project files directly, that is the Content and Project folders. Flare does not have to be installed.'],
       ['What is kept when Flare becomes AsciiDoc?', 'Variables become AsciiDoc attributes, tables of contents become books, and snippets can become includes. Conditions are resolved or kept, and glossary, images and cross-references come along.'],
@@ -223,6 +225,8 @@ const de: typeof en = {
       ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
     ],
     faqHead: 'FAQs zum Umstieg von Flare',
+    figureSettle: 'Zwölf schiefe Kacheln um einen Knoten; nähert sich der Mauszeiger, ordnen sie sich zu einem Baum',
+    figureExploded: 'Ein App-Fenster in vier Ebenen; quer bewegt öffnet sich der Abstand, nach unten wird eine Ebene gewählt',
     faq: [
       ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],
       ['Was bleibt erhalten, wenn aus Flare AsciiDoc wird?', 'Variablen werden zu AsciiDoc-Attributen, Inhaltsverzeichnisse zu Büchern und Snippets auf Wunsch zu Includes. Bedingungen werden aufgelöst oder beibehalten. Glossar, Bilder und Querverweise kommen mit.'],

@@ -4,6 +4,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {Format, Terminal} from '@lucasmarkes/hairline/react';
+import {ConverterFigure} from './ConverterFigure';
 import {Conversion} from './Conversion';
 import {asset, copy, links, type Lang} from './copy';
 import {Devices} from './Devices';
@@ -63,11 +64,16 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="band" id="converter" aria-labelledby="converter-title">
           <div className="wrap">
-            <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
-            <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong> {t.converter.cost}</p>
-            <div className="actions converter-start">
-              <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
-              <Link href="#converter-questions" hasUnderline>{t.converter.faqHead}</Link>
+            <div className="converter-intro">
+              <div>
+                <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
+                <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong> {t.converter.cost}</p>
+                <div className="actions converter-start">
+                  <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
+                  <Link href="#converter-questions" hasUnderline>{t.converter.faqHead}</Link>
+                </div>
+              </div>
+              <ConverterFigure t={t.converter} />
             </div>
             <Conversion t={t.converter} />
             <dl className="facts converter-facts">

@@ -1,13 +1,22 @@
-import {Exploded} from '@lucasmarkes/hairline/react';
+'use client';
+
+import {useEffect, useRef} from 'react';
+import {help} from '@/vendor/hairline/index.js';
 import {Particles} from './Particles';
 import type {Copy} from './copy';
 
-/** An app window in layers beside the converter intro: topics, snippets, variables, conditions. */
+/** An online help page in layers beside the converter intro: window, contents, topic, breadcrumbs. */
 export function ConverterFigure({t}: {t: Copy['converter']}) {
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!el.current) return;
+    const figure = help(el.current, {label: t.figure, intensity: 0.8});
+    return () => figure.destroy();
+  }, [t.figure]);
   return (
     <figure className="converter-figure">
       <Particles>
-        <Exploded label={t.figure} intensity={0.8} />
+        <div ref={el} style={{aspectRatio: '5 / 4'}} />
       </Particles>
     </figure>
   );

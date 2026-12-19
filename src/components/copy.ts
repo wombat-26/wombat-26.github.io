@@ -46,7 +46,7 @@ const en = {
     cols: {name: 'Project', what: 'What it does', on: 'Runs on', since: 'Since', get: 'Get it'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Turns MadCap Flare projects into AsciiDoc or Writerside', on: 'Web, command line', since: '2024', get: 'Open the app', href: links.converterApp},
-      {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows how Eintracht Frankfurt played on this day', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
+      {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows every Eintracht Frankfurt match since 1960', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
       {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Prototype', href: ''},
       {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Opens two mushroom folios, 1847 and 1855, plate by plate', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.en},
@@ -65,7 +65,7 @@ const en = {
       ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
     ],
     faqHead: 'FAQs about moving away from Flare',
-    figure: 'An app window in four layers; moving across opens the gap, moving down picks a layer',
+    figure: 'An online help page taken apart into layers: window, table of contents, topic and breadcrumbs',
     faq: [
       ['Can I convert a MadCap Flare project without a Flare licence?', 'Yes. MadCap Converter reads the project files directly, that is the Content and Project folders. Flare does not have to be installed.'],
       ['What is kept when Flare becomes AsciiDoc?', 'Variables become AsciiDoc attributes, tables of contents become books, and snippets can become includes. Conditions are resolved or kept, and glossary, images and cross-references come along.'],
@@ -205,7 +205,7 @@ const de: typeof en = {
     cols: {name: 'Projekt', what: 'Was es tut', on: 'Läuft auf', since: 'Seit', get: 'Will ich haben'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Wandelt MadCap-Flare-Projekte in AsciiDoc oder Writerside um', on: 'Web, Kommandozeile', since: '2024', get: 'App öffnen', href: links.converterApp},
-      {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt, wie Eintracht Frankfurt an diesem Tag gespielt hat', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
+      {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt alle Spiele von Eintracht Frankfurt seit 1960', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
       {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Prototyp', href: ''},
       {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Öffnet zwei Pilzbücher, 1847 und 1855, Tafel für Tafel', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.de},
@@ -224,7 +224,7 @@ const de: typeof en = {
       ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
     ],
     faqHead: 'FAQs zum Umstieg von Flare',
-    figure: 'Ein App-Fenster in vier Ebenen; quer bewegt öffnet sich der Abstand, nach unten wird eine Ebene gewählt',
+    figure: 'Eine Online-Hilfe in Ebenen zerlegt: Fenster, Inhaltsverzeichnis, Thema und Breadcrumbs',
     faq: [
       ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],
       ['Was bleibt erhalten, wenn aus Flare AsciiDoc wird?', 'Variablen werden zu AsciiDoc-Attributen, Inhaltsverzeichnisse zu Büchern und Snippets auf Wunsch zu Includes. Bedingungen werden aufgelöst oder beibehalten. Glossar, Bilder und Querverweise kommen mit.'],

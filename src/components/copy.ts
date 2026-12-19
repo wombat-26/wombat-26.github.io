@@ -140,7 +140,7 @@ const en = {
   json: {
     head: 'The data behind the app',
     lead: 'Each match is one JSON object with teams, score, season and source. JSON Crack draws it as a graph: the large box is the match, and lines lead to one box per goal, with minute and scorer. It opens with the last match played. Choose another day or match, drag or zoom.',
-    open: 'Open the match JSON',
+    open: 'Open latest match JSON',
     close: 'Close',
     note: 'Read-only. Your browser fetches the data from GitHub when you open it. Nothing is written back.',
     failed: 'GitHub did not deliver the data. Please try again.',
@@ -299,7 +299,7 @@ const de: typeof en = {
   json: {
     head: 'Die Daten hinter der App',
     lead: 'Jedes Spiel ist ein JSON-Objekt mit Mannschaften, Ergebnis, Saison und Quelle. JSON Crack zeichnet es als Graph: Der große Kasten ist das Spiel, Linien führen zu je einem Kasten pro Tor mit Minute und Torschütze. Zuerst sehen Sie das zuletzt gespielte Spiel. Wählen Sie einen anderen Tag oder ein anderes Spiel, ziehen oder zoomen Sie.',
-    open: 'Spiel-JSON öffnen',
+    open: 'JSON des letzten Spiels öffnen',
     close: 'Schließen',
     note: 'Nur lesen. Ihr Browser holt die Daten beim Öffnen von GitHub. Es wird nichts zurückgeschrieben.',
     failed: 'GitHub hat die Daten nicht geliefert. Bitte versuchen Sie es noch einmal.',

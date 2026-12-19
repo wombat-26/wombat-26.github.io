@@ -17,7 +17,7 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 - [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone, iPad and Mac app that shows what Eintracht Frankfurt played on this day. More than 3,500 matches since 1960, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
 - [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
 - [MoonToolX](https://github.com/wombat-26/MoonToolX): app and widget for macOS 27 that shows the distance between Earth and Moon to the second, based on JPL DE440 data
-- [Mycologia](https://github.com/wombat-26/Mycologia): iPhone and iPad app with 140 mushroom plates by Anna Maria Hussey and Frances Reed, 1847 and 1855
+- [Mycologia](https://apps.apple.com/app/mycologia/id6848523565): iPhone and iPad app with 140 mushroom plates by Anna Maria Hussey and Frances Reed, 1847 and 1855 ([source](https://github.com/wombat-26/Mycologia))
 - [BurstManager](https://quelltext-klartext.de/#burstmanager): macOS command line prototype that scores processes and suggests a priority, after the Linux scheduler BORE
 
 ## Writing

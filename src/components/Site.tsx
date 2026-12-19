@@ -150,7 +150,7 @@ export function Site({lang}: {lang: Lang}) {
               />
             </Particles>
             <div className="actions">
-              <Text as="p" display="block">{t.mycologia.store}</Text>
+              <Button label={t.mycologia.primary} href={links.mycologiaStore[lang]} {...ext} />
               <Link href={links.mycologiaSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.mycologia.secondary}</Link>
             </div>
           </div>

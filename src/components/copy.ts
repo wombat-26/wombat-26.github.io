@@ -205,7 +205,7 @@ const de: typeof en = {
     cols: {name: 'Projekt', what: 'Was es tut', on: 'Läuft auf', since: 'Seit', get: 'Will ich haben'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Wandelt MadCap-Flare-Projekte in AsciiDoc oder Writerside um', on: 'Web, Kommandozeile', since: '2024', get: 'App öffnen', href: links.converterApp},
-      {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt, was Eintracht Frankfurt an diesem Tag gespielt hat', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
+      {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt, wie Eintracht Frankfurt an diesem Tag gespielt hat', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
       {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Prototyp', href: ''},
       {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Öffnet zwei Pilzbücher, 1847 und 1855, Tafel für Tafel', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.de},

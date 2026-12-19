@@ -46,7 +46,7 @@ const en = {
     cols: {name: 'Project', what: 'What it does', on: 'Runs on', since: 'Since', get: 'Get it'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Turns MadCap Flare projects into AsciiDoc or Writerside', on: 'Web, command line', since: '2024', get: 'Open the app', href: links.converterApp},
-      {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows what Eintracht Frankfurt played on this day', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
+      {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows how Eintracht Frankfurt played on this day', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
       {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Prototype', href: ''},
       {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Opens two mushroom folios, 1847 and 1855, plate by plate', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.en},

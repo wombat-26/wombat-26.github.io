@@ -64,7 +64,7 @@ export function structuredData(lang: Lang) {
       }),
       app('eintracht', {applicationCategory: 'SportsApplication', operatingSystem: 'iOS, iPadOS, macOS', installUrl: links.eintrachtStore, sameAs: links.eintrachtStore, inLanguage: ['de', 'en', 'fr', 'tr'], offers: free}),
       app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 27', downloadUrl: links.moonDownload, sameAs: links.moonSource, license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
-      app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', sameAs: links.mycologiaSource, inLanguage: ['en', 'de']}),
+      app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.mycologiaStore[lang], sameAs: [links.mycologiaStore.de, links.mycologiaSource], inLanguage: ['en', 'de']}),
       app('burstmanager', {applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS', softwareVersion: '1.1.0', creativeWorkStatus: 'Prototype'}),
       {
         '@type': 'BlogPosting', '@id': `${links.blog[lang]}#post`, url: links.blog[lang], headline: t.blog.head, description: t.blog.lead,

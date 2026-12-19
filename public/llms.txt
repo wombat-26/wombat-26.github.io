@@ -22,7 +22,7 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 
 ## Writing
 
-- [Wenn die Doku beweisen muss, dass sie noch stimmt](https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html): blog post in German, September 2026, about manni, a command line toolkit that checks documentation against JSON schemas, source code lines and axe-core
+- [When docs have to prove they're still right](https://quelltext-klartext.de/me/blog/manni-blog-post-en.html): blog post, September 2026, about manni, a command line toolkit that checks documentation against JSON schemas, source code lines and axe-core ([German version](https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html))
 
 ## About the author
 

@@ -171,7 +171,7 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="wrap blog" id="blog" aria-labelledby="blog-title">
           <Head id="blog" title={t.blog.head}>{t.blog.lead}</Head>
-          <Button label={t.blog.primary} href={links.blog} />
+          <Button label={t.blog.primary} href={links.blog[lang]} />
         </section>
 
         <section className="band" id="contact" aria-labelledby="contact-title">

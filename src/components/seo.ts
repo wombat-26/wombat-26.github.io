@@ -67,8 +67,8 @@ export function structuredData(lang: Lang) {
       app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', sameAs: links.mycologiaSource, inLanguage: ['en', 'de']}),
       app('burstmanager', {applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS', softwareVersion: '1.1.0', creativeWorkStatus: 'Prototype'}),
       {
-        '@type': 'BlogPosting', '@id': `${links.blog}#post`, url: links.blog, headline: copy.de.blog.head, description: t.blog.lead,
-        inLanguage: 'de', datePublished: '2026-09-14', author: {'@id': person},
+        '@type': 'BlogPosting', '@id': `${links.blog[lang]}#post`, url: links.blog[lang], headline: t.blog.head, description: t.blog.lead,
+        inLanguage: lang, datePublished: '2026-09-14', author: {'@id': person},
       },
       {
         '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, about: {'@id': `${origin}/#converter`},

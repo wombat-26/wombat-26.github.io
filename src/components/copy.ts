@@ -13,7 +13,10 @@ export const links = {
   eintrachtData: 'https://github.com/wombat-26/eintracht-heute-data',
   eintrachtJson: 'https://raw.githubusercontent.com/wombat-26/eintracht-heute-data/main/data/seed_matches.json',
   github: 'https://github.com/wombat-26',
-  blog: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
+  blog: {
+    en: 'https://quelltext-klartext.de/me/blog/manni-blog-post-en.html',
+    de: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
+  },
   linkedin: 'https://www.linkedin.com/in/meckardt26/',
 };
 
@@ -159,9 +162,9 @@ const en = {
     note: 'Still an experimental prototype; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
   },
   blog: {
-    head: 'When docs must prove they still hold true',
-    lead: 'A default value changes in the code, the docs keep the old one, and no link checker notices. My blog post of September 2026 looks at manni, a command line toolkit that checks sentences in the docs against lines of source code.',
-    primary: 'Read the post (in German)',
+    head: "When docs have to prove they're still right",
+    lead: 'A default value changes in the code, the docs keep the old one, and no link checker notices. My blog post from September 2026 looks at manni, a command line toolkit that checks sentences in the docs against lines of source code.',
+    primary: 'Read the post',
   },
   close: {
     head: 'Documentation is my day job',

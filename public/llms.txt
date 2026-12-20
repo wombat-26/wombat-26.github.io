@@ -8,7 +8,7 @@ Matthias Eckardt has over 12 years of experience in software documentation, most
 
 MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Writerside help modules. It reads the Flare source files directly, so no MadCap Flare licence is needed. Variables, snippets, conditions, targets, glossary, images, cross-references and tables of contents are carried over. It also converts Word files (.docx). General converters such as Pandoc see only the HTML of a Flare topic and do not know these Flare features. It runs as a web app or on the command line; the source is on GitHub under the ISC licence. Not affiliated with MadCap Software.
 
-- [Web app](https://madcapflare.netlify.app): upload files or a whole project folder; the conversion runs on a server
+- [Web app](https://madcapflare.netlify.app): upload files or a whole project folder; the hosted app converts on a server, and it also runs locally
 - [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
 - [Description with sample topic and output](https://quelltext-klartext.de/#converter)
 - [Questions about moving away from Flare](https://quelltext-klartext.de/faq/)

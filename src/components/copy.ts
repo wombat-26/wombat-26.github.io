@@ -74,7 +74,7 @@ const en = {
   },
   tools: {
     head: 'How I like to work',
-    lead: 'I am looking for a team that reviews and ships docs like code, or wants to get there.',
+    lead: 'I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome.',
     rows: [
       ['Writing', 'AsciiDoc, Markdown, Writerside'],
       ['Checking', 'Vale'],
@@ -263,7 +263,7 @@ const de: typeof en = {
   },
   tools: {
     head: 'So arbeite ich am liebsten',
-    lead: 'Ich suche ein Team, in dem Doku wie Code geprüft und ausgeliefert wird, oder das dorthin will.',
+    lead: 'Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen.',
     rows: [
       ['Schreiben', 'AsciiDoc, Markdown, Writerside'],
       ['Prüfen', 'Vale'],

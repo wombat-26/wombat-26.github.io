@@ -16,11 +16,16 @@ const devices: {id: string; name: string; views: View[]}[] = [
   {id: 'ipad', name: 'iPad', views: [{folder: 'ipad', width: 1080, height: 1440}]},
 ];
 
+/** How many screens show before "Show all". */
+const FIRST = 4;
+
 /** Screenshots of one app, with a tab for each device. A film, if there is one, comes first on the iPhone Air. */
 export function Devices({app, shots, label, film, lang, t}: {
   app: string; shots: string[][]; label: string; film?: Film; lang: Lang; t: Copy['gallery'];
 }) {
   const [id, setId] = useState('air');
+  const [all, setAll] = useState(false);
+  const visible = all ? shots : shots.slice(0, FIRST);
   const device = devices.find(d => d.id === id) ?? devices[0];
   const panel = `${app}-devices`;
   return (
@@ -44,7 +49,7 @@ export function Devices({app, shots, label, film, lang, t}: {
               <figcaption>{film.caption}</figcaption>
             </figure>
           )}
-          {shots.flatMap(([name, caption]) => [
+          {visible.flatMap(([name, caption]) => [
             ...device.views.map((view, i) => (
               <figure key={view.folder + name} className={`shot-${view.folder}`}>
                 <div className="frame">
@@ -57,6 +62,11 @@ export function Devices({app, shots, label, film, lang, t}: {
               </figure>
             )),
           ])}
+          {!all && shots.length > FIRST && (
+            <figure className="gallery-more">
+              <button type="button" onClick={() => setAll(true)}>{t.more} ({shots.length})</button>
+            </figure>
+          )}
         </Gallery>
       </div>
     </>

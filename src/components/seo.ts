@@ -62,17 +62,13 @@ export function structuredData(lang: Lang) {
         installUrl: links.converterApp, sameAs: links.converterSource, softwareVersion: '1.2.0', license: 'https://opensource.org/license/isc-license-txt',
         featureList: t.converter.facts.map(([term, text]) => `${term}: ${text}`), offers: free,
       }),
-      app('eintracht', {applicationCategory: 'SportsApplication', operatingSystem: 'iOS, iPadOS, macOS', installUrl: links.eintrachtStore, sameAs: links.eintrachtStore, inLanguage: ['de', 'en', 'fr', 'tr'], offers: free}),
+      app('eintracht', {applicationCategory: 'SportsApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.eintrachtStore, sameAs: links.eintrachtStore, inLanguage: ['de', 'en', 'fr', 'tr'], offers: free}),
       app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 27', downloadUrl: links.moonDownload, sameAs: links.moonSource, license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
       app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.mycologiaStore[lang], sameAs: [links.mycologiaStore.de, links.mycologiaSource], inLanguage: ['en', 'de']}),
       app('burstmanager', {applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS', softwareVersion: '1.1.0', creativeWorkStatus: 'Prototype'}),
       {
         '@type': 'BlogPosting', '@id': `${links.blog[lang]}#post`, url: links.blog[lang], headline: t.blog.head, description: t.blog.lead,
         inLanguage: lang, datePublished: '2026-09-14', author: {'@id': person},
-      },
-      {
-        '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, about: {'@id': `${origin}/#converter`},
-        mainEntity: t.converter.faq.map(([question, answer]) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}})),
       },
     ],
   };

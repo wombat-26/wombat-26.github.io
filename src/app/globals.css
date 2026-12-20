@@ -196,7 +196,16 @@ figcaption {
 /* Navigation */
 
 .nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  background: var(--color-paper);
   border-block-end: 1px solid var(--color-rule-2);
+}
+
+/* Jump targets stop below the fixed navigation. */
+html {
+  scroll-padding-block-start: var(--nav-height);
 }
 
 .nav-row {
@@ -242,10 +251,10 @@ figcaption {
 
 main > .hero {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
   align-items: center;
   gap: var(--space-2xl);
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-xl);
 }
 
 .hero-text {
@@ -257,7 +266,7 @@ main > .hero {
   margin-block-start: var(--space-md);
 }
 
-.hero-figure,
+.toy-figure,
 .burst-figure {
   --hairline-plate: var(--color-paper);
   --hairline-hi: var(--color-ink);
@@ -269,20 +278,75 @@ main > .hero {
 
 /* The figure's 400 x 320 canvas has wide empty edges: enlarge it and trim them,
    so the drawing fills its column and the caption sits right below. */
-.hero-figure {
+.toy-figure {
   overflow-x: clip;
 }
 
-.hero-figure > div {
+.toy-figure > div {
   width: 117.6%;
   max-width: none;
   margin: -17% -8.8% -18%;
 }
 
-.hero-figure figcaption {
+.toy-figure figcaption {
   position: relative;
   text-align: center;
   text-wrap: balance;
+}
+
+/* Hero sample: the Flare topic above its output */
+.hero-sample .conversion {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-md);
+}
+
+.hero-sample .conversion-side {
+  grid-template-rows: auto;
+}
+
+.hero-sample .conversion-head {
+  min-height: 0;
+  margin-block-end: var(--space-xs);
+}
+
+.hero-sample figcaption {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+/* Blog, with the toy beside it */
+.blog {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.email-shown {
+  align-self: center;
+  font-family: var(--font-outlier);
+  user-select: all;
+}
+
+/* "Show all screenshots" at the end of a gallery row */
+.gallery-more {
+  align-self: stretch;
+  display: grid;
+}
+
+.gallery-more button {
+  min-height: 240px;
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-rule);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gallery-more button:hover {
+  background: var(--color-paper-2);
 }
 
 /* Project register */
@@ -554,7 +618,23 @@ main > .hero {
 }
 
 .converter-start {
-  margin-block: var(--space-lg) var(--space-2xl);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  margin-block: var(--space-lg) 0;
+}
+
+.converter-server {
+  flex: 1 1 22rem;
+  max-width: 44ch;
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.converter-facts {
+  margin-block-start: var(--space-2xl);
 }
 
 .converter-answer {
@@ -760,45 +840,6 @@ main > .hero {
   }
 }
 
-/* Headings and panels come together from a grid of dots while they enter the page. */
-
-@property --dot {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-@keyframes from-dots {
-  0% {
-    --dot: 1px;
-    opacity: 0.6;
-    mask-image: radial-gradient(circle, black var(--dot), transparent calc(var(--dot) + 0.5px));
-  }
-
-  99% {
-    --dot: 6px;
-    opacity: 1;
-    mask-image: radial-gradient(circle, black var(--dot), transparent calc(var(--dot) + 0.5px));
-  }
-
-  100% {
-    --dot: 6px;
-    opacity: 1;
-    mask-image: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    :is(.head, .conversion, .facts, .projects) {
-      mask: radial-gradient(circle, black var(--dot), transparent calc(var(--dot) + 0.5px)) 0 0 / 7px 7px;
-      animation: from-dots linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 28%;
-    }
-  }
-}
-
 .aside-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -897,11 +938,22 @@ main > .hero {
     padding-block: var(--space-xl);
   }
 
-  .hero-figure,
+  .toy-figure,
   .burst-figure {
     width: 100%;
     max-width: 520px;
     margin-inline: auto;
+  }
+
+  .blog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Phones: the code is cut short with a fade; the full sample is in the converter's repository. */
+  .hero-sample .conversion-side pre {
+    max-height: 13.5em;
+    overflow: hidden;
+    mask-image: linear-gradient(black 70%, transparent);
   }
 
   .conversion {
@@ -921,6 +973,10 @@ main > .hero {
   /* No room for both on one line: the row is swiped here. */
   .device .gallery-arrows {
     display: none;
+  }
+
+  html {
+    scroll-padding-block-start: 92px;
   }
 
   .nav-row {
@@ -1012,7 +1068,7 @@ main > .hero {
 }
 
 @media (hover: none) {
-  .hero-figure figcaption {
+  .toy-figure figcaption {
     display: none;
   }
 }
@@ -1088,10 +1144,25 @@ main > .hero {
   list-style: disc;
 }
 
-.legal a {
+.legal a:not(.faq-page .actions a) {
   color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.faq-page .faq-list {
+  margin-block: var(--space-xl);
+}
+
+.faq-page .actions {
+  margin-block-start: var(--space-xl);
+}
+
+.hero-sample figcaption a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
 }
 
 .legal-date {

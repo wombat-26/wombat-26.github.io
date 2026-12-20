@@ -272,7 +272,7 @@ const de: typeof en = {
   },
   tools: {
     head: 'So arbeite ich am liebsten',
-    lead: 'Ich blühe auf, wo ich mitgestalten kann. Das motiviert mich und gibt meiner Arbeit Sinn. Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Vorausgesetzt, Doku wird im ganzen Unternehmen als fester Bestandteil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit verstanden, nicht als Bremser.',
+    lead: 'Ich blühe auf, wo ich mitgestalten kann. Das motiviert mich und gibt meiner Arbeit Sinn. Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Vorausgesetzt, Doku wird im ganzen Unternehmen als fester Bestandteil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit gesehen, nicht als Bremser.',
     rows: [
       ['Schreiben', 'AsciiDoc, Markdown, Writerside'],
       ['Prüfen', 'Vale, manni (Doku gegen den Code)'],

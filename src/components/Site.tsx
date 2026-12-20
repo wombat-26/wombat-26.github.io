@@ -1,41 +1,15 @@
-import type {ReactNode} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
-import {Text} from '@astryxdesign/core/Text';
-import {Format, Terminal} from '@lucasmarkes/hairline/react';
+import {Format} from '@lucasmarkes/hairline/react';
 import {ConverterFigure} from './ConverterFigure';
 import {Conversion} from './Conversion';
-import {asset, copy, faqPath, links, type Lang} from './copy';
-import {Devices} from './Devices';
+import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {Email} from './Email';
 import {Frame} from './Frame';
-import {MatchJson} from './MatchJson';
-import {MoonDistance} from './MoonDistance';
 import {Particles} from './Particles';
-import {ClassTable, ProjectTable} from './Tables';
-
-function Head({id, title, children}: {id: string; title: string; children?: ReactNode}) {
-  return (
-    <header className="head">
-      <Heading level={2} id={`${id}-title`}>{title}</Heading>
-      {children && <p className="lead">{children}</p>}
-    </header>
-  );
-}
-
-function Shot({src, alt, width, height, caption, className}: {
-  src: string; alt: string; width: number; height: number; caption?: ReactNode; className?: string;
-}) {
-  return (
-    <figure className={className}>
-      <div className="frame">
-        <img src={asset(`/img/${src}.webp`)} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-      </div>
-      {caption && <figcaption>{caption}</figcaption>}
-    </figure>
-  );
-}
+import {Facts, Head} from './Parts';
+import {ProjectTable} from './Tables';
 
 export function Site({lang}: {lang: Lang}) {
   const t = copy[lang];
@@ -47,7 +21,7 @@ export function Site({lang}: {lang: Lang}) {
             <Heading level={1}>{t.hero.head[0]} <br />{t.hero.head[1]}</Heading>
             <p className="lead">{t.hero.lede}</p>
             <div className="actions">
-              <Button label={t.hero.primary} variant="primary" href="#projects" />
+              <Email label={t.hero.primary} variant="primary" />
               <Button label={t.hero.secondary} href={t.cv} />
             </div>
           </div>
@@ -56,9 +30,17 @@ export function Site({lang}: {lang: Lang}) {
           </div>
         </section>
 
-        <section className="wrap" id="projects" aria-labelledby="projects-title">
-          <Head id="projects" title={t.index.head} />
-          <ProjectTable t={t.index} newTab={t.newTab} />
+        <section className="wrap" id="results" aria-labelledby="results-title">
+          <Head id="results" title={t.results.head} />
+          <p className="key-result">{t.results.key}</p>
+          <p className="lead">{t.results.keySource}</p>
+          <Facts rows={t.results.rows} />
+          <Link href={links.samples} hasUnderline>{t.results.samples}</Link>
+        </section>
+
+        <section className="wrap tools" id="tools" aria-labelledby="tools-title">
+          <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
+          <Facts rows={t.tools.rows} />
         </section>
 
         <section className="band" id="converter" aria-labelledby="converter-title">
@@ -95,76 +77,9 @@ export function Site({lang}: {lang: Lang}) {
           </div>
         </section>
 
-        <section className="wrap" id="eintracht" aria-labelledby="eintracht-title">
-          <Head id="eintracht" title={t.eintracht.head}>{t.eintracht.lead}</Head>
-          <Particles className="phones">
-            <Devices app="eintracht" shots={t.eintracht.shots} label={t.eintracht.gallery} lang={lang} t={t.gallery} />
-          </Particles>
-          <div className="aside-row">
-            <div className="actions">
-              <Button label={t.eintracht.primary} href={links.eintrachtStore} {...ext} />
-              <Link href={links.eintrachtData} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.eintracht.secondary}</Link>
-            </div>
-            <div className="prose">
-              <p>{t.eintracht.data}</p>
-              <Text as="p" display="block" color="secondary">{t.eintracht.note}</Text>
-            </div>
-          </div>
-          <MatchJson t={t.json} locale={t.locale} />
-        </section>
-
-        <section className="wrap" id="moon" aria-labelledby="moon-title">
-          <Head id="moon" title={t.moon.head} />
-          <MoonDistance t={t.moon} locale={t.locale} />
-          <div className="moon-app">
-            <Particles>
-              <Shot src={`moontoolx-${lang}`} alt={t.moon.alt} width={914} height={706} />
-            </Particles>
-            <div>
-              <p className="lead">{t.moon.lead}</p>
-              <dl className="facts">
-                {t.moon.facts.map(([term, text]) => (
-                  <div key={term}>
-                    <dt>{term}</dt>
-                    <dd>{text}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="actions">
-                <Button label={t.moon.primary} href={links.moonDownload} {...ext} />
-                <Link href={links.moonSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.moon.secondary}</Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="band band-deep" id="mycologia" aria-labelledby="mycologia-title">
-          <div className="wrap">
-            <Head id="mycologia" title={t.mycologia.head}>{t.mycologia.lead}</Head>
-            <Particles className="phones">
-              <Devices
-                app="mycologia" shots={t.mycologia.shots} label={t.mycologia.gallery} lang={lang} t={t.gallery}
-                film={{name: 'film', caption: t.mycologia.film, label: t.mycologia.filmLabel}}
-              />
-            </Particles>
-            <div className="actions">
-              <Button label={t.mycologia.primary} href={links.mycologiaStore[lang]} {...ext} />
-              <Link href={links.mycologiaSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.mycologia.secondary}</Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="wrap burst" id="burstmanager" aria-labelledby="burstmanager-title">
-          <figure className="burst-figure">
-            <Particles>
-              <Terminal label={t.burst.figure} intensity={0.7} />
-            </Particles>
-          </figure>
-          <div>
-            <Head id="burstmanager" title={t.burst.head}>{t.burst.lead}</Head>
-            <ClassTable t={t.burst} />
-            <p className="burst-note">{t.burst.note}</p>
-          </div>
+        <section className="wrap" id="projects" aria-labelledby="projects-title">
+          <Head id="projects" title={t.index.head} />
+          <ProjectTable t={t.index} newTab={t.newTab} projects={asset(projectsPath[lang])} />
         </section>
 
         <section className="wrap blog" id="blog" aria-labelledby="blog-title">

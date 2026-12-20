@@ -3,6 +3,7 @@ export type Lang = 'en' | 'de';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const asset = (path: string) => `${base}${path}`;
 
+export const projectsPath = {en: '/projects/', de: '/de/projekte/'} as const;
 export const faqPath = {en: '/faq/', de: '/de/faq/'} as const;
 
 export const links = {
@@ -21,6 +22,7 @@ export const links = {
   eintrachtData: 'https://github.com/wombat-26/eintracht-heute-data',
   eintrachtJson: 'https://raw.githubusercontent.com/wombat-26/eintracht-heute-data/main/data/seed_matches.json',
   github: 'https://github.com/wombat-26',
+  samples: 'https://quelltext-klartext.de/me/portfolio-page.html',
   blog: {
     en: 'https://quelltext-klartext.de/me/blog/manni-blog-post-en.html',
     de: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
@@ -30,17 +32,17 @@ export const links = {
 
 const en = {
   locale: 'en-GB',
-  title: 'Matthias Eckardt: technical writer, MadCap Flare converter, apps',
-  shareTitle: 'Matthias Eckardt: Senior Technical Writer, MadCap Flare converter, apps',
+  title: 'Matthias Eckardt: technical writer seeking a permanent role, Munich or remote',
+  shareTitle: 'Matthias Eckardt: technical writer seeking a permanent role, Munich or remote',
   description:
-    'Technical writer in Munich. My MadCap Converter turns Flare projects into AsciiDoc or Writerside, no Flare licence needed. Plus three Apple apps and a CLI tool.',
+    'Senior technical writer seeking a permanent role in Munich or remote, available at short notice. Over 12 years: docs-as-code, API portals, release notes.',
   skip: 'Skip to content',
   nav: {label: 'Main', projects: 'Projects', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
-    head: ['I document software by day.', 'These five I built.'],
-    lede: 'Senior technical writer in Munich with over 12 years in software documentation, mostly for enterprise and SaaS. On the side: one converter, three Apple apps, one command line tool.',
-    primary: 'See the projects',
+    head: ['A technical writer for', 'your software team.'],
+    lede: 'Available at short notice for a permanent role, in Munich or remote. Over 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
+    primary: 'Write an email',
     secondary: 'Read my CV',
     figure: 'Ten crooked lines of a file; the pointer runs down them and each line snaps straight',
     caption: 'Just for fun: run the mouse over the lines and they snap straight.',
@@ -48,7 +50,7 @@ const en = {
     sampleLink: 'About the converter',
   },
   index: {
-    head: 'Five projects since 2024',
+    head: 'Built on the side',
     cols: {name: 'Project', what: 'What it does', on: 'Runs on', since: 'Since', get: 'Get it'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Turns MadCap Flare projects into AsciiDoc or Writerside', on: 'Web, command line', since: '2024', get: 'Open the app', href: links.converterApp},
@@ -58,6 +60,32 @@ const en = {
       {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Private prototype', href: ''},
     ],
   },
+  results: {
+    head: 'What I have done in teams',
+    key: 'UI keys as variables, for faster, error-free translation',
+    keySource: 'Introduced in MadCap Flare at Uptempo.',
+    rows: [
+      ['API changelog', 'Generated automatically from OpenAPI, with 80% less manual work (Uptempo)'],
+      ['Docs-as-code', 'Introduced company-wide, with documentation in Git and CI/CD (Uptempo)'],
+      ['Release notes', 'Published by Python script through the Document360 API (Lobster DATA)'],
+      ['Localisation', 'Set up and ran the Crowdin Enterprise pilot with AI translation and translation memory (Lobster DATA)'],
+    ],
+    samples: 'Writing samples',
+  },
+  tools: {
+    head: 'How I like to work',
+    lead: 'I am looking for a team that reviews and ships docs like code, or wants to get there.',
+    rows: [
+      ['Writing', 'AsciiDoc, Markdown, Writerside'],
+      ['Checking', 'Vale'],
+      ['APIs', 'OpenAPI, Swagger'],
+      ['Publishing', 'Git, GitHub Actions, CI/CD'],
+      ['Translating', 'Crowdin'],
+      ['AI', 'Claude'],
+      ['Migrating', 'Move MadCap Flare to docs-as-code with no ramp-up'],
+    ],
+  },
+  projectsPage: {title: 'Projects: apps and tools', lead: 'Three Apple apps and a command line tool that I build on the side.', back: 'Back to the start page'},
   converter: {
     head: 'Your whole Flare project in AsciiDoc or Writerside',
     lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
@@ -180,8 +208,8 @@ const en = {
     primary: 'Read the post',
   },
   close: {
-    head: 'Documentation is my day job',
-    lead: 'Over 12 years of software documentation, mostly in enterprise and SaaS environments: docs-as-code, API portals, release notes. I build with Swift, TypeScript and Python, and with Claude Code.',
+    head: 'Hiring a technical writer?',
+    lead: 'Write to me. I am available at short notice for a permanent role, in Munich or remote. I build with Swift, TypeScript and Python, and with Claude Code.',
     email: 'Write an email',
     primary: 'Read my CV',
   },
@@ -193,17 +221,17 @@ const en = {
 
 const de: typeof en = {
   locale: 'de-DE',
-  title: 'Matthias Eckardt: Technical Writer, MadCap-Flare-Konverter, Apps',
-  shareTitle: 'Matthias Eckardt: Senior Technical Writer, MadCap-Flare-Konverter, Apps',
+  title: 'Matthias Eckardt: Technical Writer sucht Festanstellung, München oder remote',
+  shareTitle: 'Matthias Eckardt: Technical Writer sucht Festanstellung, München oder remote',
   description:
-    'Technical Writer in München. Mein MadCap Converter macht aus Flare-Projekten AsciiDoc oder Writerside, ohne Flare-Lizenz. Dazu drei Apple-Apps und ein CLI-Tool.',
+    'Senior Technical Writer sucht Festanstellung in München oder remote, kurzfristig verfügbar. Über 12 Jahre: Docs-as-Code, API-Portale, Release Notes.',
   skip: 'Zum Inhalt springen',
   nav: {label: 'Hauptnavigation', projects: 'Projekte', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
-    head: ['Ich dokumentiere Software.', 'Fünf habe ich gebaut.'],
-    lede: 'Senior Technical Writer in München mit über 12 Jahren Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld. Nebenbei entstanden: ein Konverter, drei Apple-Apps, ein Kommandozeilenwerkzeug.',
-    primary: 'Projekte ansehen',
+    head: ['Technical Writer für', 'Ihr Software-Team.'],
+    lede: 'Kurzfristig verfügbar für eine Festanstellung, in München oder remote. Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
+    primary: 'E-Mail schreiben',
     secondary: 'Lebenslauf lesen',
     figure: 'Zehn schiefe Zeilen einer Datei; der Mauszeiger fährt darüber und jede Zeile rückt gerade',
     caption: 'Reine Spielerei: Fahren Sie mit der Maus über die Zeilen, dann rücken sie gerade.',
@@ -211,7 +239,7 @@ const de: typeof en = {
     sampleLink: 'Zum Konverter',
   },
   index: {
-    head: 'Fünf Projekte seit 2024',
+    head: 'Nebenbei gebaut',
     cols: {name: 'Projekt', what: 'Was es tut', on: 'Läuft auf', since: 'Seit', get: 'Laden'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Wandelt MadCap-Flare-Projekte in AsciiDoc oder Writerside um', on: 'Web, Kommandozeile', since: '2024', get: 'App öffnen', href: links.converterApp},
@@ -221,6 +249,32 @@ const de: typeof en = {
       {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Privater Prototyp', href: ''},
     ],
   },
+  results: {
+    head: 'Was ich in Teams erreicht habe',
+    key: 'UI-Keys als Variablen, zur schnelleren und fehlerfreien Übersetzung',
+    keySource: 'Bei Uptempo in MadCap Flare eingeführt.',
+    rows: [
+      ['API-Changelog', 'Automatisch aus OpenAPI erzeugt, 80 % weniger Handarbeit (Uptempo)'],
+      ['Docs-as-Code', 'Unternehmensweit eingeführt, mit der Doku in Git und CI/CD (Uptempo)'],
+      ['Release Notes', 'Per Python-Skript über die Document360-API veröffentlicht (Lobster DATA)'],
+      ['Lokalisierung', 'Pilotprojekt mit Crowdin Enterprise aufgesetzt, mit KI-Übersetzung und Translation Memory (Lobster DATA)'],
+    ],
+    samples: 'Arbeitsproben (Englisch)',
+  },
+  tools: {
+    head: 'So arbeite ich am liebsten',
+    lead: 'Ich suche ein Team, in dem Doku wie Code geprüft und ausgeliefert wird, oder das dorthin will.',
+    rows: [
+      ['Schreiben', 'AsciiDoc, Markdown, Writerside'],
+      ['Prüfen', 'Vale'],
+      ['APIs', 'OpenAPI, Swagger'],
+      ['Veröffentlichen', 'Git, GitHub Actions, CI/CD'],
+      ['Übersetzen', 'Crowdin'],
+      ['KI', 'Claude'],
+      ['Umstieg', 'Ohne Vorlauf MadCap Flare zu Docs-as-Code migrieren'],
+    ],
+  },
+  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Drei Apple-Apps und ein Kommandozeilenwerkzeug, die nebenbei entstehen.', back: 'Zurück zur Startseite'},
   converter: {
     head: 'Ihr ganzes Flare-Projekt in AsciiDoc oder Writerside',
     lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',
@@ -343,8 +397,8 @@ const de: typeof en = {
     primary: 'Blogbeitrag lesen',
   },
   close: {
-    head: 'Dokumentation ist mein Hauptberuf',
-    lead: 'Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
+    head: 'Stelle zu besetzen?',
+    lead: 'Schreiben Sie mir. Ich bin kurzfristig für eine Festanstellung verfügbar, in München oder remote. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
     email: 'E-Mail schreiben',
     primary: 'Lebenslauf lesen',
   },

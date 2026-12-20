@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {copy, links, type Lang} from './copy';
+import {copy, links, projectsPath, type Lang} from './copy';
 
 /** Search engines and AI assistants: page metadata and structured data (schema.org). Facts here must also be visible on the page. */
 export const origin = 'https://quelltext-klartext.de';
@@ -38,7 +38,7 @@ export function structuredData(lang: Lang) {
   const what = (id: string) => t.index.rows.find(row => row.id === id)!;
   const app = (id: string, more: object) => ({
     '@type': 'SoftwareApplication', '@id': `${origin}/#${id}`, name: what(id).name, description: what(id).what,
-    url: `${url}#${id}`, author: {'@id': person}, ...more,
+    url: id === 'converter' ? `${url}#${id}` : `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
   });
   return {
     '@context': 'https://schema.org',

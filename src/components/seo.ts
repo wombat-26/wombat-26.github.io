@@ -59,7 +59,7 @@ export function structuredData(lang: Lang) {
   const what = (id: string) => t.index.rows.find(row => row.id === id)!;
   const app = (id: string, more: object) => ({
     '@type': 'SoftwareApplication', '@id': `${origin}/#${id}`, name: what(id).name, description: what(id).what,
-    url: id === 'converter' ? `${url}#${id}` : `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
+    url: id === 'converter' ? `${url}#${id}` : id === 'margin' ? links.margin : `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
   });
   return {
     '@context': 'https://schema.org',
@@ -83,8 +83,9 @@ export function structuredData(lang: Lang) {
         installUrl: links.converterApp, sameAs: links.converterSource, softwareVersion: '1.2.0', license: 'https://opensource.org/license/isc-license-txt',
         featureList: t.converter.facts.map(([term, text]) => `${term}: ${text}`), offers: free,
       }),
+      app('margin', {applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS', downloadUrl: links.margin, sameAs: links.margin, softwareVersion: '1.3', inLanguage: ['en', 'de'], offers: free}),
       app('eintracht', {applicationCategory: 'SportsApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.eintrachtStore, sameAs: links.eintrachtStore, inLanguage: ['de', 'en', 'fr', 'tr'], offers: free}),
-      app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 27', downloadUrl: links.moonDownload, sameAs: links.moonSource, license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
+      app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 26.6 or later (Universal: Apple silicon and Intel)', downloadUrl: links.moonDownload, sameAs: links.moonSource, license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
       app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.mycologiaStore[lang], sameAs: [links.mycologiaStore.de, links.mycologiaSource], inLanguage: ['en', 'de']}),
       app('burstmanager', {applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS', softwareVersion: '1.1.0', creativeWorkStatus: 'Prototype'}),
       {

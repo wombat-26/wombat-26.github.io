@@ -22,6 +22,7 @@ export const links = {
   eintrachtData: 'https://github.com/wombat-26/eintracht-heute-data',
   eintrachtJson: 'https://raw.githubusercontent.com/wombat-26/eintracht-heute-data/main/data/seed_matches.json',
   github: 'https://github.com/wombat-26',
+  margin: 'https://github.com/wombat-26/margin',
   samples: 'https://quelltext-klartext.de/me/portfolio-page.html',
   blog: {
     en: 'https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html',
@@ -45,7 +46,7 @@ const en = {
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['Senior Technical Writer', 'for your software team.'],
-    lede: 'I document software and have built five software projects. I am available at short notice for a permanent role, in Munich or remote. With more than 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
+    lede: 'I document software and have built six software projects. I am available at short notice for a permanent role, in Munich or remote. With more than 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
     projects: 'See my projects',
     primary: 'Write an email',
     secondary: 'Read my CV',
@@ -59,8 +60,9 @@ const en = {
     cols: {name: 'Project', what: 'What it does', on: 'Runs on', since: 'Since', get: 'Get it'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Turns MadCap Flare projects into AsciiDoc or Writerside', on: 'Web, command line', since: '2024', get: 'Open the app', href: links.converterApp},
+      {id: 'margin', name: 'Margin', what: 'Lists the gaps in your own draft, without rewriting it', on: 'macOS (PopClip)', since: '2026', get: 'GitHub', href: links.margin},
       {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows every Eintracht Frankfurt match since 1960', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.eintrachtStore},
-      {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
+      {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 26.6, Universal', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Opens two mushroom folios, 1847 and 1855, plate by plate', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.en},
       {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Private prototype', href: ''},
     ],
@@ -137,7 +139,7 @@ const en = {
       ['Widget on the second', 'Updates when the kilometre changes'],
       ['Seven languages', 'English, German, Spanish, French, Italian, Dutch, Japanese'],
     ],
-    primary: 'Download for macOS 27',
+    primary: 'Download for macOS 26.6 or later',
     secondary: 'Source on GitHub',
   },
   mycologia: {
@@ -240,7 +242,7 @@ const de: typeof en = {
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
     head: ['Senior Technical Writer', 'für Ihr Software-Team.'],
-    lede: 'Ich dokumentiere Software und habe fünf Softwareprojekte erstellt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote. Mit mehr als 12 Jahren Erfahrung in der Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
+    lede: 'Ich dokumentiere Software und habe sechs Softwareprojekte erstellt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote. Mit mehr als 12 Jahren Erfahrung in der Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
     projects: 'Meine Projekte',
     primary: 'E-Mail schreiben',
     secondary: 'Lebenslauf lesen',
@@ -254,8 +256,9 @@ const de: typeof en = {
     cols: {name: 'Projekt', what: 'Was es tut', on: 'Läuft auf', since: 'Seit', get: 'Laden'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Wandelt MadCap-Flare-Projekte in AsciiDoc oder Writerside um', on: 'Web, Kommandozeile', since: '2024', get: 'App öffnen', href: links.converterApp},
+      {id: 'margin', name: 'Margin', what: 'Zeigt die Lücken im eigenen Entwurf, ohne ihn umzuschreiben', on: 'macOS (PopClip)', since: '2026', get: 'GitHub', href: links.margin},
       {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt alle Spiele von Eintracht Frankfurt seit 1960', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.eintrachtStore},
-      {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
+      {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 26.6, Universal', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Öffnet zwei Pilzbücher, 1847 und 1855, Tafel für Tafel', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.de},
       {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Privater Prototyp', href: ''},
     ],
@@ -332,7 +335,7 @@ const de: typeof en = {
       ['Widget im Sekundentakt', 'Aktualisiert, sobald der Kilometer wechselt'],
       ['Sieben Sprachen', 'Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Japanisch'],
     ],
-    primary: 'Download für macOS 27',
+    primary: 'Download für macOS 26.6 oder neuer',
     secondary: 'Quellcode auf GitHub',
   },
   mycologia: {

@@ -66,7 +66,7 @@ const en = {
     ],
   },
   results: {
-    head: 'What I have done in teams',
+    head: 'What I have done in teams. The real ones, with people …',
     rows: [
       ['UI keys', 'Turned into variables for faster, error-free translation (Uptempo, MadCap Flare)'],
       ['API changelog', 'Generated automatically from OpenAPI, with 80% less manual work (Uptempo)'],
@@ -260,7 +260,7 @@ const de: typeof en = {
     ],
   },
   results: {
-    head: 'Was ich in Teams erreicht habe',
+    head: 'Was ich in Teams erreicht habe. Den echten, mit Menschen …',
     rows: [
       ['UI-Keys', 'Als Variablen, zur schnelleren und fehlerfreien Übersetzung (Uptempo, MadCap Flare)'],
       ['API-Changelog', 'Automatisch aus OpenAPI erzeugt, 80 % weniger Handarbeit (Uptempo)'],

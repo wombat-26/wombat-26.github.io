@@ -40,8 +40,9 @@ const en = {
   nav: {label: 'Main', projects: 'Projects', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
-    head: ['A technical writer for', 'your software team.'],
-    lede: 'Available at short notice for a permanent role, in Munich or remote. Over 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
+    head: ['Senior Technical Writer', 'for your software team.'],
+    lede: 'I document software and have built five software projects. Available at short notice for a permanent role, in Munich or remote. Over 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
+    projects: 'See my projects',
     primary: 'Write an email',
     secondary: 'Read my CV',
     figure: 'Ten crooked lines of a file; the pointer runs down them and each line snaps straight',
@@ -229,8 +230,9 @@ const de: typeof en = {
   nav: {label: 'Hauptnavigation', projects: 'Projekte', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
-    head: ['Technical Writer für', 'Ihr Software-Team.'],
-    lede: 'Kurzfristig verfügbar für eine Festanstellung, in München oder remote. Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
+    head: ['Senior Technical Writer', 'für Ihr Software-Team.'],
+    lede: 'Ich dokumentiere Software und habe fünf Softwareprojekte erstellt. Kurzfristig verfügbar für eine Festanstellung, in München oder remote. Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
+    projects: 'Meine Projekte',
     primary: 'E-Mail schreiben',
     secondary: 'Lebenslauf lesen',
     figure: 'Zehn schiefe Zeilen einer Datei; der Mauszeiger fährt darüber und jede Zeile rückt gerade',

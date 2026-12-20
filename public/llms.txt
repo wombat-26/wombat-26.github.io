@@ -19,9 +19,10 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 
 All apps with screenshots: [Projects](https://quelltext-klartext.de/projects/)
 
+- [Margin](https://github.com/wombat-26/margin): PopClip extensions for macOS that help technical writers review their own drafts. Margin lists the gaps in a selected text with Claude and never rewrites it; Margin Map shows sentence lengths. English and German
 - [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone and iPad app that shows every Eintracht Frankfurt match since 1960, more than 3,500 of them, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
 - [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
-- [MoonToolX](https://github.com/wombat-26/MoonToolX): app and widget for macOS 27 that shows the distance between Earth and Moon to the second, based on JPL DE440 data
+- [MoonToolX](https://github.com/wombat-26/MoonToolX): Universal app (Apple silicon and Intel) and widget for macOS 26.6 or later that shows the distance between Earth and Moon to the second, based on JPL DE440 data
 - [Mycologia](https://apps.apple.com/app/mycologia/id6848523565): iPhone and iPad app with 140 mushroom plates by Anna Maria Hussey and Frances Reed, 1847 and 1855 ([source](https://github.com/wombat-26/Mycologia))
 - [BurstManager](https://quelltext-klartext.de/projects/#burstmanager): macOS command line prototype that scores processes and suggests a priority, after the Linux scheduler BORE
 

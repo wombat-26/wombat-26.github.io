@@ -71,8 +71,10 @@ export function Site({lang}: {lang: Lang}) {
                   <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
                   <p className="converter-server">
                     {t.converter.server[0]}
-                    <Link href={links.converterCli} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[1]}</Link>
+                    <Link href={links.converterLocal} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[1]}</Link>
                     {t.converter.server[2]}
+                    <Link href={links.converterCli} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[3]}</Link>
+                    {t.converter.server[4]}
                   </p>
                 </div>
               </div>

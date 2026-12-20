@@ -1,12 +1,12 @@
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
-import {Format} from '@lucasmarkes/hairline/react';
 import {ConverterFigure} from './ConverterFigure';
 import {Conversion} from './Conversion';
 import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {Email} from './Email';
 import {Frame} from './Frame';
+import {LazyFigure} from './LazyFigure';
 import {Particles} from './Particles';
 import {Facts, Head} from './Parts';
 import {ProjectTable} from './Tables';
@@ -93,7 +93,7 @@ export function Site({lang}: {lang: Lang}) {
             <p className="blog-earlier">{t.blog.earlier} <Link href={links.blogManni[lang]} hasUnderline>{t.blog.earlierTitle}</Link></p>
           </div>
           <figure className="toy-figure">
-            <Format label={t.hero.figure} intensity={1} />
+            <LazyFigure name="format" label={t.hero.figure} intensity={1} />
             <figcaption>{t.hero.caption}</figcaption>
           </figure>
         </section>

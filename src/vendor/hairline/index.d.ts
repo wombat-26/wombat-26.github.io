@@ -14,3 +14,7 @@ export function steer(el: HTMLElement, pt: [number, number] | null): void;
 export function hub(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
 /** Twelve tiles lie crooked round a hub; as the pointer nears it they slide into a tree. */
 export function settle(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
+/** Ten crooked lines of a file that the pointer formats. */
+export function format(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
+/** A terminal window with its history in rows. */
+export function terminal(el: HTMLElement, options?: HairlineOptions): HairlineFigure;

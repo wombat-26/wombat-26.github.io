@@ -241,7 +241,7 @@ const de: typeof en = {
   nav: {label: 'Hauptnavigation', projects: 'Projekte', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
-    head: ['Senior Technical Writer', 'für Ihr Software-Team.'],
+    head: ['Senior Technical Writer', 'für Euer Software-Team.'],
     lede: 'Ich dokumentiere Software und habe sechs Softwareprojekte erstellt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote. Mit mehr als 12 Jahren Erfahrung in der Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
     projects: 'Meine Projekte',
     primary: 'E-Mail schreiben',

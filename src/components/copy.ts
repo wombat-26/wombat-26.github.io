@@ -24,6 +24,10 @@ export const links = {
   github: 'https://github.com/wombat-26',
   samples: 'https://quelltext-klartext.de/me/portfolio-page.html',
   blog: {
+    en: 'https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html',
+    de: 'https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html',
+  },
+  blogManni: {
     en: 'https://quelltext-klartext.de/me/blog/manni-blog-post-en.html',
     de: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
   },
@@ -204,9 +208,13 @@ const en = {
     note: 'Still an experimental prototype, and the source code is private; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
   },
   blog: {
-    head: "When docs have to prove they're still right",
-    lead: 'A default value changes in the code, the docs keep the old one, and no link checker notices. My blog post from September 2026 looks at manni, a command line toolkit that checks sentences in the docs against lines of source code.',
+    head: 'Your docs have a new reader',
+    lead: 'AI assistants now read your documentation for your customers, and they believe every sentence, including the outdated ones. My blog post from December 2026 sums up what companies need from technical writers in 2027: docs-as-code with AsciiDoc, checking AI drafts against the code, and digital docs that EU law will ask for.',
     primary: 'Read the post',
+    news: 'New on the blog:',
+    newsTitle: 'What companies need from technical writers in 2027',
+    earlier: 'Earlier post:',
+    earlierTitle: "manni, when docs have to prove they're still right",
   },
   close: {
     head: 'Hiring a technical writer?',
@@ -394,9 +402,13 @@ const de: typeof en = {
     note: 'Noch ein experimenteller Prototyp mit privatem Quellcode, Veröffentlichung offen. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
   },
   blog: {
-    head: 'Wenn die Doku beweisen muss, dass sie noch stimmt',
-    lead: 'Im Code ändert sich ein Standardwert, in der Doku steht weiter der alte, und kein Linkchecker merkt es. Mein Blogbeitrag vom September 2026 stellt manni vor: Kommandozeilenwerkzeuge, die Sätze der Doku gegen Zeilen im Quellcode prüfen.',
+    head: 'Ihre Doku hat einen neuen Leser',
+    lead: 'KI-Assistenten lesen Ihre Dokumentation heute für Ihre Kunden mit, und sie glauben jedem Satz, auch dem veralteten. Mein Blogbeitrag vom Dezember 2026 fasst zusammen, was Unternehmen 2027 von Technical Writern brauchen: Docs-as-Code mit AsciiDoc, KI-Entwürfe gegen den Code prüfen und digitale Doku, wie sie das EU-Recht verlangt.',
     primary: 'Blogbeitrag lesen',
+    news: 'Neu im Blog:',
+    newsTitle: 'Was Unternehmen 2027 von Technical Writern brauchen',
+    earlier: 'Früherer Beitrag:',
+    earlierTitle: 'manni, wenn die Doku beweisen muss, dass sie noch stimmt',
   },
   close: {
     head: 'Stelle zu besetzen?',

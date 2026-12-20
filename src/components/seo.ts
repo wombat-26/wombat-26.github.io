@@ -89,6 +89,10 @@ export function structuredData(lang: Lang) {
       app('burstmanager', {applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS', softwareVersion: '1.1.0', creativeWorkStatus: 'Prototype'}),
       {
         '@type': 'BlogPosting', '@id': `${links.blog[lang]}#post`, url: links.blog[lang], headline: t.blog.head, description: t.blog.lead,
+        inLanguage: lang, datePublished: '2026-12-20', author: {'@id': person},
+      },
+      {
+        '@type': 'BlogPosting', '@id': `${links.blogManni[lang]}#post`, url: links.blogManni[lang], headline: t.blog.earlierTitle,
         inLanguage: lang, datePublished: '2026-09-14', author: {'@id': person},
       },
     ],

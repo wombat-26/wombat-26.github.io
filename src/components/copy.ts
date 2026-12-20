@@ -78,7 +78,7 @@ const en = {
   },
   tools: {
     head: 'How I like to work',
-    lead: 'I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. There, documentation counts as an integral part of the product and as the key to accurate, clear content, not as a brake.',
+    lead: 'I shine when I have a say in how my work is done. That motivates me and gives my work meaning. I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. There, documentation counts as an integral part of the product and as the key to accurate, clear content, not as a brake.',
     rows: [
       ['Writing', 'AsciiDoc, Markdown, Writerside'],
       ['Checking', 'Vale, manni (docs against code)'],

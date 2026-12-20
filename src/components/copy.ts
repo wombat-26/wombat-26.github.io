@@ -96,7 +96,7 @@ const en = {
     far: 'Farthest, next 12 months',
     scale: 'Position of the Moon between its nearest and farthest point in the next 12 months',
     method: 'Your browser calculates it from the same JPL DE440 data as the app.',
-    alt: 'MoonToolX window in German: the Moon at 81 percent, the distance on a split-flap display and a curve of the distance over 28 days',
+    alt: 'MoonToolX window: the full Moon, the distance on a split-flap display and a curve of the distance over 28 days',
     facts: [
       ['Checked against JPL Horizons', 'Distance between the centres deviates by less than 1 m'],
       ['Widget on the second', 'Updates when the kilometre changes'],

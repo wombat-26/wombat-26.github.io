@@ -89,7 +89,6 @@ export function Site({lang}: {lang: Lang}) {
               ))}
             </dl>
             <div className="actions">
-              <Button label={t.converter.primary} href={links.converterApp} {...ext} />
               <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
               <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
             </div>

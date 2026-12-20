@@ -78,7 +78,7 @@ const en = {
   },
   tools: {
     head: 'How I like to work',
-    lead: 'I shine when I have a say in how my work is done. That motivates me and gives my work meaning. I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. There, documentation counts as an integral part of the product and as the key to accurate, clear content, not as a brake.',
+    lead: 'I shine when I have a say in how my work is done. That motivates me and gives my work meaning. I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. Provided that documentation is seen across the whole company as an integral part of the product and as the key to accurate, clear content, not as a brake.',
     rows: [
       ['Writing', 'AsciiDoc, Markdown, Writerside'],
       ['Checking', 'Vale, manni (docs against code)'],
@@ -272,7 +272,7 @@ const de: typeof en = {
   },
   tools: {
     head: 'So arbeite ich am liebsten',
-    lead: 'Ich blühe auf, wo ich mitgestalten kann. Das motiviert mich und gibt meiner Arbeit Sinn. Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Vorausgesetzt, Doku gilt dort als fester Bestandteil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit, nicht als Bremser.',
+    lead: 'Ich blühe auf, wo ich mitgestalten kann. Das motiviert mich und gibt meiner Arbeit Sinn. Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Vorausgesetzt, Doku wird im ganzen Unternehmen als fester Bestandteil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit verstanden, nicht als Bremser.',
     rows: [
       ['Schreiben', 'AsciiDoc, Markdown, Writerside'],
       ['Prüfen', 'Vale, manni (Doku gegen den Code)'],

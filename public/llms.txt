@@ -13,9 +13,11 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 - [Web app](https://madcapflare.netlify.app): upload files or a whole project folder; the hosted app converts on a server, and it also runs locally
 - [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
 - [Description with sample topic and output](https://quelltext-klartext.de/#converter)
-- [Questions about moving away from Flare](https://quelltext-klartext.de/faq/)
+- [FAQs about moving away from Flare](https://quelltext-klartext.de/faq/): what is carried over, Pandoc, where files go, running it locally, cost
 
 ## Apple apps and tools
+
+All apps with screenshots: [Projects](https://quelltext-klartext.de/projects/)
 
 - [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone and iPad app that shows every Eintracht Frankfurt match since 1960, more than 3,500 of them, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
 - [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
@@ -38,3 +40,5 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 ## Optional
 
 - [German version of the website](https://quelltext-klartext.de/de/)
+- [German FAQs](https://quelltext-klartext.de/de/faq/)
+- [German projects page](https://quelltext-klartext.de/de/projekte/)

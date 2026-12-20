@@ -4,13 +4,14 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
 import {asset, copy, faqPath, links, type Lang} from './copy';
 import {Frame} from './Frame';
-import {origin} from './seo';
+import {origin, pageOpenGraph} from './seo';
 
 export const faqMetadata = (lang: Lang): Metadata => ({
   title: `${copy[lang].converter.faqHead} · Matthias Eckardt`,
-  description: copy[lang].converter.faqLead,
+  description: copy[lang].converter.faqSeo,
   alternates: {canonical: faqPath[lang], languages: {en: faqPath.en, de: faqPath.de, 'x-default': faqPath.en}},
-  robots: {index: true, follow: true},
+  robots: {index: true, follow: true, 'max-snippet': -1},
+  ...pageOpenGraph(lang, faqPath[lang], `${copy[lang].converter.faqHead} · Matthias Eckardt`, copy[lang].converter.faqSeo),
 });
 
 function faqData(lang: Lang) {
@@ -18,7 +19,8 @@ function faqData(lang: Lang) {
   const url = `${origin}${faqPath[lang]}`;
   return {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage', '@id': `${url}#faq`, url, inLanguage: lang, about: {'@id': `${origin}/#converter`},
+    '@type': 'FAQPage', '@id': `${url}#faq`, url, name: t.faqHead, description: t.faqSeo, inLanguage: lang,
+    isPartOf: {'@id': `${origin}/#website`}, about: {'@id': `${origin}/#converter`}, author: {'@id': `${origin}/#person`},
     mainEntity: t.faq.map(([question, answer]) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}})),
   };
 }

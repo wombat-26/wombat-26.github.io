@@ -11,13 +11,15 @@ import {MatchJson} from './MatchJson';
 import {MoonDistance} from './MoonDistance';
 import {Particles} from './Particles';
 import {Head} from './Parts';
+import {pageOpenGraph, projectsData} from './seo';
 import {ClassTable} from './Tables';
 
 export const projectsMetadata = (lang: Lang): Metadata => ({
   title: `${copy[lang].projectsPage.title} · Matthias Eckardt`,
-  description: copy[lang].projectsPage.lead,
+  description: copy[lang].projectsPage.seo,
   alternates: {canonical: projectsPath[lang], languages: {en: projectsPath.en, de: projectsPath.de, 'x-default': projectsPath.en}},
-  robots: {index: true, follow: true},
+  robots: {index: true, follow: true, 'max-image-preview': 'large'},
+  ...pageOpenGraph(lang, projectsPath[lang], `${copy[lang].projectsPage.title} · Matthias Eckardt`, copy[lang].projectsPage.seo),
 });
 
 function Shot({src, alt, width, height, caption, className}: {
@@ -40,6 +42,7 @@ export function Projects({lang}: {lang: Lang}) {
   const ext = {target: '_blank', rel: 'noopener noreferrer'} as const;
   return (
     <Frame lang={lang} other={projectsPath[lang === 'en' ? 'de' : 'en']}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(projectsData(lang)).replaceAll('<', '\\u003c')}} />
         <section className="wrap page-head" aria-labelledby="page-title">
           <Head id="page" level={1} title={t.projectsPage.title}>{t.projectsPage.lead}</Head>
           <Link href={asset(`${home}#projects`)} hasUnderline>{t.projectsPage.back}</Link>

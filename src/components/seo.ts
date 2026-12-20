@@ -22,6 +22,27 @@ export function homeMetadata(lang: Lang): Metadata {
   };
 }
 
+/** Link cards for the pages beside the start page. */
+export function pageOpenGraph(lang: Lang, path: string, title: string, description: string): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const image = {url: `/img/senior-technical-writer-${lang}.png`, width: 1200, height: 630, alt: copy[lang].shareTitle};
+  return {
+    openGraph: {type: 'website', url: path, siteName: 'Matthias Eckardt', title, description, images: [image], locale: lang === 'en' ? 'en_GB' : 'de_DE'},
+    twitter: {card: 'summary_large_image', title, description, images: [image]},
+  };
+}
+
+/** The projects page: a collection of the apps described in the start page's graph. */
+export function projectsData(lang: Lang) {
+  const t = copy[lang];
+  const url = `${origin}${projectsPath[lang]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage', '@id': `${url}#page`, url, name: t.projectsPage.title, description: t.projectsPage.seo, inLanguage: lang,
+    isPartOf: {'@id': `${origin}/#website`}, author: {'@id': person},
+    hasPart: ['eintracht', 'moon', 'mycologia', 'burstmanager'].map(id => ({'@id': `${origin}/#${id}`})),
+  };
+}
+
 /** Applies to every page; addresses and previews belong to the single page. */
 export const siteMetadata: Metadata = {
   metadataBase: new URL(origin),

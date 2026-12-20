@@ -32,7 +32,7 @@ export const links = {
 
 const en = {
   locale: 'en-GB',
-  title: 'Matthias Eckardt: technical writer seeking a permanent role, Munich or remote',
+  title: 'Matthias Eckardt: Senior Technical Writer, Munich or remote',
   shareTitle: 'Matthias Eckardt: technical writer seeking a permanent role, Munich or remote',
   description:
     'Senior technical writer seeking a permanent role in Munich or remote, available at short notice. Over 12 years: docs-as-code, API portals, release notes.',
@@ -85,7 +85,7 @@ const en = {
       ['Migrating', 'Move MadCap Flare to docs-as-code with no ramp-up'],
     ],
   },
-  projectsPage: {title: 'Projects: apps and tools', lead: 'Three Apple apps and a command line tool that I build on the side.', back: 'Back to the start page'},
+  projectsPage: {title: 'Projects: apps and tools', lead: 'Three Apple apps and a command line tool that I build on the side.', seo: 'EintrachtHeute, MoonToolX and Mycologia for iPhone, iPad and Mac, and BurstManager, a macOS command line prototype: apps I build on the side, with screenshots.', back: 'Back to the start page'},
   converter: {
     head: 'Your whole Flare project in AsciiDoc or Writerside',
     lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
@@ -100,6 +100,7 @@ const en = {
     ],
     faqHead: 'FAQs about moving away from Flare',
     faqLead: 'Short answers about MadCap Converter: what it reads, what it writes, and where your files go.',
+    faqSeo: 'Moving from MadCap Flare to AsciiDoc or Writerside: what MadCap Converter keeps, how it differs from Pandoc, where your files go and what it costs.',
     faqBack: 'Back to the converter',
     figure: 'An online help page taken apart into layers: window, table of contents, topic and breadcrumbs',
     faq: [
@@ -221,7 +222,7 @@ const en = {
 
 const de: typeof en = {
   locale: 'de-DE',
-  title: 'Matthias Eckardt: Technical Writer sucht Festanstellung, München oder remote',
+  title: 'Matthias Eckardt: Senior Technical Writer, München oder remote',
   shareTitle: 'Matthias Eckardt: Technical Writer sucht Festanstellung, München oder remote',
   description:
     'Senior Technical Writer sucht Festanstellung in München oder remote, kurzfristig verfügbar. Über 12 Jahre: Docs-as-Code, API-Portale, Release Notes.',
@@ -274,7 +275,7 @@ const de: typeof en = {
       ['Umstieg', 'Ohne Vorlauf MadCap Flare zu Docs-as-Code migrieren'],
     ],
   },
-  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Drei Apple-Apps und ein Kommandozeilenwerkzeug, die nebenbei entstehen.', back: 'Zurück zur Startseite'},
+  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Drei Apple-Apps und ein Kommandozeilenwerkzeug, die nebenbei entstehen.', seo: 'EintrachtHeute, MoonToolX und Mycologia für iPhone, iPad und Mac sowie BurstManager, ein macOS-Prototyp für die Kommandozeile: meine Apps, mit Screenshots.', back: 'Zurück zur Startseite'},
   converter: {
     head: 'Ihr ganzes Flare-Projekt in AsciiDoc oder Writerside',
     lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',
@@ -289,6 +290,7 @@ const de: typeof en = {
     ],
     faqHead: 'FAQs zum Umstieg von Flare',
     faqLead: 'Kurze Antworten zu MadCap Converter: was er liest, was er schreibt und wo Ihre Dateien landen.',
+    faqSeo: 'Von MadCap Flare zu AsciiDoc oder Writerside: was MadCap Converter übernimmt, was ihn von Pandoc unterscheidet, wo Ihre Dateien landen und was er kostet.',
     faqBack: 'Zurück zum Konverter',
     figure: 'Eine Online-Hilfe in Ebenen zerlegt: Fenster, Inhaltsverzeichnis, Thema und Breadcrumbs',
     faq: [

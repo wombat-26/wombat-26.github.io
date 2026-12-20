@@ -322,12 +322,6 @@ main > .hero {
   gap: var(--space-2xl);
 }
 
-.email-shown {
-  align-self: center;
-  font-family: var(--font-outlier);
-  user-select: all;
-}
-
 /* "Show all screenshots" at the end of a gallery row */
 .gallery-more {
   align-self: stretch;

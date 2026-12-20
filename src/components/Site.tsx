@@ -186,7 +186,7 @@ export function Site({lang}: {lang: Lang}) {
             </Particles>
             <Head id="contact" title={t.close.head}>{t.close.lead}</Head>
             <div className="actions">
-              <Email label={t.close.email} copyLabel={t.close.copy} copiedLabel={t.close.copied} />
+              <Email label={t.close.email} />
               <Button label={t.close.primary} href={t.cv} />
               <Button label="LinkedIn" href={links.linkedin} {...ext} />
               <Button label="GitHub" href={links.github} {...ext} />

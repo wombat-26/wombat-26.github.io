@@ -74,7 +74,7 @@ const en = {
   },
   tools: {
     head: 'How I like to work',
-    lead: 'I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. There, documentation counts as part of the product and as the key to accurate, clear content, not as a brake.',
+    lead: 'I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. There, documentation counts as an integral part of the product and as the key to accurate, clear content, not as a brake.',
     rows: [
       ['Writing', 'AsciiDoc, Markdown, Writerside'],
       ['Checking', 'Vale'],
@@ -264,7 +264,7 @@ const de: typeof en = {
   },
   tools: {
     head: 'So arbeite ich am liebsten',
-    lead: 'Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Doku gilt dort als Teil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit, nicht als Bremser.',
+    lead: 'Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Doku gilt dort als fester Bestandteil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit, nicht als Bremser.',
     rows: [
       ['Schreiben', 'AsciiDoc, Markdown, Writerside'],
       ['Prüfen', 'Vale'],

@@ -40,7 +40,7 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="wrap tools" id="tools" aria-labelledby="tools-title">
           <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
-          <Facts rows={t.tools.rows} />
+          <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
         </section>
 
         <section className="band" id="converter" aria-labelledby="converter-title">

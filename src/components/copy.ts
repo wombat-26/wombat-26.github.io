@@ -67,7 +67,7 @@ const en = {
     facts: [
       ['Whole projects', 'Tables of contents become books. Variables, glossary, images and cross-references come along, and snippets can stay separate files.'],
       ['Conditions and targets', 'Resolved by Flare’s own rules, with one output per target, or kept as conditions in AsciiDoc and Writerside'],
-      ['Word too', 'Turns .docx files into the same formats'],
+      ['Word as a source too', 'Turns .docx files into the same formats'],
       ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
     ],
     faqHead: 'FAQs about moving away from Flare',
@@ -230,7 +230,7 @@ const de: typeof en = {
     facts: [
       ['Ganze Projekte', 'Inhaltsverzeichnisse werden zu Büchern. Variablen, Glossar, Bilder und Querverweise kommen mit, Snippets bleiben auf Wunsch eigene Dateien.'],
       ['Bedingungen und Targets', 'Nach Flares eigenen Regeln aufgelöst, mit einer Ausgabe pro Target, oder als Bedingungen in AsciiDoc und Writerside erhalten'],
-      ['Auch Word', 'Wandelt .docx-Dateien in dieselben Formate um'],
+      ['Auch Word als Quelle', 'Wandelt .docx-Dateien in dieselben Formate um'],
       ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
     ],
     faqHead: 'FAQs zum Umstieg von Flare',

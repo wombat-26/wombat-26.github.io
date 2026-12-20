@@ -10,6 +10,7 @@ import {Frame} from './Frame';
 import {Particles} from './Particles';
 import {Facts, Head} from './Parts';
 import {ProjectTable} from './Tables';
+import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
   const t = copy[lang];
@@ -39,8 +40,11 @@ export function Site({lang}: {lang: Lang}) {
         </section>
 
         <section className="wrap tools" id="tools" aria-labelledby="tools-title">
-          <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
-          <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
+          <TeamFigure label={t.tools.figure} />
+          <div>
+            <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
+            <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
+          </div>
         </section>
 
         <section className="band" id="converter" aria-labelledby="converter-title">

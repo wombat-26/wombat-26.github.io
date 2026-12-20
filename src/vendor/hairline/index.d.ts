@@ -10,3 +10,7 @@ export type HairlineFigure = {update: (options: HairlineOptions) => void; destro
 export function help(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
 /** Moves a figure as if the pointer were at pt (viewBox units, 400 x 320); null lets it go. */
 export function steer(el: HTMLElement, pt: [number, number] | null): void;
+/** A hub and eight tiles on a grid: the tile under the pointer rises and its link turns solid. */
+export function hub(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
+/** Twelve tiles lie crooked round a hub; as the pointer nears it they slide into a tree. */
+export function settle(el: HTMLElement, options?: HairlineOptions): HairlineFigure;

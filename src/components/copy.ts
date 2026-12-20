@@ -41,7 +41,7 @@ const en = {
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['Senior Technical Writer', 'for your software team.'],
-    lede: 'I document software and have built five software projects. Available at short notice for a permanent role, in Munich or remote. Over 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
+    lede: 'I document software and have built five software projects. I am available at short notice for a permanent role, in Munich or remote. Over 12 years in software documentation, mostly for enterprise and SaaS: docs-as-code, API portals, release notes.',
     projects: 'See my projects',
     primary: 'Write an email',
     secondary: 'Read my CV',
@@ -231,7 +231,7 @@ const de: typeof en = {
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
     head: ['Senior Technical Writer', 'für Ihr Software-Team.'],
-    lede: 'Ich dokumentiere Software und habe fünf Softwareprojekte erstellt. Kurzfristig verfügbar für eine Festanstellung, in München oder remote. Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
+    lede: 'Ich dokumentiere Software und habe fünf Softwareprojekte erstellt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote. Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes.',
     projects: 'Meine Projekte',
     primary: 'E-Mail schreiben',
     secondary: 'Lebenslauf lesen',

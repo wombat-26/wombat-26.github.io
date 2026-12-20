@@ -3,9 +3,12 @@ export type Lang = 'en' | 'de';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const asset = (path: string) => `${base}${path}`;
 
+export const faqPath = {en: '/faq/', de: '/de/faq/'} as const;
+
 export const links = {
   converterApp: 'https://madcapflare.netlify.app',
   converterSource: 'https://github.com/wombat-26/madcap-converter',
+  converterCli: 'https://github.com/wombat-26/madcap-converter#command-line',
   moonDownload: 'https://github.com/wombat-26/MoonToolX/releases/latest',
   moonSource: 'https://github.com/wombat-26/MoonToolX',
   mycologiaSource: 'https://github.com/wombat-26/Mycologia',
@@ -40,16 +43,18 @@ const en = {
     secondary: 'Read my CV',
     figure: 'Ten crooked lines of a file; the pointer runs down them and each line snaps straight',
     caption: 'Just for fun: run the mouse over the lines and they snap straight.',
+    sample: 'A Flare topic and what my MadCap Converter makes of it, unedited.',
+    sampleLink: 'About the converter',
   },
   index: {
     head: 'Five projects since 2024',
     cols: {name: 'Project', what: 'What it does', on: 'Runs on', since: 'Since', get: 'Get it'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Turns MadCap Flare projects into AsciiDoc or Writerside', on: 'Web, command line', since: '2024', get: 'Open the app', href: links.converterApp},
-      {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows every Eintracht Frankfurt match since 1960', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
-      {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Prototype', href: ''},
+      {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows every Eintracht Frankfurt match since 1960', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.eintrachtStore},
       {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Opens two mushroom folios, 1847 and 1855, plate by plate', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.en},
+      {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Private prototype', href: ''},
     ],
   },
   converter: {
@@ -57,7 +62,7 @@ const en = {
     lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
     answer: 'My tool MadCap Converter reads in the complete Flare project and turns it into AsciiDoc books or Writerside help modules.',
     licence: 'You do not need a MadCap Flare licence.',
-    cost: 'Elsewhere you pay for a migration project. You can now save that cost and make the switch soon.',
+    server: ['The web app converts your files on a server. To keep them on your machine, use the ', 'command line tool', '.'],
     facts: [
       ['Whole projects', 'Tables of contents become books. Variables, glossary, images and cross-references come along, and snippets can stay separate files.'],
       ['Conditions and targets', 'Resolved by Flare’s own rules, with one output per target, or kept as conditions in AsciiDoc and Writerside'],
@@ -65,6 +70,8 @@ const en = {
       ['Tested on real projects', 'Compared with Flare’s own output, with Asciidoctor validation built in'],
     ],
     faqHead: 'FAQs about moving away from Flare',
+    faqLead: 'Short answers about MadCap Converter: what it reads, what it writes, and where your files go.',
+    faqBack: 'Back to the converter',
     figure: 'An online help page taken apart into layers: window, table of contents, topic and breadcrumbs',
     faq: [
       ['Can I convert a MadCap Flare project without a Flare licence?', 'Yes. MadCap Converter reads the project files directly, that is the Content and Project folders. Flare does not have to be installed.'],
@@ -164,7 +171,7 @@ const en = {
       {id: 'b', kind: 'Balanced', score: '14\u00a0to\u00a026', nice: '0'},
       {id: 'c', kind: 'Compute-bound', score: '27\u00a0to\u00a039', nice: '+10'},
     ],
-    note: 'Still an experimental prototype; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
+    note: 'Still an experimental prototype, and the source code is private; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
   },
   blog: {
     head: "When docs have to prove they're still right",
@@ -175,11 +182,13 @@ const en = {
     head: 'Documentation is my day job',
     lead: 'Over 12 years of software documentation, mostly in enterprise and SaaS environments: docs-as-code, API portals, release notes. I build with Swift, TypeScript and Python, and with Claude Code.',
     email: 'Write an email',
+    copy: 'Copy address',
+    copied: 'Address copied',
     primary: 'Read my CV',
   },
   colophon: 'Set in Chakra Petch and IBM Plex. Line figures: Hairline by Lucas Marques. Interface: Astryx. Moon image: NASA SVS, LRO. Plates: public domain, via Artvee.',
   legalNav: 'Legal',
-  gallery: {back: 'Back', forward: 'Forward', devices: 'Device', halfOpen: 'The same screen, unfolded'},
+  gallery: {back: 'Back', forward: 'Forward', devices: 'Device', halfOpen: 'The same screen, unfolded', more: 'Show all screenshots'},
   newTab: '(opens in new tab)',
 };
 
@@ -199,16 +208,18 @@ const de: typeof en = {
     secondary: 'Lebenslauf lesen',
     figure: 'Zehn schiefe Zeilen einer Datei; der Mauszeiger fährt darüber und jede Zeile rückt gerade',
     caption: 'Reine Spielerei: Fahren Sie mit der Maus über die Zeilen, dann rücken sie gerade.',
+    sample: 'Ein Flare-Topic und was mein MadCap Converter daraus macht, unbearbeitet.',
+    sampleLink: 'Zum Konverter',
   },
   index: {
     head: 'Fünf Projekte seit 2024',
-    cols: {name: 'Projekt', what: 'Was es tut', on: 'Läuft auf', since: 'Seit', get: 'Will ich haben'},
+    cols: {name: 'Projekt', what: 'Was es tut', on: 'Läuft auf', since: 'Seit', get: 'Laden'},
     rows: [
       {id: 'converter', name: 'MadCap Converter', what: 'Wandelt MadCap-Flare-Projekte in AsciiDoc oder Writerside um', on: 'Web, Kommandozeile', since: '2024', get: 'App öffnen', href: links.converterApp},
-      {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt alle Spiele von Eintracht Frankfurt seit 1960', on: 'iPhone, iPad, Mac', since: '2026', get: 'App Store', href: links.eintrachtStore},
-      {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Prototyp', href: ''},
+      {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt alle Spiele von Eintracht Frankfurt seit 1960', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.eintrachtStore},
       {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 27', since: '2026', get: 'Download', href: links.moonDownload},
       {id: 'mycologia', name: 'Mycologia', what: 'Öffnet zwei Pilzbücher, 1847 und 1855, Tafel für Tafel', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.de},
+      {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Privater Prototyp', href: ''},
     ],
   },
   converter: {
@@ -216,7 +227,7 @@ const de: typeof en = {
     lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',
     answer: 'Mein Tool MadCap Converter liest das komplette Flare-Projekt ein und macht daraus AsciiDoc-Bücher oder Writerside-Hilfemodule.',
     licence: 'Es wird keine MadCap Flare-Lizenz benötigt.',
-    cost: 'Woanders zahlen Sie für ein Migrationsprojekt. Diese Kosten können Sie sich nun sparen und zeitnah umsteigen.',
+    server: ['Die Web-App wandelt Ihre Dateien auf einem Server um. Sollen sie auf Ihrem Rechner bleiben, nutzen Sie das ', 'Kommandozeilenwerkzeug', '.'],
     facts: [
       ['Ganze Projekte', 'Inhaltsverzeichnisse werden zu Büchern. Variablen, Glossar, Bilder und Querverweise kommen mit, Snippets bleiben auf Wunsch eigene Dateien.'],
       ['Bedingungen und Targets', 'Nach Flares eigenen Regeln aufgelöst, mit einer Ausgabe pro Target, oder als Bedingungen in AsciiDoc und Writerside erhalten'],
@@ -224,6 +235,8 @@ const de: typeof en = {
       ['An echten Projekten geprüft', 'Verglichen mit Flares eigenen Ausgaben, Asciidoctor-Validierung eingebaut'],
     ],
     faqHead: 'FAQs zum Umstieg von Flare',
+    faqLead: 'Kurze Antworten zu MadCap Converter: was er liest, was er schreibt und wo Ihre Dateien landen.',
+    faqBack: 'Zurück zum Konverter',
     figure: 'Eine Online-Hilfe in Ebenen zerlegt: Fenster, Inhaltsverzeichnis, Thema und Breadcrumbs',
     faq: [
       ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],
@@ -323,7 +336,7 @@ const de: typeof en = {
       {id: 'b', kind: 'Ausgewogen', score: '14\u00a0bis\u00a026', nice: '0'},
       {id: 'c', kind: 'Rechen\u00adintensiv', score: '27\u00a0bis\u00a039', nice: '+10'},
     ],
-    note: 'Noch ein experimenteller Prototyp, Veröffentlichung offen. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
+    note: 'Noch ein experimenteller Prototyp mit privatem Quellcode, Veröffentlichung offen. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
   },
   blog: {
     head: 'Wenn die Doku beweisen muss, dass sie noch stimmt',
@@ -334,11 +347,13 @@ const de: typeof en = {
     head: 'Dokumentation ist mein Hauptberuf',
     lead: 'Über 12 Jahre Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld: Docs-as-Code, API-Portale, Release Notes. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
     email: 'E-Mail schreiben',
+    copy: 'Adresse kopieren',
+    copied: 'Adresse kopiert',
     primary: 'Lebenslauf lesen',
   },
   colophon: 'Gesetzt in Chakra Petch und IBM Plex. Strichzeichnungen: Hairline von Lucas Marques. Oberfläche: Astryx. Mondbild: NASA SVS, LRO. Tafeln: gemeinfrei, über Artvee.',
   legalNav: 'Rechtliches',
-  gallery: {back: 'Zurück', forward: 'Weiter', devices: 'Gerät', halfOpen: 'Dieselbe Ansicht, aufgeklappt'},
+  gallery: {back: 'Zurück', forward: 'Weiter', devices: 'Gerät', halfOpen: 'Dieselbe Ansicht, aufgeklappt', more: 'Alle Screenshots zeigen'},
   newTab: '(öffnet in neuem Tab)',
 };
 

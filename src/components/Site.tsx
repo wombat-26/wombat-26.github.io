@@ -6,7 +6,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Format, Terminal} from '@lucasmarkes/hairline/react';
 import {ConverterFigure} from './ConverterFigure';
 import {Conversion} from './Conversion';
-import {asset, copy, links, type Lang} from './copy';
+import {asset, copy, faqPath, links, type Lang} from './copy';
 import {Devices} from './Devices';
 import {Email} from './Email';
 import {Frame} from './Frame';
@@ -51,10 +51,9 @@ export function Site({lang}: {lang: Lang}) {
               <Button label={t.hero.secondary} href={t.cv} />
             </div>
           </div>
-          <figure className="hero-figure">
-            <Format label={t.hero.figure} intensity={1} />
-            <figcaption>{t.hero.caption}</figcaption>
-          </figure>
+          <div className="hero-sample">
+            <Conversion t={t.converter} caption={<>{t.hero.sample} <a href="#converter">{t.hero.sampleLink}</a></>} />
+          </div>
         </section>
 
         <section className="wrap" id="projects" aria-labelledby="projects-title">
@@ -67,15 +66,18 @@ export function Site({lang}: {lang: Lang}) {
             <div className="converter-intro">
               <div>
                 <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
-                <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong> {t.converter.cost}</p>
-                <div className="actions converter-start">
+                <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong></p>
+                <div className="converter-start">
                   <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
-                  <Link href="#converter-questions" hasUnderline>{t.converter.faqHead}</Link>
+                  <p className="converter-server">
+                    {t.converter.server[0]}
+                    <Link href={links.converterCli} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[1]}</Link>
+                    {t.converter.server[2]}
+                  </p>
                 </div>
               </div>
               <ConverterFigure t={t.converter} />
             </div>
-            <Conversion t={t.converter} />
             <dl className="facts converter-facts">
               {t.converter.facts.map(([term, text]) => (
                 <div key={term}>
@@ -86,19 +88,8 @@ export function Site({lang}: {lang: Lang}) {
             </dl>
             <div className="actions">
               <Button label={t.converter.primary} href={links.converterApp} {...ext} />
+              <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
               <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
-            </div>
-            <div className="faq">
-              <Heading level={3} id="converter-questions">{t.converter.faqHead}</Heading>
-              {/* Native details: the answers stay in the page source, and find in page opens them. */}
-              <div className="facts faq-list">
-                {t.converter.faq.map(([question, answer]) => (
-                  <details key={question}>
-                    <summary>{question}</summary>
-                    <p>{answer}</p>
-                  </details>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -126,7 +117,7 @@ export function Site({lang}: {lang: Lang}) {
           <MoonDistance t={t.moon} locale={t.locale} />
           <div className="moon-app">
             <Particles>
-              <Shot src="moontoolx" alt={t.moon.alt} width={914} height={706} />
+              <Shot src={`moontoolx-${lang}`} alt={t.moon.alt} width={914} height={706} />
             </Particles>
             <div>
               <p className="lead">{t.moon.lead}</p>
@@ -176,8 +167,14 @@ export function Site({lang}: {lang: Lang}) {
         </section>
 
         <section className="wrap blog" id="blog" aria-labelledby="blog-title">
-          <Head id="blog" title={t.blog.head}>{t.blog.lead}</Head>
-          <Button label={t.blog.primary} href={links.blog[lang]} />
+          <div>
+            <Head id="blog" title={t.blog.head}>{t.blog.lead}</Head>
+            <Button label={t.blog.primary} href={links.blog[lang]} />
+          </div>
+          <figure className="toy-figure">
+            <Format label={t.hero.figure} intensity={1} />
+            <figcaption>{t.hero.caption}</figcaption>
+          </figure>
         </section>
 
         <section className="band" id="contact" aria-labelledby="contact-title">
@@ -189,7 +186,7 @@ export function Site({lang}: {lang: Lang}) {
             </Particles>
             <Head id="contact" title={t.close.head}>{t.close.lead}</Head>
             <div className="actions">
-              <Email label={t.close.email} />
+              <Email label={t.close.email} copyLabel={t.close.copy} copiedLabel={t.close.copied} />
               <Button label={t.close.primary} href={t.cv} />
               <Button label="LinkedIn" href={links.linkedin} {...ext} />
               <Button label="GitHub" href={links.github} {...ext} />

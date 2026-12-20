@@ -7,5 +7,9 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const languages = {en: `${origin}/`, de: `${origin}/de/`, 'x-default': `${origin}/`};
   const lastModified = new Date().toISOString().slice(0, 10); // Every build is a publication
-  return [languages.en, languages.de].map(url => ({url, lastModified, alternates: {languages}}));
+  const faq = {en: `${origin}/faq/`, de: `${origin}/de/faq/`, 'x-default': `${origin}/faq/`};
+  return [
+    ...[languages.en, languages.de].map(url => ({url, lastModified, alternates: {languages}})),
+    ...[faq.en, faq.de].map(url => ({url, lastModified, alternates: {languages: faq}})),
+  ];
 }

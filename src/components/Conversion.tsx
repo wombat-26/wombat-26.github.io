@@ -1,22 +1,19 @@
 'use client';
 
-import {useState} from 'react';
+import {useState, type ReactNode} from 'react';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
-import {Text} from '@astryxdesign/core/Text';
-import type {Copy} from './copy';
 import {asciidocLanguage, writersideLanguage} from './codeLanguages';
+import type {Copy} from './copy';
 import {asciidoc, flare, writerside} from './sampleTopic';
 
-export function Conversion({t}: {t: Copy['converter']}) {
+/** The Flare topic above, the converter's output below. On phones both are cut short with a fade. */
+export function Conversion({t, caption}: {t: Copy['converter']; caption: ReactNode}) {
   const [format, setFormat] = useState('asciidoc');
   return (
     <figure className="conversion">
       <div className="conversion-side">
-        <div className="conversion-head">
-          <Text type="label">{t.source}</Text>
-        </div>
-        <CodeBlock code={flare} language="html" title="CreateActivity.htm" hasLanguageLabel={false} hasCopyButton={false} width="100%" />
+        <CodeBlock code={flare} language="html" title={`${t.source}: CreateActivity.htm`} hasLanguageLabel={false} hasCopyButton={false} size="sm" width="100%" />
       </div>
       <div className="conversion-side">
         <div className="conversion-head">
@@ -31,10 +28,11 @@ export function Conversion({t}: {t: Copy['converter']}) {
           title={format === 'asciidoc' ? 'CreateActivity.adoc' : 'create-an-activity.md'}
           hasLanguageLabel={false}
           hasCopyButton={false}
+          size="sm"
           width="100%"
         />
       </div>
-      <figcaption>{t.caption}</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

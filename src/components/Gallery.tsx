@@ -12,7 +12,7 @@ const Chevron = ({d}: {d: string}) => (
 
 /** Which way a click turns the row: the outer thirds of its visible part do. The film and the captions keep their own clicks. */
 function side(event: MouseEvent<HTMLElement>): 1 | -1 | 0 {
-  if ((event.target as Element).closest('video, figcaption')) return 0;
+  if ((event.target as Element).closest('video, figcaption, button')) return 0;
   const row = event.currentTarget.getBoundingClientRect();
   const at = (event.clientX - row.left) / row.width;
   return at < 1 / 3 ? -1 : at > 2 / 3 ? 1 : 0;

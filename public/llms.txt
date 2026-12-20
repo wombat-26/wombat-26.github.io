@@ -8,13 +8,14 @@ Matthias Eckardt has over 12 years of experience in software documentation, most
 
 MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Writerside help modules. It reads the Flare source files directly, so no MadCap Flare licence is needed. Variables, snippets, conditions, targets, glossary, images, cross-references and tables of contents are carried over. It also converts Word files (.docx). General converters such as Pandoc see only the HTML of a Flare topic and do not know these Flare features. It runs as a web app or on the command line; the source is on GitHub under the ISC licence. Not affiliated with MadCap Software.
 
-- [Web app](https://madcapflare.netlify.app): convert files or a whole project folder in the browser
+- [Web app](https://madcapflare.netlify.app): upload files or a whole project folder; the conversion runs on a server
 - [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
-- [Description with sample topic, output and questions](https://quelltext-klartext.de/#converter)
+- [Description with sample topic and output](https://quelltext-klartext.de/#converter)
+- [Questions about moving away from Flare](https://quelltext-klartext.de/faq/)
 
 ## Apple apps and tools
 
-- [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone, iPad and Mac app that shows every Eintracht Frankfurt match since 1960, more than 3,500 of them, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
+- [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone and iPad app that shows every Eintracht Frankfurt match since 1960, more than 3,500 of them, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
 - [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
 - [MoonToolX](https://github.com/wombat-26/MoonToolX): app and widget for macOS 27 that shows the distance between Earth and Moon to the second, based on JPL DE440 data
 - [Mycologia](https://apps.apple.com/app/mycologia/id6848523565): iPhone and iPad app with 140 mushroom plates by Anna Maria Hussey and Frances Reed, 1847 and 1855 ([source](https://github.com/wombat-26/Mycologia))

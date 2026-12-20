@@ -3,11 +3,12 @@ import {asset, copy, type Lang} from './copy';
 import {legal, legalPath, type LegalPage} from './legal';
 
 /** Header and footer, shared by the main page and the legal pages. */
-export function Frame({lang, page, children}: {lang: Lang; page?: LegalPage; children: ReactNode}) {
+export function Frame({lang, page, other: otherPage, children}: {lang: Lang; page?: LegalPage; other?: string; children: ReactNode}) {
   const t = copy[lang];
   const home = asset(lang === 'en' ? '/' : '/de/');
-  const section = (id: string) => (page ? `${home}#${id}` : `#${id}`);
-  const other = page ? legalPath[lang === 'en' ? 'de' : 'en'][page] : t.nav.otherHref;
+  const sub = Boolean(page || otherPage); // Not the main page: section links go back to it
+  const section = (id: string) => (sub ? `${home}#${id}` : `#${id}`);
+  const other = otherPage ?? (page ? legalPath[lang === 'en' ? 'de' : 'en'][page] : t.nav.otherHref);
   return (
     <>
       <a className="skip" href="#main">{t.skip}</a>

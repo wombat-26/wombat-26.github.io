@@ -19,7 +19,7 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 
 All apps with screenshots: [Projects](https://quelltext-klartext.de/projects/)
 
-- [Margin](https://github.com/wombat-26/margin): PopClip extensions for macOS that help technical writers review their own drafts. Margin lists the gaps in a selected text with Claude and never rewrites it; Margin Map shows sentence lengths. English and German ([German instructions](https://github.com/wombat-26/margin/blob/main/Margin.popclipext/Readme.de.md))
+- [ReMargin](https://github.com/wombat-26/ReMargin): PopClip extensions for macOS that help technical writers review their own drafts. ReMargin lists the gaps in a selected text with Claude and never rewrites it; Sentence Map shows sentence lengths. English and German ([German instructions](https://github.com/wombat-26/ReMargin/blob/main/ReMargin.popclipext/Readme.de.md))
 - [EintrachtHeute](https://apps.apple.com/de/app/eintrachtheute/id6785388496): iPhone and iPad app that shows every Eintracht Frankfurt match since 1960, more than 3,500 of them, men and women. German, English, French, Turkish. A fan project, not affiliated with Eintracht Frankfurt.
 - [EintrachtHeute match data](https://github.com/wombat-26/eintracht-heute-data): the matches as JSON, refreshed three times a day
 - [MoonToolX](https://github.com/wombat-26/MoonToolX): Universal app (Apple silicon and Intel) and widget for macOS 26.6 or later that shows the distance between Earth and Moon to the second, based on JPL DE440 data

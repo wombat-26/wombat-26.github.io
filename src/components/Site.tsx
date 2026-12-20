@@ -25,6 +25,7 @@ export function Site({lang}: {lang: Lang}) {
               <Email label={t.hero.primary} />
               <Button label={t.hero.secondary} href={t.cv} />
             </div>
+            <p className="hero-news">{t.blog.news} <Link href={links.blog[lang]} hasUnderline>{t.blog.newsTitle}</Link></p>
           </div>
           <div className="hero-sample">
             <Conversion t={t.converter} caption={<>{t.hero.sample} <a href="#converter">{t.hero.sampleLink}</a></>} />
@@ -84,7 +85,8 @@ export function Site({lang}: {lang: Lang}) {
         <section className="wrap blog" id="blog" aria-labelledby="blog-title">
           <div>
             <Head id="blog" title={t.blog.head}>{t.blog.lead}</Head>
-            <Button label={t.blog.primary} href={links.blog[lang]} />
+            <Button label={t.blog.primary} variant="primary" href={links.blog[lang]} />
+            <p className="blog-earlier">{t.blog.earlier} <Link href={links.blogManni[lang]} hasUnderline>{t.blog.earlierTitle}</Link></p>
           </div>
           <figure className="toy-figure">
             <Format label={t.hero.figure} intensity={1} />

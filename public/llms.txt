@@ -27,6 +27,7 @@ All apps with screenshots: [Projects](https://quelltext-klartext.de/projects/)
 
 ## Writing
 
+- [Your docs have a new reader: what companies need from technical writers in 2027](https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html): blog post, December 2026. AI assistants read documentation for customers, AI writes faster but not more accurately, docs-as-code with AsciiDoc becomes the standard, and the EU Machinery Regulation (from 20 January 2027) and the Cyber Resilience Act (from 11 December 2027) ask for maintained digital docs. What to look for when hiring a technical writer ([German version](https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html))
 - [When docs have to prove they're still right](https://quelltext-klartext.de/me/blog/manni-blog-post-en.html): blog post, September 2026, about manni, a command line toolkit that checks documentation against JSON schemas, source code lines and axe-core ([German version](https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html))
 
 ## About the author

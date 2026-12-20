@@ -314,6 +314,14 @@ main > .hero {
   font-size: var(--text-sm);
 }
 
+/* "New on the blog" under the hero buttons, and the earlier post */
+.hero-news,
+.blog-earlier {
+  margin-top: var(--space-md);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
 /* Blog, with the toy beside it */
 .blog {
   display: grid;

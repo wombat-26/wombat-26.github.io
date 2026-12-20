@@ -63,9 +63,8 @@ const en = {
   },
   results: {
     head: 'What I have done in teams',
-    key: 'UI keys as variables, for faster, error-free translation',
-    keySource: 'Introduced in MadCap Flare at Uptempo.',
     rows: [
+      ['UI keys', 'Turned into variables for faster, error-free translation (Uptempo, MadCap Flare)'],
       ['API changelog', 'Generated automatically from OpenAPI, with 80% less manual work (Uptempo)'],
       ['Docs-as-code', 'Introduced company-wide, with documentation in Git and CI/CD (Uptempo)'],
       ['Release notes', 'Published by Python script through the Document360 API (Lobster DATA)'],
@@ -253,9 +252,8 @@ const de: typeof en = {
   },
   results: {
     head: 'Was ich in Teams erreicht habe',
-    key: 'UI-Keys als Variablen, zur schnelleren und fehlerfreien Übersetzung',
-    keySource: 'Bei Uptempo in MadCap Flare eingeführt.',
     rows: [
+      ['UI-Keys', 'Als Variablen, zur schnelleren und fehlerfreien Übersetzung (Uptempo, MadCap Flare)'],
       ['API-Changelog', 'Automatisch aus OpenAPI erzeugt, 80 % weniger Handarbeit (Uptempo)'],
       ['Docs-as-Code', 'Unternehmensweit eingeführt, mit der Doku in Git und CI/CD (Uptempo)'],
       ['Release Notes', 'Per Python-Skript über die Document360-API veröffentlicht (Lobster DATA)'],

@@ -33,8 +33,6 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="wrap" id="results" aria-labelledby="results-title">
           <Head id="results" title={t.results.head} />
-          <p className="key-result">{t.results.key}</p>
-          <p className="lead">{t.results.keySource}</p>
           <Facts rows={t.results.rows} />
           <Link href={links.samples} hasUnderline>{t.results.samples}</Link>
         </section>

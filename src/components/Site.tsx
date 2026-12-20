@@ -18,10 +18,11 @@ export function Site({lang}: {lang: Lang}) {
     <Frame lang={lang}>
         <section className="wrap hero">
           <div className="hero-text">
-            <Heading level={1}>{t.hero.head[0]} <br />{t.hero.head[1]}</Heading>
+            <Heading level={1}>{t.hero.head.join(' ')}</Heading>
             <p className="lead">{t.hero.lede}</p>
             <div className="actions">
-              <Email label={t.hero.primary} variant="primary" />
+              <Button label={t.hero.projects} variant="primary" href="#projects" />
+              <Email label={t.hero.primary} />
               <Button label={t.hero.secondary} href={t.cv} />
             </div>
           </div>

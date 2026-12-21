@@ -18,3 +18,5 @@ export function settle(el: HTMLElement, options?: HairlineOptions): HairlineFigu
 export function format(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
 /** A terminal window with its history in rows. */
 export function terminal(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
+/** A tree of package tiles: the one touched rises, and every package that depends on it rises after it. */
+export function rebuild(el: HTMLElement, options?: HairlineOptions): HairlineFigure;

@@ -948,6 +948,7 @@ main > .hero {
 /* Close */
 
 .close {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   grid-template-rows: auto 1fr;
@@ -966,6 +967,41 @@ main > .hero {
 
 .close .lead {
   max-width: 56ch;
+}
+
+/* The cat sits at the bottom right, on the lower edge of the section */
+.cat-figure {
+  --hairline-plate: var(--color-paper-2);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: var(--color-ink-2);
+  --hairline-mid: var(--color-muted);
+  --hairline-lo: var(--color-line-soft);
+  --hairline-stroke: 1.1;
+  width: 220px;
+  grid-column-end: -1;
+  justify-self: end;
+  align-self: end;
+  margin-block-end: calc(var(--space-sm) - var(--section-gap-s));
+  cursor: pointer;
+}
+
+/* Wide enough for the cat beside the last buttons: it takes no room of its own */
+@media (min-width: 64rem) {
+  .cat-figure {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0; /* The edge of the grid, not of the padding */
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .close {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .portrait {
+    grid-row: span 3;
+  }
 }
 
 @media (max-width: 47.99rem) {

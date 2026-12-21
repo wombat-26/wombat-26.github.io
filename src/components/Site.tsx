@@ -2,6 +2,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
 import {ConverterFigure} from './ConverterFigure';
+import {CatFigure} from './CatFigure';
 import {Conversion} from './Conversion';
 import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {Email} from './Email';
@@ -140,6 +141,7 @@ export function Site({lang}: {lang: Lang}) {
               <Button label="LinkedIn" href={links.linkedin} {...ext} />
               <Button label="GitHub" href={links.github} {...ext} />
             </div>
+            <CatFigure label={t.close.figure} />
           </div>
         </section>
     </Frame>

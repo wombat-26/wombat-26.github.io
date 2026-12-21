@@ -110,7 +110,9 @@ export function Site({lang}: {lang: Lang}) {
             <p className="blog-earlier">{t.blog.earlier} <Link href={links.blogManni[lang]} hasUnderline>{t.blog.earlierTitle}</Link></p>
           </div>
           <figure className="toy-figure">
-            <LazyFigure name="format" label={t.hero.figure} intensity={1} />
+            <Particles>
+              <LazyFigure name="format" label={t.hero.figure} intensity={1} />
+            </Particles>
             <figcaption>{t.hero.caption}</figcaption>
           </figure>
         </section>

@@ -81,6 +81,17 @@ const en = {
     ],
     samples: 'Writing samples',
   },
+  beyond: {
+    head: 'More than writing',
+    lead: 'My title has always been Technical Writer. Much of the work went further, into areas that other teams give job titles of their own.',
+    rows: [
+      ['Docs tooling and CI/CD', 'Docs in Git, built and checked in the pipeline, and tools of my own such as MadCap Converter (often called documentation engineering)'],
+      ['Structure for large doc sets', 'Topics, tables of contents, variants and conditions that hold up across products and targets (information architecture)'],
+      ['API docs for developers', 'API portals and changelogs generated from OpenAPI (developer documentation)'],
+      ['Docs for AI readers', 'Short, self-contained topics, metadata, llms.txt and structured data, so that AI assistants answer correctly'],
+      ['Localisation', 'Terminology, translation memory and AI translation set up as a process, not as an afterthought'],
+    ],
+  },
   tools: {
     head: 'How I like to work',
     figure: 'A team as twelve tiles round a hub: loose at first, they slide into order as the pointer nears',
@@ -294,6 +305,17 @@ const de: typeof en = {
     ],
     samples: 'Arbeitsproben (Englisch)',
   },
+  beyond: {
+    head: 'Mehr als Schreiben',
+    lead: 'Mein Titel war immer Technical Writer. Vieles an der Arbeit ging darüber hinaus, in Bereiche, für die andere Teams eigene Jobtitel haben.',
+    rows: [
+      ['Doku-Werkzeuge und CI/CD', 'Doku in Git, in der Pipeline gebaut und geprüft, dazu eigene Werkzeuge wie MadCap Converter (oft Documentation Engineering genannt)'],
+      ['Struktur für große Doku-Bestände', 'Topics, Inhaltsverzeichnisse, Varianten und Bedingungen, die über Produkte und Targets hinweg tragen (Informationsarchitektur)'],
+      ['API-Doku für Entwickler', 'API-Portale und aus OpenAPI erzeugte Changelogs (Entwicklerdokumentation)'],
+      ['Doku für KI-Leser', 'Kurze, in sich geschlossene Topics, Metadaten, llms.txt und strukturierte Daten, damit KI-Assistenten richtig antworten'],
+      ['Lokalisierung', 'Terminologie, Translation Memory und KI-Übersetzung als Prozess aufgesetzt, nicht als Nachgedanke'],
+    ],
+  },
   tools: {
     head: 'So arbeite ich am liebsten',
     figure: 'Ein Team als zwölf Kacheln um einen Knoten: erst lose, ordnen sie sich, wenn der Mauszeiger näher kommt',
@@ -325,7 +347,7 @@ const de: typeof en = {
     faqLead: 'Kurze Antworten zu MadCap Converter: was er liest, was er schreibt und wo Ihre Dateien landen.',
     faqSeo: 'Von MadCap Flare zu AsciiDoc oder Writerside: was MadCap Converter übernimmt, was mit Variablen passiert, was ihn von Pandoc unterscheidet, wo Ihre Dateien landen und was er kostet.',
     faqBack: 'Zurück zum Konverter',
-    figure: 'Eine Online-Hilfe in Ebenen zerlegt: Fenster, Inhaltsverzeichnis, Thema und Breadcrumbs',
+    figure: 'Eine Online-Hilfe in Ebenen zerlegt: Fenster, Inhaltsverzeichnis, Topic und Breadcrumbs',
     faq: [
       ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],
       ['Was bleibt erhalten, wenn aus Flare AsciiDoc wird?', 'Variablen werden zu AsciiDoc-Attributen, Inhaltsverzeichnisse zu Büchern und Snippets auf Wunsch zu Includes. Bedingungen werden aufgelöst oder beibehalten. Glossar, Bilder und Querverweise kommen mit.'],

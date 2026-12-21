@@ -89,6 +89,8 @@ export function Particles({children, className, timed = false}: {children: React
       if (timed) return start ? clamp((performance.now() - start) / DURATION) : 0;
       const page = document.documentElement;
       if (page.scrollTop + innerHeight >= page.scrollHeight - 2) return 1;
+      // Reached through a link to its section (#contact): show it whole once it is on screen.
+      if (el.closest(':target') && el.getBoundingClientRect().top < innerHeight) return 1;
       return clamp((innerHeight * 0.98 - el.getBoundingClientRect().top) / (innerHeight * 0.62));
     };
 
@@ -168,6 +170,8 @@ export function Particles({children, className, timed = false}: {children: React
     const size = new ResizeObserver(moved);
     size.observe(el);
     addEventListener('scroll', wake, {passive: true});
+    addEventListener('hashchange', wake);
+    addEventListener('scrollend', wake);
     addEventListener('resize', moved);
     el.addEventListener('scroll', moved, {passive: true, capture: true}); // A gallery inside was turned
     el.addEventListener('load', moved, true); // Another tab brought new pictures
@@ -177,6 +181,8 @@ export function Particles({children, className, timed = false}: {children: React
       size.disconnect();
       cancelAnimationFrame(frame);
       removeEventListener('scroll', wake);
+      removeEventListener('hashchange', wake);
+      removeEventListener('scrollend', wake);
       removeEventListener('resize', moved);
       el.removeEventListener('scroll', moved, {capture: true});
       el.removeEventListener('load', moved, true);

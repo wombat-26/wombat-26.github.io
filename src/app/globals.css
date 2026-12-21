@@ -1349,6 +1349,7 @@ main > .hero {
 }
 
 /* Follows the results on the same paper: no second gap */
+main > #beyond,
 main > .tools {
   padding-block-start: 0;
 }

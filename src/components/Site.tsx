@@ -39,6 +39,11 @@ export function Site({lang}: {lang: Lang}) {
           <Link href={links.samples} hasUnderline>{t.results.samples}</Link>
         </section>
 
+        <section className="wrap" id="beyond" aria-labelledby="beyond-title">
+          <Head id="beyond" title={t.beyond.head}>{t.beyond.lead}</Head>
+          <Facts rows={t.beyond.rows} hrefs={{'MadCap Converter': '#flareconverter', 'llms.txt': asset('/llms.txt')}} />
+        </section>
+
         <section className="wrap tools" id="tools" aria-labelledby="tools-title">
           <TeamFigure label={t.tools.figure} />
           <div>

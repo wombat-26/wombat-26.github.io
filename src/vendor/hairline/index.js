@@ -1,4 +1,4 @@
-// Fork of @lucasmarkes/hairline 0.5.1 (MIT, see LICENSE) with one added figure, help().
+// Fork of @lucasmarkes/hairline 0.5.1 (MIT, see LICENSE) with two added figures, help() and cat().
 // src/core/styles.ts
 var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
 var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
@@ -567,6 +567,7 @@ var TABLE = {
   // radius, cells
   exploded: [12, 28, 40],
   help: [12, 28, 40],
+  cat: [0, 0.5, 1],
   // gap, viewBox units
   phosphor: [150, 520, 1500],
   // afterglow, ms
@@ -5963,7 +5964,247 @@ function help(el, options) {
     engine: mountHelp
   }, el, options);
 }
+// Added for quelltext-klartext.de: a British Shorthair, sitting. The head follows the pointer,
+// the pupils widen as it comes near, the tip of the tail answers, and a press makes it blink slowly.
+// Units: x to the cat's left, y forward, z up. Every rounded part is an ellipsoid; its outline is exact.
+var mountCat = ({ stage, svg, read }, value) => {
+  const bag = disposer();
+  let strength = value;
+  const S = 1.72, YAW = rad(27), K = 0.32, ZF = Math.sqrt(1 - K * K), OX = 205, OY = 247;
+  const turnZ = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a), p[2]];
+  const turnX = (p, a) => [p[0], p[1] * Math.cos(a) - p[2] * Math.sin(a), p[1] * Math.sin(a) + p[2] * Math.cos(a)];
+  const flat = (p) => [S * p[0], S * (p[1] * K - p[2] * ZF)]; // Direction, without the origin
+  const at = (p) => { const q = flat(p); return [OX + q[0], OY + q[1]]; };
+  const body = (p) => turnZ(p, YAW);
+  const NECK = [0, 11, 80];
+  let yaw = 0, pitch = 0;
+  const head = (p) => {
+    const q = turnZ(turnX(p, pitch), yaw);
+    return body([q[0] + NECK[0], q[1] + NECK[1], q[2] + NECK[2]]);
+  };
+  const headDir = (p) => turnZ(turnZ(turnX(p, pitch), yaw), YAW);
+
+  /** Outline of an ellipsoid (centre c, radii r) after a linear map: exact, as points on screen. */
+  const ball = (c, r, n = 72, pos = body, dir = body) => {
+    const o = at(pos(c)), B = [[r[0], 0, 0], [0, r[1], 0], [0, 0, r[2]]].map((v) => flat(dir(v)));
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, d = [Math.cos(a), Math.sin(a)];
+      const w = B.map((b) => b[0] * d[0] + b[1] * d[1]), l = Math.hypot(...w);
+      out.push([o[0] + B.reduce((s, b, j) => s + b[0] * w[j], 0) / l, o[1] + B.reduce((s, b, j) => s + b[1] * w[j], 0) / l]);
+    }
+    return out;
+  };
+  /** The part of a closed outline that passes the test, as one open line. */
+  const part = (raw, keep) => {
+    const pts = raw.flatMap((p, i) => { // Long straight sides get points of their own, to be cut anywhere
+      const q = raw[(i + 1) % raw.length], m = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2));
+      return Array.from({ length: m }, (_, k) => [lerp(p[0], q[0], k / m), lerp(p[1], q[1], k / m)]);
+    });
+    const n = pts.length, s = pts.findIndex((p, i) => keep(p) && !keep(pts[(i + n - 1) % n]));
+    if (s < 0) return open(pts);
+    const out = [];
+    for (let i = 0; i < n && keep(pts[(s + i) % n]); i++) out.push(pts[(s + i) % n]);
+    return open(out);
+  };
+  const within = (p, ring) => ring.reduce((odd, a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    return a[1] > p[1] !== b[1] > p[1] && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0] ? !odd : odd;
+  }, false);
+  /** Smooth line through a few points (Catmull-Rom). */
+  const curve = (p, n = 8) => {
+    const out = [];
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)];
+      for (let k = 0; k < n; k++) {
+        const t = k / n;
+        out.push(b.map((_, j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t)));
+      }
+    }
+    out.push(p[p.length - 1]);
+    return out;
+  };
+  const g = mk("g", {}, svg);
+  const path = (cls, d = "") => mk("path", d ? { class: cls, d } : { class: cls }, g);
+
+  // The plinth
+  const disc = (r, z) => circ(r, 96).map((q) => at([q.u, q.v + 2, z]));
+  path("sil", poly(hull(disc(64, 0).concat(disc(64, -6)))));
+  path("nf lo", poly(disc(61.5, 0)));
+
+  // Far side first
+  path("sil", poly(ball([-25, 22, 6], [9.5, 15, 6])));
+  path("sil", poly(ball([-23, -4, 22], [15, 25, 21])));
+  const root = path("sil");
+  // The body: a broad barrel and a deep chest under one skin
+  const trunk = hull(ball([0, -17, 32], [34, 33, 32]).concat(ball([0, 5, 50], [27, 23, 34])));
+  path("sil", poly(trunk));
+
+  // Front legs: filled, but open where they grow out of the chest
+  const leg = (x) => {
+    const pts = hull(ball([x, 21, 36], [9.5, 9, 10]).concat(ball([x, 24, 9], [9, 9, 8])));
+    const cut = at(body([x, 21, 33]))[1];
+    path("fo", poly(pts));
+    // Walk the outline from the open top so that the foot end is hidden by the paw
+    path("nf sil", part(pts, (p) => p[1] > cut));
+    path("sil", poly(ball([x, 31, 6], [10.5, 12.5, 6.5])));
+    for (const t of [-3.4, 3.4]) path("nf", open([[x + t, 42, 7.4], [x + t * 1.05, 43, 3.6]].map((p) => at(body(p)))));
+  };
+  leg(-11.5);
+  leg(11.5);
+
+  // The near haunch, open towards the back, and its paw
+  const thigh = ball([25, -5, 23], [16, 27, 22]);
+  path("fo", poly(thigh));
+  const back = at(body([25, -26, 30]));
+  path("nf sil", part(thigh, (p) => p[0] < back[0] || !within(p, trunk)));
+  path("sil", poly(ball([29, 23, 6], [10, 15, 6.5])));
+  for (const t of [-3.4, 3.4]) path("nf", open([[29 + t, 36.4, 7.2], [29 + t * 1.05, 37.6, 3.6]].map((p) => at(body(p)))));
+
+  // The tail lies round the near side: thick at the root, blunt at the tip
+  const tail = path("fo"), rim = path("nf sil");
+  const drawTail = (sway) => {
+    const c = curve([[12, -44, 10], [36, -36, 8.5], [51, -12, 7.5], [50, 16, 7.5], [38, 40, 7.5], [18 - sway * 0.25, 51 + sway * 0.12, 7.5 + Math.abs(sway) * 0.15], [2 - sway * 0.6, 52 + sway * 0.4, 7.5 + Math.abs(sway) * 0.55]], 9).map((p) => at(body(p)));
+    const n = c.length, L = [], R = [], cap = [];
+    let ux = 0, uy = 0;
+    c.forEach((p, i) => {
+      const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      ux = (b[0] - a[0]) / l; uy = (b[1] - a[1]) / l;
+      const r = S * lerp(8.6, 6.9, i / (n - 1));
+      L.push([p[0] - uy * r, p[1] + ux * r]);
+      R.push([p[0] + uy * r, p[1] - ux * r]);
+    });
+    const e = c[n - 1], r = S * 6.9, a0 = Math.atan2(ux, -uy);
+    for (let k = 1; k < 12; k++) cap.push([e[0] + r * Math.cos(a0 - Math.PI * k / 12), e[1] + r * Math.sin(a0 - Math.PI * k / 12)]);
+    const clear = (side) => side.filter((p) => c.every((q, i) => Math.hypot(p[0] - q[0], p[1] - q[1]) > S * lerp(8.6, 6.9, i / (n - 1)) * 0.96)); // No loops inside a tight bend
+    root.setAttribute("d", poly(clear(L).concat(cap, clear(R).reverse())));
+    const from = 15; // From here on the tail lies in front of the body
+    const front3 = clear(L.slice(from)).concat(cap, clear(R.slice(from)).reverse());
+    tail.setAttribute("d", poly(front3));
+    rim.setAttribute("d", open(front3));
+  };
+
+  // The head: a round skull and full cheeks under one skin; small ears set wide apart
+  const SK = [36, 30, 30.5];
+  const ear = (s) => ({ s, shell: path("sil"), inner: path("nf lo") });
+  const ears = [ear(-1), ear(1)];
+  const skull = path("sil");
+  const jowls = [path("nf lo"), path("nf lo")];
+  const whiskers = Array.from({ length: 6 }, () => path("nf"));
+  const brows = Array.from({ length: 4 }, () => { // Two short hairs above each eye, finer than the whiskers
+    const el = path("nf");
+    el.style.strokeWidth = "calc(var(--hl-sw) * 0.7)";
+    return el;
+  });
+  const face = [-1, 1].map((s) => ({ s, eye: path("sil hi"), pupil: path("dot"), glint: path("fo") }));
+  const nose = path("dot"), mouth = path("nf hi"), chin = path("nf lo");
+  /** A point on the front of the head: a and e are angles from straight ahead, out lifts it off. */
+  const skin = (a, e, out = 0) => [(SK[0] + out) * Math.sin(a) * Math.cos(e), (SK[1] + out) * Math.cos(a) * Math.cos(e), (SK[2] + out) * Math.sin(e)];
+  const on = (a, e, out) => at(head(skin(a, e, out)));
+  const patch2 = (a, e, ra, re, out, n = 32) => Array.from({ length: n }, (_, i) => {
+    const t = i / n * Math.PI * 2;
+    return on(a + ra * Math.cos(t), e + re * Math.sin(t), out);
+  });
+
+  function drawHead(lid, wide, gx, gz) {
+    skull.setAttribute("d", poly(hull([
+      ...ball([0, 0, 0], SK, 72, head, headDir),
+      ...ball([-15, 6, -9], [23.5, 20, 18.5], 72, head, headDir),
+      ...ball([15, 6, -9], [23.5, 20, 18.5], 72, head, headDir)
+    ])));
+    for (const { s, shell, inner } of ears) {
+      const tri = (y, k) => {
+        const m = [s * 22.5, 23], q = [[s * 9, 25], [s * 28, 41], [s * 33, 10]].map((p) => [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k]);
+        return fillet(q, [2, 13 * k, 2], 9).map((p) => at(head([p[0], y - (p[1] - 22) * 0.12, p[1]])));
+      };
+      shell.setAttribute("d", poly(hull(tri(3, 1).concat(tri(-3, 1)))));
+      inner.setAttribute("d", poly(tri(3, 0.6)));
+    }
+    jowls.forEach((el, i) => {
+      const s = i ? 1 : -1;
+      el.setAttribute("d", open(curve([[0.92, -0.2], [0.93, -0.42], [0.78, -0.62]].map(([a, e]) => on(s * a, e, 1)), 7)));
+    });
+    for (const { s, eye, pupil, glint } of face) {
+      const a = s * 0.46, e = 0.06, ra = 0.24, re = 0.26 * Math.max(0.03, lid);
+      eye.setAttribute("d", poly(patch2(a, e, ra, re, 1)));
+      const pw = lerp(0.065, 0.175, wide), ph = lerp(0.2, 0.215, wide) * lid;
+      const pa = a + gx * 0.05, pe = e + gz * 0.04 * lid;
+      const shut = lid < 0.12;
+      pupil.setAttribute("d", shut ? "" : poly(patch2(pa, pe, pw, ph, 1.2)));
+      glint.setAttribute("d", shut ? "" : poly(patch2(pa + 0.035, pe + 0.08 * lid, 0.03, 0.036 * lid, 1.4, 14)));
+    }
+    const mz = (x, z, y = 33) => at(head([x, y, z])); // The muzzle stands a little proud of the skull
+    nose.setAttribute("d", poly(fillet([[-3.9, -5], [3.9, -5], [0, -8.8]], [1.4, 1.4, 1.2]).map((p) => mz(p[0], p[1], 34))));
+    mouth.setAttribute("d", open(curve([[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) +
+      open(curve([[0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) + seg(mz(0, -8.6, 34), mz(0, -11.2, 33)));
+    chin.setAttribute("d", open(curve([[-4.5, -18.4], [0, -19.6], [4.5, -18.4]].map((p) => mz(...p, 30)))));
+    brows.forEach((el, i) => {
+      const s = i < 2 ? -1 : 1, k = i % 2;
+      const a = 0.4 + k * 0.13, e = 0.47 - k * 0.04;
+      el.setAttribute("d", open(curve([on(s * a, e, 0.5), on(s * (a + 0.19 + k * 0.03), e + 0.09 - k * 0.02, 4), on(s * (a + 0.44 + k * 0.08), e + 0.12 - k * 0.04, 11)], 7)));
+    });
+    whiskers.forEach((el, i) => {
+      const s = i < 3 ? -1 : 1, k = i % 3;
+      el.setAttribute("d", open(curve([[s * 14, 30, -9 - k * 2.4], [s * 31, 29, -7.4 - k * 4], [s * 50, 20, -9 - k * 6.5]].map((p) => at(head(p))), 7)));
+    });
+  }
+
+  const tx = spring(0, { k: 70, c: 14, eps: 1e-3 }), ty = spring(0, { k: 70, c: 14, eps: 1e-3 });
+  const near = spring(0.3, { k: 60, c: 15, eps: 2e-3 }), sway = spring(0, { k: 34, c: 6, eps: 0.02 });
+  let blink = -1;
+  const lidAt = (now) => {
+    if (blink < 0) return 1;
+    const t = (now - blink) / 1000; // Shuts, rests shut, opens: the slow blink of a cat that trusts you
+    if (t > 1.5) { blink = -1; return 1; }
+    const s = t < 0.5 ? t / 0.5 : t < 0.85 ? 1 : 1 - (t - 0.85) / 0.65;
+    return 1 - s * s * (3 - 2 * s);
+  };
+  const loop = register(stage, (dt, now) => {
+    let moving = false;
+    for (const s of [tx, ty, near, sway]) if (stepS(s, dt)) moving = true;
+    yaw = -tx.x * rad(tx.x > 0 ? 34 + 34 * strength : 8 + 8 * strength); // It sits half turned: more room to the right
+    pitch = ty.x * rad(9 + 12 * strength);
+    drawHead(lidAt(now), near.x, tx.x, ty.x);
+    drawTail(sway.x);
+    return moving || blink >= 0;
+  });
+  bag.add(loop.unregister);
+
+  const REST = [0.3, -0.06]; // At rest it looks at the reader, a little past its own nose
+  const say = (over) => { read.textContent = over ? `pupils ${Math.round(near.t * 100)}%` : "rest"; };
+  const look = (x, y, n) => { tx.t = x; ty.t = y; near.t = n; loop.wake(); };
+  function leave() {
+    look(REST[0], REST[1], 0.35);
+    sway.t = 0;
+    say(false);
+  }
+  tx.x = REST[0]; ty.x = REST[1]; near.x = 0.35;
+  leave();
+  loop.wake();
+  bag.add(pointer(stage, {
+    move: (p) => {
+      const c = at(head([0, 26, 0])), dx = p[0] - (OX - 14), dy = p[1] - 118;
+      const d = Math.hypot(p[0] - c[0], p[1] - c[1]);
+      look(clamp(dx / 130, -1, 1) + 0.35 * (1 - Math.min(1, Math.abs(dx) / 130)), clamp(-dy / 130, -1, 1), clamp(1.15 - d / 170, 0, 1));
+      sway.t = clamp(dx / 130, -1, 1) * -16;
+      say(true);
+    },
+    down: () => { if (blink < 0 && !reducedMotion()) blink = performance.now(); loop.wake(); },
+    leave
+  }));
+  bag.add(() => svg.replaceChildren());
+  return { set: (v) => { strength = v; loop.wake(); }, destroy: bag.dispose };
+};
+function cat(el, options) {
+  return create({
+    id: "cat",
+    label: "A British Shorthair cat, sitting with its tail round its paws. Its head follows the pointer, and its pupils widen as the pointer comes near.",
+    rest: "rest",
+    engine: mountCat
+  }, el, options);
+}
 export {
+  cat,
   help,
   steer,
   basket,

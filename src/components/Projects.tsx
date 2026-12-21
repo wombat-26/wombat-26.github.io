@@ -3,7 +3,7 @@ import type {ReactNode} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
-import {Terminal} from '@lucasmarkes/hairline/react';
+import {LazyFigure} from './LazyFigure';
 import {asset, copy, links, projectsPath, type Lang} from './copy';
 import {Devices} from './Devices';
 import {Frame} from './Frame';
@@ -110,7 +110,7 @@ export function Projects({lang}: {lang: Lang}) {
         <section className="wrap burst" id="burstmanager" aria-labelledby="burstmanager-title">
           <figure className="burst-figure">
             <Particles>
-              <Terminal label={t.burst.figure} intensity={0.7} />
+              <LazyFigure name="terminal" label={t.burst.figure} intensity={0.7} />
             </Particles>
           </figure>
           <div>

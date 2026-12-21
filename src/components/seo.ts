@@ -68,7 +68,7 @@ export function structuredData(lang: Lang) {
         '@type': 'Person', '@id': person, name: 'Matthias Eckardt', url: `${origin}/`, image: `${origin}/img/portrait.webp`,
         jobTitle: 'Senior Technical Writer', description: t.hero.lede,
         address: {'@type': 'PostalAddress', addressLocality: lang === 'en' ? 'Munich' : 'München', addressCountry: 'DE'},
-        knowsAbout: ['Technical writing', 'Docs-as-code', 'Documentation engineering', 'Information architecture', 'API documentation', 'Developer documentation', 'Localization', 'Documentation for AI assistants', 'MadCap Flare', 'AsciiDoc', 'Writerside', 'SwiftUI'],
+        knowsAbout: ['Technical writing', 'Docs-as-code', 'Documentation engineering', 'Information architecture', 'API documentation', 'Developer documentation', 'UX writing', 'Localization', 'Documentation for AI assistants', 'MadCap Flare', 'AsciiDoc', 'Writerside', 'SwiftUI'],
         knowsLanguage: ['de', 'en'],
         sameAs: [links.linkedin, links.github],
       },

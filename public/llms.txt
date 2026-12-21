@@ -2,7 +2,7 @@
 
 > Senior technical writer in Munich, Germany. Builds his own software: MadCap Converter (MadCap Flare to AsciiDoc or Writerside), three Apple apps and a macOS command line tool. The website is available in English and German.
 
-He is looking for a permanent technical writer role in Munich or remote and is available at short notice. His title has always been technical writer; much of his work also covers documentation engineering (docs tooling, CI/CD, his own converter), information architecture, developer and API documentation, documentation for AI readers, and localisation.
+He is looking for a permanent technical writer role in Munich or remote and is available at short notice. His title has always been technical writer; much of his work also covers documentation engineering (docs tooling, CI/CD, his own converter), information architecture, developer and API documentation, UX copy reviews with the product team, documentation for AI readers, and localisation.
 
 Matthias Eckardt has over 12 years of experience in software documentation, mostly in enterprise and SaaS environments: docs-as-code, API portals, release notes, knowledge bases. He builds with Swift, TypeScript and Python, and with Claude Code. Contact: see the contact section of the website or LinkedIn.
 

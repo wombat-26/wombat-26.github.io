@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
+import {links} from './copy';
 
 export function Head({id, title, level = 2, children}: {id: string; title: string; level?: 1 | 2; children?: ReactNode}) {
   return (
@@ -30,5 +31,17 @@ export function Facts({rows, hrefs = {}}: {rows: string[][]; hrefs?: Record<stri
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Links every "web app" / "Web-App" in a text: the local one to the setup notes, the hosted one to the app. */
+export function WebApp({text, newTab}: {text: string; newTab: string}) {
+  const parts = text.split(/(web app locally|Web-App lokal|web app|Web-App)/);
+  return (
+    <>
+      {parts.map((part, i) => i % 2 === 0 ? part : (
+        <Link key={i} href={/lo[ck]al/.test(part) ? links.converterLocal : links.converterApp} hasUnderline isExternalLink newTabLabel={newTab}>{part}</Link>
+      ))}
+    </>
   );
 }

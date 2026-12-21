@@ -84,13 +84,18 @@ export function Particles({children, className, timed = false}: {children: React
     let ready = false;
     let gone = false;
     let start = 0; // Time of the first frame, for `timed`
+    // After a jump to an anchor (a link in the bar, or a page opened at #section) everything on screen
+    // is shown whole. The particles come back with the next scroll by the reader.
+    let pinned = location.hash.length > 1;
+    let settled = false; // The jump has come to rest
+    let quiet = 0;
+    const hasScrollEnd = 'onscrollend' in window;
 
     const progress = () => {
       if (timed) return start ? clamp((performance.now() - start) / DURATION) : 0;
       const page = document.documentElement;
       if (page.scrollTop + innerHeight >= page.scrollHeight - 2) return 1;
-      // Reached through a link to its section (#contact): show it whole once it is on screen.
-      if (el.closest(':target') && el.getBoundingClientRect().top < innerHeight) return 1;
+      if (pinned) return 1;
       return clamp((innerHeight * 0.98 - el.getBoundingClientRect().top) / (innerHeight * 0.62));
     };
 
@@ -138,7 +143,7 @@ export function Particles({children, className, timed = false}: {children: React
       start ||= performance.now();
       const goal = progress();
       const gap = goal - shown;
-      shown = timed || shown < 0 || Math.abs(gap) < 0.002 ? goal : shown + gap * 0.16;
+      shown = timed || pinned || shown < 0 || Math.abs(gap) < 0.002 ? goal : shown + gap * 0.16;
       draw(shown);
       if (shown !== goal || (timed && goal < 1)) wake();
     };
@@ -169,9 +174,35 @@ export function Particles({children, className, timed = false}: {children: React
 
     const size = new ResizeObserver(moved);
     size.observe(el);
-    addEventListener('scroll', wake, {passive: true});
-    addEventListener('hashchange', wake);
-    addEventListener('scrollend', wake);
+    const scrolled = () => {
+      if (settled) pinned = settled = false; // The reader scrolls: back to following the scroll position
+      clearTimeout(quiet);
+      if (!hasScrollEnd) { // Safari: the jump has ended once the page is still for a moment
+        quiet = window.setTimeout(() => { settled = pinned; }, 250);
+      }
+      wake();
+    };
+    const ended = () => {
+      settled = pinned;
+      wake();
+    };
+    const jumped = () => {
+      pinned = true;
+      settled = false;
+      clearTimeout(quiet);
+      quiet = window.setTimeout(() => { settled = pinned; }, 1000); // In case the page does not move at all
+      wake();
+    };
+    const linked = jumped;
+    if (pinned) quiet = window.setTimeout(() => { settled = pinned; }, 250);
+    addEventListener('scroll', scrolled, {passive: true});
+    addEventListener('hashchange', linked);
+    const clicked = (e: MouseEvent) => { // Also a link to the anchor already in the address
+      const link = (e.target as Element | null)?.closest?.('a');
+      if (link && link.pathname === location.pathname && link.hash.length > 1 && document.getElementById(decodeURIComponent(link.hash.slice(1)))) jumped();
+    };
+    document.addEventListener('click', clicked);
+    addEventListener('scrollend', ended);
     addEventListener('resize', moved);
     el.addEventListener('scroll', moved, {passive: true, capture: true}); // A gallery inside was turned
     el.addEventListener('load', moved, true); // Another tab brought new pictures
@@ -180,9 +211,11 @@ export function Particles({children, className, timed = false}: {children: React
       near.disconnect();
       size.disconnect();
       cancelAnimationFrame(frame);
-      removeEventListener('scroll', wake);
-      removeEventListener('hashchange', wake);
-      removeEventListener('scrollend', wake);
+      clearTimeout(quiet);
+      removeEventListener('scroll', scrolled);
+      removeEventListener('hashchange', linked);
+      document.removeEventListener('click', clicked);
+      removeEventListener('scrollend', ended);
       removeEventListener('resize', moved);
       el.removeEventListener('scroll', moved, {capture: true});
       el.removeEventListener('load', moved, true);

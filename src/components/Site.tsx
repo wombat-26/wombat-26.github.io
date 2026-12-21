@@ -10,6 +10,7 @@ import {LazyFigure} from './LazyFigure';
 import {Particles} from './Particles';
 import {Facts, Head, WebApp} from './Parts';
 import {ProjectTable} from './Tables';
+import {ResultsFigure} from './ResultsFigure';
 import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
@@ -33,10 +34,13 @@ export function Site({lang}: {lang: Lang}) {
           </div>
         </section>
 
-        <section className="wrap" id="results" aria-labelledby="results-title">
-          <Head id="results" title={t.results.head} />
-          <Facts rows={t.results.rows} />
-          <Link href={links.samples} hasUnderline>{t.results.samples}</Link>
+        <section className="wrap split" id="results" aria-labelledby="results-title">
+          <ResultsFigure label={t.results.figure} />
+          <div>
+            <Head id="results" title={t.results.head} />
+            <Facts rows={t.results.rows} />
+            <Link href={links.samples} hasUnderline>{t.results.samples}</Link>
+          </div>
         </section>
 
         <section className="wrap" id="beyond" aria-labelledby="beyond-title">

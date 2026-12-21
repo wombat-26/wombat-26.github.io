@@ -1,15 +1,16 @@
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
-import {Format} from '@lucasmarkes/hairline/react';
 import {ConverterFigure} from './ConverterFigure';
 import {Conversion} from './Conversion';
 import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {Email} from './Email';
 import {Frame} from './Frame';
+import {LazyFigure} from './LazyFigure';
 import {Particles} from './Particles';
 import {Facts, Head, WebApp} from './Parts';
 import {ProjectTable} from './Tables';
+import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
   const t = copy[lang];
@@ -39,8 +40,11 @@ export function Site({lang}: {lang: Lang}) {
         </section>
 
         <section className="wrap tools" id="tools" aria-labelledby="tools-title">
-          <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
-          <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
+          <TeamFigure label={t.tools.figure} />
+          <div>
+            <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
+            <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
+          </div>
         </section>
 
         <section className="band" id="converter" aria-labelledby="converter-title">
@@ -104,7 +108,7 @@ export function Site({lang}: {lang: Lang}) {
             <p className="blog-earlier">{t.blog.earlier} <Link href={links.blogManni[lang]} hasUnderline>{t.blog.earlierTitle}</Link></p>
           </div>
           <figure className="toy-figure">
-            <Format label={t.hero.figure} intensity={1} />
+            <LazyFigure name="format" label={t.hero.figure} intensity={1} />
             <figcaption>{t.hero.caption}</figcaption>
           </figure>
         </section>

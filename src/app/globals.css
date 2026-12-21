@@ -584,7 +584,7 @@ main > .hero {
   color: var(--color-ink-2);
 }
 
-#converter .head {
+#flareconverter .head {
   margin-block-end: var(--space-lg);
 }
 
@@ -951,6 +951,13 @@ main > .hero {
   grid-template-rows: 1fr auto;
   align-items: start;
   gap: var(--space-xl) var(--space-2xl);
+}
+
+/* The last section fills the screen below the bar, so "Contact" in the bar brings it right to the top. */
+#contact {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--nav-height));
 }
 
 .portrait {

@@ -48,7 +48,7 @@ export function Faq({lang}: {lang: Lang}) {
         </div>
         <div className="actions">
           <Button label={t.primary} variant="primary" href={links.converterApp} {...ext} />
-          <Link href={asset(`${home}#converter`)} hasUnderline>{t.faqBack}</Link>
+          <Link href={asset(`${home}#flareconverter`)} hasUnderline>{t.faqBack}</Link>
         </div>
       </article>
     </Frame>

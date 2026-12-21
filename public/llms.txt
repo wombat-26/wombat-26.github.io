@@ -12,7 +12,7 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 
 - [Web app](https://madcapflare.netlify.app): upload files or a whole project folder; the hosted app converts on a server, and it also runs locally
 - [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
-- [Description with sample topic and output](https://quelltext-klartext.de/#converter)
+- [Description with sample topic and output](https://quelltext-klartext.de/#flareconverter)
 - [FAQs about moving away from Flare](https://quelltext-klartext.de/faq/): what is carried over, Pandoc, where files go, running it locally, cost
 
 ## Apple apps and tools

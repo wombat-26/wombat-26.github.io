@@ -29,7 +29,7 @@ export function Site({lang}: {lang: Lang}) {
             <p className="hero-news">{t.blog.news} <Link href={links.blog[lang]} hasUnderline>{t.blog.newsTitle}</Link></p>
           </div>
           <div className="hero-sample">
-            <Conversion t={t.converter} caption={<>{t.hero.sample} <a href="#converter">{t.hero.sampleLink}</a></>} />
+            <Conversion t={t.converter} caption={<>{t.hero.sample} <a href="#flareconverter">{t.hero.sampleLink}</a></>} />
           </div>
         </section>
 
@@ -47,7 +47,9 @@ export function Site({lang}: {lang: Lang}) {
           </div>
         </section>
 
-        <section className="band" id="converter" aria-labelledby="converter-title">
+        <section className="band" id="flareconverter" aria-labelledby="converter-title">
+          {/* Old links to #converter still land here. */}
+          <span id="converter" />
           <div className="wrap">
             <div className="converter-intro">
               <div>

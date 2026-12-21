@@ -231,7 +231,7 @@ const en = {
     note: 'Still an experimental prototype, and the source code is private; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
   },
   blog: {
-    head: 'Your docs have a new reader',
+    head: 'When AI reads your manual',
     lead: 'AI assistants now read your documentation for your customers, and they believe every sentence, including the outdated ones. My blog post from December 2026 sums up what companies need from technical writers in 2027: docs-as-code with AsciiDoc, checking AI drafts against the code, and digital docs that EU law will ask for.',
     primary: 'Read the post',
     news: 'New on the blog:',
@@ -444,7 +444,7 @@ const de: typeof en = {
     note: 'Noch ein experimenteller Prototyp mit privatem Quellcode, Veröffentlichung offen. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
   },
   blog: {
-    head: 'Ihre Doku hat einen neuen Leser',
+    head: 'Wenn die KI Ihr Handbuch liest',
     lead: 'KI-Assistenten lesen Ihre Dokumentation heute für Ihre Kunden mit, und sie glauben jedem Satz, auch dem veralteten. Mein Blogbeitrag vom Dezember 2026 fasst zusammen, was Unternehmen 2027 von Technical Writern brauchen: Docs-as-Code mit AsciiDoc, KI-Entwürfe gegen den Code prüfen und digitale Doku, wie sie das EU-Recht verlangt.',
     primary: 'Blogbeitrag lesen',
     news: 'Neu im Blog:',

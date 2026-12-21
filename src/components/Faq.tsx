@@ -3,6 +3,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
 import {asset, copy, faqPath, links, type Lang} from './copy';
+import {WebApp} from './Parts';
 import {Frame} from './Frame';
 import {origin, pageOpenGraph} from './seo';
 
@@ -41,7 +42,7 @@ export function Faq({lang}: {lang: Lang}) {
           {t.faq.map(([question, answer]) => (
             <details key={question}>
               <summary>{question}</summary>
-              <p>{answer}</p>
+              <p><WebApp text={answer} newTab={copy[lang].newTab} /></p>
             </details>
           ))}
         </div>

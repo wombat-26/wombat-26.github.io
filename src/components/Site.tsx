@@ -8,7 +8,7 @@ import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {Email} from './Email';
 import {Frame} from './Frame';
 import {Particles} from './Particles';
-import {Facts, Head} from './Parts';
+import {Facts, Head, WebApp} from './Parts';
 import {ProjectTable} from './Tables';
 
 export function Site({lang}: {lang: Lang}) {
@@ -52,7 +52,7 @@ export function Site({lang}: {lang: Lang}) {
                 <div className="converter-start">
                   <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
                   <p className="converter-server">
-                    {t.converter.server[0]}
+                    <WebApp text={t.converter.server[0]} newTab={t.newTab} />
                     <Link href={links.converterLocal} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[1]}</Link>
                     {t.converter.server[2]}
                     <Link href={links.converterCli} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[3]}</Link>
@@ -70,6 +70,21 @@ export function Site({lang}: {lang: Lang}) {
                 </div>
               ))}
             </dl>
+            <div className="converter-migration" id="flare-migration">
+              <Heading level={3}>{t.converter.migration.head}</Heading>
+              {t.converter.migration.text.map((text) => <p key={text}><WebApp text={text} newTab={t.newTab} /></p>)}
+              <figure className="converter-vars">
+                <figcaption>{t.converter.migration.example}</figcaption>
+                <dl>
+                  {t.converter.migration.rows.map(([format, code]) => (
+                    <div key={format}>
+                      <dt>{format}</dt>
+                      <dd><code>{code}</code></dd>
+                    </div>
+                  ))}
+                </dl>
+              </figure>
+            </div>
             <div className="actions">
               <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
               <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>

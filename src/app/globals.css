@@ -1424,3 +1424,246 @@ main > .tools {
 main > .page-head {
   padding-block-end: 0;
 }
+
+/* Print and PDF: one column of text in a smaller size, without the parts that need a pointer */
+@page {
+  margin: 14mm 15mm;
+}
+
+@media print {
+  :root {
+    --gutter: 0px;
+    --section-gap: 22px;
+    --section-gap-s: 22px;
+    --space-xl: 18px;
+    --space-2xl: 22px;
+    --space-3xl: 28px;
+    --text-lead: 1.0625rem;
+    --text-section: 1.625rem;
+    --text-display: 2.25rem;
+  }
+
+  html {
+    font-size: 12px;
+  }
+
+  html,
+  body,
+  .band,
+  .band-deep {
+    overflow: visible;
+    background: none;
+  }
+
+  body {
+    line-height: 1.5;
+  }
+
+  :lang(de) main h1 {
+    font-size: var(--text-display);
+  }
+
+  /* Drawings that follow the pointer, controls, and buttons that only lead around on the page */
+  .nav nav,
+  .skip,
+  .footer,
+  figure:has(> [data-hairline]),
+  .toy-figure,
+  .burst-figure,
+  .team-figure,
+  .converter-figure,
+  .cat-figure,
+  figure:has(video),
+  .json-note,
+  .particles > canvas,
+  .gallery-arrows,
+  .gallery-more,
+  .device-switch,
+  .json-bar,
+  .json-zoom,
+  .actions a[href^='#'] {
+    display: none !important;
+  }
+
+  .nav {
+    position: static;
+  }
+
+  .nav-row {
+    min-height: 0;
+    padding-block: 0 var(--space-xs);
+  }
+
+  main > .hero,
+  .tools,
+  .split,
+  .blog,
+  .moon-app,
+  .burst,
+  .converter-intro {
+    display: block;
+  }
+
+  main > .hero > * + * {
+    margin-block-start: var(--space-lg);
+  }
+
+  .lead,
+  .prose,
+  .converter-migration,
+  .converter-server,
+  .faq-list p,
+  .legal > * {
+    max-width: none;
+  }
+
+  main h2 {
+    max-width: none;
+  }
+
+  .head {
+    display: block;
+    margin-block-end: var(--space-md);
+    break-inside: avoid;
+  }
+
+  .head > * + * {
+    margin-block-start: var(--space-xs);
+  }
+
+  /* Buttons print as links */
+  .actions :is(a, button),
+  .converter-start > a,
+  .blog a[role='button'],
+  .blog > div > a {
+    display: inline-block;
+    width: auto;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--color-ink) !important;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .actions :is(a, button) *,
+  .converter-start > a *,
+  .blog > div > a * {
+    color: inherit !important;
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+    gap: var(--space-lg);
+    padding-block: var(--space-xs);
+  }
+
+  /* The sample whole, both sides next to each other */
+  .hero-sample .conversion,
+  .conversion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-sample .conversion-side pre,
+  pre {
+    max-height: none !important;
+    overflow: visible !important;
+    mask-image: none !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    font-size: 0.75rem;
+  }
+
+  .conversion :is(pre, pre *) {
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .conversion pre {
+    border: 1px solid var(--color-rule-2);
+  }
+
+  .conversion-head {
+    display: none; /* The switch between the formats */
+  }
+
+  /* Answers print open */
+  .faq-list details::details-content {
+    display: block;
+    block-size: auto;
+    content-visibility: visible;
+  }
+
+  .faq-list summary {
+    min-height: 0;
+  }
+
+  .faq-list summary::after {
+    display: none;
+  }
+
+  /* Pictures: rows that wrap instead of scrolling, and nothing half formed */
+  .gallery-track {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    overflow: visible;
+  }
+
+  .gallery-track > figure {
+    flex: 0 0 auto;
+    width: min(var(--shot), 22.5%);
+  }
+
+  .particles .frame,
+  .particles figcaption {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .close {
+    grid-template-columns: 34mm minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .portrait {
+    grid-row: span 2;
+  }
+
+  .moon-app .frame {
+    max-width: 130mm;
+  }
+
+  /* Where a page may end */
+  h1,
+  h2,
+  h3,
+  .head,
+  summary {
+    break-after: avoid;
+  }
+
+  .facts > div,
+  .converter-vars,
+  .close,
+  .frame,
+  .gallery-track > figure,
+  .conversion-side,
+  .projects tr,
+  .faq-list details,
+  .distance,
+  .legal-contact {
+    break-inside: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

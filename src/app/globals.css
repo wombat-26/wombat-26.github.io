@@ -1597,10 +1597,26 @@ main > .page-head {
     margin-block-start: var(--space-xs);
   }
 
-  /* The sample whole, both sides next to each other */
+  /* The sample whole: both sides next to each other, or one below the other where the reader's
+     minimum font size makes the code too wide for that */
   .hero-sample .conversion,
   .conversion {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 44ch), 1fr));
+    row-gap: var(--space-sm);
+    font: 0.8125rem / 1.5 var(--font-outlier);
+  }
+
+  .conversion figcaption {
+    margin-block-start: 0;
+    font-family: var(--font-body);
+  }
+
+  .conversion pre > div {
+    position: static;
+  }
+
+  .conversion :is(code, code *) {
+    line-height: 1.3 !important;
   }
 
   .hero-sample .conversion-side pre,
@@ -1622,6 +1638,7 @@ main > .page-head {
   }
 
   .conversion pre {
+    background: none;
     border: 1px solid var(--color-rule-2);
   }
 
@@ -1675,13 +1692,26 @@ main > .page-head {
     max-width: 130mm;
   }
 
-  /* Where a page may end. Safari ignores break-after: avoid, so the long sections start their own page */
+  main > #beyond {
+    padding-block-start: var(--space-sm);
+  }
+
+  /* Where a page may end. Safari ignores break-after: avoid, so a heading also reserves room for what follows */
+  .head::after,
+  .converter-migration > h3::after {
+    content: '';
+    display: block;
+    height: 8rem;
+    margin-block-end: -8rem;
+  }
+
+  .converter-migration > h3,
+  #results,
   #beyond,
-  #flareconverter,
+  #tools,
   #projects,
-  #moon,
-  #mycologia {
-    break-before: page;
+  #blog {
+    break-inside: avoid;
   }
 
   h1,

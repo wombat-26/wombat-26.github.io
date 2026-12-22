@@ -118,6 +118,7 @@ export function Site({lang}: {lang: Lang}) {
             <Head id="blog" title={t.blog.head}>{t.blog.lead}</Head>
             <Button label={t.blog.primary} variant="primary" href={links.blog[lang]} />
             <p className="blog-earlier">{t.blog.earlier} <Link href={links.blogManni[lang]} hasUnderline>{t.blog.earlierTitle}</Link></p>
+            <p className="blog-earlier"><Link href={links.blogIndex[lang]} hasUnderline>{t.blog.all}</Link></p>
           </div>
           <figure className="toy-figure">
             <Particles>

@@ -1604,9 +1604,20 @@ main > .page-head {
      minimum font size makes the code too wide for that */
   .hero-sample .conversion,
   .conversion {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 44ch), 1fr));
-    row-gap: var(--space-sm);
+    display: block;
     font: 0.8125rem / 1.5 var(--font-outlier);
+    orphans: 1;
+    widows: 1;
+  }
+
+  /* Inline blocks, because Safari cuts grid items at the end of a page but never a line */
+  .conversion-side {
+    display: inline-block;
+    box-sizing: border-box;
+    width: max(50%, min(100%, (44ch - 50%) * 999)); /* Half the page if 44 characters fit in it, else all of it */
+    padding-inline-end: 1.2ch;
+    margin-block-end: var(--space-xs);
+    vertical-align: top;
   }
 
   .conversion figcaption {
@@ -1746,10 +1757,6 @@ main > .page-head {
   }
 
   .converter-migration > h3,
-  #results,
-  #beyond,
-  #tools,
-  #projects,
   #blog {
     break-inside: avoid;
   }

@@ -1,0 +1,61 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:quelltext-klartext.de:llms",
+      "displayName": "Quelltext Klartext: overview for AI assistants",
+      "description": "Markdown summary of the site: a senior technical writer in Munich, his CVs, writing samples, blog posts and software projects (MadCap Converter, ReMargin, Apple apps).",
+      "type": "text/markdown",
+      "url": "https://quelltext-klartext.de/llms.txt",
+      "representativeQueries": [
+        "senior technical writer in Munich available for hire",
+        "who builds docs-as-code pipelines with AsciiDoc",
+        "overview of quelltext-klartext.de"
+      ]
+    },
+    {
+      "identifier": "urn:air:quelltext-klartext.de:cv-en",
+      "displayName": "CV in English",
+      "description": "Curriculum vitae of a senior technical writer with more than 12 years in software documentation.",
+      "type": "text/html",
+      "url": "https://quelltext-klartext.de/me/cv-english.html",
+      "representativeQueries": [
+        "CV of a senior technical writer in Munich",
+        "technical writer experience with MadCap Flare and AsciiDoc"
+      ]
+    },
+    {
+      "identifier": "urn:air:quelltext-klartext.de:cv-de",
+      "displayName": "Lebenslauf auf Deutsch",
+      "description": "Lebenslauf eines Senior Technical Writers in München.",
+      "type": "text/html",
+      "url": "https://quelltext-klartext.de/me/",
+      "representativeQueries": [
+        "Lebenslauf Technical Writer München",
+        "Technischer Redakteur Softwaredokumentation München"
+      ]
+    },
+    {
+      "identifier": "urn:air:quelltext-klartext.de:madcap-converter",
+      "displayName": "MadCap Converter",
+      "description": "Web app and command line tool that converts MadCap Flare projects and Word files to AsciiDoc and Writerside Markdown.",
+      "type": "text/html",
+      "url": "https://madcapflare.netlify.app",
+      "representativeQueries": [
+        "convert MadCap Flare project to AsciiDoc",
+        "migrate Flare to Writerside",
+        "convert Word docx to AsciiDoc"
+      ]
+    },
+    {
+      "identifier": "urn:air:quelltext-klartext.de:faq",
+      "displayName": "FAQs about moving away from MadCap Flare",
+      "description": "What is carried over when converting Flare projects, Pandoc comparison, running the converter locally, cost.",
+      "type": "text/html",
+      "url": "https://quelltext-klartext.de/faq/",
+      "representativeQueries": [
+        "how to move away from MadCap Flare",
+        "Flare to AsciiDoc migration questions"
+      ]
+    }
+  ]
+}

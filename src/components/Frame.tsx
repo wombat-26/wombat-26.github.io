@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {asset, copy, type Lang} from './copy';
+import {asset, copy, links, type Lang} from './copy';
 import {legal, legalPath, type LegalPage} from './legal';
 
 /** Header and footer, shared by the main page and the legal pages. */
@@ -18,7 +18,7 @@ export function Frame({lang, page, other: otherPage, children}: {lang: Lang; pag
           <a className="wordmark" href={home}>Matthias Eckardt</a>
           <nav aria-label={t.nav.label}>
             <a href={section('projects')}>{t.nav.projects}</a>
-            <a href={section('blog')}>{t.nav.blog}</a>
+            <a href={links.blogIndex[lang]}>{t.nav.blog}</a>
             <a href={section('contact')}>{t.nav.contact}</a>
             <a className="nav-cv" href={t.cv}>{t.nav.cv}</a>
             <a className="nav-lang" href={asset(other)} lang={t.nav.otherLang} hrefLang={t.nav.otherLang}>{t.nav.other}</a>

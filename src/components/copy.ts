@@ -34,6 +34,10 @@ export const links = {
     en: 'https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html',
     de: 'https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html',
   },
+  blogIndex: {
+    en: 'https://quelltext-klartext.de/me/blog/en.html',
+    de: 'https://quelltext-klartext.de/me/blog/',
+  },
   blogManni: {
     en: 'https://quelltext-klartext.de/me/blog/manni-blog-post-en.html',
     de: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
@@ -254,6 +258,7 @@ const en = {
     newsTitle: 'What companies need from technical writers in 2027',
     earlier: 'Earlier post:',
     earlierTitle: "manni, when docs have to prove they're still right",
+    all: 'All blog posts',
   },
   close: {
     head: 'Hiring a technical writer?',
@@ -481,6 +486,7 @@ const de: typeof en = {
     newsTitle: 'Was Unternehmen 2027 von Technical Writern brauchen',
     earlier: 'Früherer Beitrag:',
     earlierTitle: 'manni, wenn die Doku beweisen muss, dass sie noch stimmt',
+    all: 'Alle Blogbeiträge',
   },
   close: {
     head: 'Stelle zu besetzen?',

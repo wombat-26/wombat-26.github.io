@@ -6054,10 +6054,13 @@ var mountCat = ({ stage, svg, read }, value) => {
   };
   leg(-11.5);
   leg(11.5);
-  // The bib: a triangle on the chest, its broad side under the chin
-  const bib = curve([[-20, 23, 68], [-11, 28, 46], [0, 30, 25]]).concat(curve([[0, 30, 25], [11, 28, 46], [20, 23, 68]]).slice(1)).map((p) => at(body(p)));
-  white(path("fo", poly(bib)));
-  path("nf", open(bib));
+  // White fur on the chest, tapering down between the legs: no outline, its edge is made of tufts
+  const fur = (x, z) => at(body([x, 30 - 7 * (x / 20) ** 2, z]));
+  const edge = curve([[20, 66], [18, 50], [12, 35], [0, 20]], 3); // Short fur: nine small tufts a side, each a root, a belly, a tip
+  const tufts = edge.slice(1).map((b, i) => { const a = edge[i]; return [[a[0] * 0.93, a[1] + 0.8], [lerp(a[0], b[0], 0.55) * 1.05 + 0.3, lerp(a[1], b[1], 0.55)], [b[0], b[1] - 1.4]]; });
+  const side = (s) => tufts.flatMap((t) => curve(t.map(([x, z]) => [s * x, z]), 6));
+  white(path("fo", poly(side(1).concat(side(-1).reverse()).map((q) => fur(...q)))));
+  for (const [a, b, c] of [[[-7, 44], [-6.7, 41.5], [-5.6, 39]], [[6.6, 45], [6.3, 42.5], [5.2, 40]], [[0.4, 37], [0.4, 34.5], [0, 32]]]) path("nf lo", open(curve([a, b, c], 6).map((q) => fur(...q))));
 
   // The near haunch, open towards the back, and its paw
   const thigh = ball([25, -5, 23], [16, 27, 22]);

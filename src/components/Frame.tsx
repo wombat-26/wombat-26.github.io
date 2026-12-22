@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import {asset, copy, links, type Lang} from './copy';
 import {legal, legalPath, type LegalPage} from './legal';
+import {PrintImages} from './PrintImages';
 
 /** Header and footer, shared by the main page and the legal pages. */
 export function Frame({lang, page, other: otherPage, children}: {lang: Lang; page?: LegalPage; other?: string; children: ReactNode}) {
@@ -27,6 +28,7 @@ export function Frame({lang, page, other: otherPage, children}: {lang: Lang; pag
       </header>
 
       <main id="main">{children}</main>
+      <PrintImages />
 
       <footer className="wrap footer">
         <nav className="footer-legal" aria-label={t.legalNav}>

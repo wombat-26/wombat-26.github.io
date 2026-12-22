@@ -988,12 +988,30 @@ main > .hero {
   --hairline-mid: var(--color-muted);
   --hairline-lo: var(--color-line-soft);
   --hairline-stroke: 1.1;
+  position: relative;
   width: 220px;
   grid-column-end: -1;
   justify-self: end;
   align-self: end;
   margin-block-end: calc(var(--space-sm) - var(--section-gap-s));
   cursor: pointer;
+}
+
+/* The click on the cat for keyboard and screen reader: only seen while it has the focus */
+.cat-purr:not(:focus-visible) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cat-purr:focus-visible {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-end: 0;
+  white-space: nowrap;
 }
 
 /* Wide enough for the cat beside the last buttons: it takes no room of its own */

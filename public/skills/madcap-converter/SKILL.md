@@ -1,7 +1,7 @@
 ---
 name: madcap-converter
 description: Convert a MadCap Flare project, a single Flare topic (.htm) or a Word file (.docx) to AsciiDoc or to a Writerside module with the open source MadCap Converter command line. Use when someone wants to migrate away from MadCap Flare, move Flare docs to docs-as-code, or build one output per Flare target.
-license: MIT
+license: ISC
 ---
 
 # MadCap Converter

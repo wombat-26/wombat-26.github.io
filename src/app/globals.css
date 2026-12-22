@@ -19,6 +19,9 @@
   --color-paper-3: oklch(86.5% 0.015 88);
   --color-white: #fff; /* Only the white fur of the cat */
   --color-black: #0b0b0d; /* Only its nose */
+  --color-fur: oklch(58% 0.026 262); /* Only its coat, British blue */
+  --color-iris: oklch(82% 0.12 90); /* Only its eyes */
+  --color-ear: oklch(74% 0.035 20); /* Only the inside of its ears */
   --color-ink: oklch(27% 0.1 260);
   --color-ink-2: oklch(34% 0.085 258);
   --color-muted: oklch(42% 0.07 256);
@@ -976,6 +979,10 @@ main > .hero {
   --hairline-plate: var(--color-paper-2);
   --hairline-white: var(--color-white);
   --hairline-nose: var(--color-black);
+  --hairline-fur: var(--color-fur);
+  --hairline-iris: var(--color-iris);
+  --hairline-ear: var(--color-ear);
+  --hairline-whisker: var(--color-white);
   --hairline-hi: var(--color-ink);
   --hairline-edge: var(--color-ink-2);
   --hairline-mid: var(--color-muted);

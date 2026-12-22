@@ -142,7 +142,7 @@ export function Site({lang}: {lang: Lang}) {
               <Button label="LinkedIn" href={links.linkedin} {...ext} />
               <Button label="GitHub" href={links.github} {...ext} />
             </div>
-            <CatFigure label={t.close.figure} />
+            <CatFigure label={t.close.figure} purr={t.close.purr} />
           </div>
         </section>
     </Frame>

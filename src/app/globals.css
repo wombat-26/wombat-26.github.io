@@ -1672,7 +1672,7 @@ main > .page-head {
 
   #projects tr {
     display: inline-grid !important;
-    grid-template-columns: 21% 1fr 20% 9% 17%;
+    grid-template-columns: 24% 1fr 22% 10% 18%;
     box-sizing: border-box;
     width: 100%;
     vertical-align: top;

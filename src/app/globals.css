@@ -1136,7 +1136,7 @@ main > .hero {
 
 }
 
-@media (max-width: 48rem) {
+@media screen and (max-width: 48rem) {
   /* The register restacks: each project becomes a block, its name and link stay in view. */
   .projects thead {
     position: absolute;
@@ -1460,8 +1460,15 @@ main > .page-head {
     line-height: 1.45;
   }
 
-  main a {
+  main :is(a, .actions button) {
     color: var(--color-ink) !important;
+    -webkit-text-fill-color: var(--color-ink); /* Safari keeps its own link blue without it */
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 
   .dim,

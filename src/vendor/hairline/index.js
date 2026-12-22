@@ -6109,7 +6109,9 @@ var mountCat = ({ stage, svg, read }, value) => {
     return el;
   });
   const face = [-1, 1].map((s) => ({ s, eye: path("sil hi"), pupil: path("dot"), glint: path("fo") }));
+  const patch = white(path("fo")); // One white spot on the upper lip, to the left of its nose
   const nose = path("dot"), mouth = path("nf hi"), chin = path("nf lo");
+  nose.style.fill = "var(--hairline-nose, var(--hl-hi))";
   for (const el of [beard, chin]) el.setAttribute("clip-path", `url(#${clip.id})`);
   /** A point on the front of the head: a and e are angles from straight ahead, out lifts it off. */
   const skin = (a, e, out = 0) => [(SK[0] + out) * Math.sin(a) * Math.cos(e), (SK[1] + out) * Math.cos(a) * Math.cos(e), (SK[2] + out) * Math.sin(e)];
@@ -6153,6 +6155,7 @@ var mountCat = ({ stage, svg, read }, value) => {
     nose.setAttribute("d", poly(fillet([[-3.9, -5], [3.9, -5], [0, -8.8]], [1.4, 1.4, 1.2]).map((p) => mz(p[0], p[1], 34))));
     mouth.setAttribute("d", open(curve([[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) +
       open(curve([[0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) + seg(mz(0, -8.6, 34), mz(0, -11.2, 33)));
+    patch.setAttribute("d", poly(curve([[0, -11.2], [0, -8], [3.2, -6.4], [6.4, -7.6], [7.4, -10.8], [6.6, -13.8], [5.5, -14.2]].map((p) => mz(...p, 33.2 - Math.abs(p[0]) * 0.25))).concat(curve([[5.5, -14.2], [1.6, -13.4], [0, -11.2]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25))))));
     const lip = [[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]];
     beard.setAttribute("d", poly(curve(lip.map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25))).concat(curve([[9.5, -11.6, 30.6], [12, -16, 29.5], [12.5, -22, 28], [9, -30, 28], [0, -34, 28], [-9, -30, 28], [-12.5, -22, 28], [-12, -16, 29.5], [-9.5, -11.6, 30.6]].map((p) => mz(...p))).slice(1, -1))));
     chin.setAttribute("d", open(curve([[-4.5, -18.4], [0, -19.6], [4.5, -18.4]].map((p) => mz(...p, 30)))));

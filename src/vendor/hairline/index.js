@@ -6011,6 +6011,15 @@ var mountCat = ({ stage, svg, read }, value) => {
     const b = ring[(i + 1) % ring.length];
     return a[1] > p[1] !== b[1] > p[1] && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0] ? !odd : odd;
   }, false);
+  /** One outline round two overlapping convex ones; the middle of b must lie inside a. */
+  const union = (a, b) => {
+    const dense = (ring) => ring.flatMap((p, i) => {
+      const q = ring[(i + 1) % ring.length], m = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1])));
+      return Array.from({ length: m }, (_, k) => [lerp(p[0], q[0], k / m), lerp(p[1], q[1], k / m)]);
+    });
+    const c = [0, 1].map((j) => b.reduce((sum, p) => sum + p[j], 0) / b.length), turn = (p) => Math.atan2(p[1] - c[1], p[0] - c[0]);
+    return dense(a).filter((p) => !within(p, b)).concat(dense(b).filter((p) => !within(p, a))).sort((p, q) => turn(p) - turn(q));
+  };
   /** Smooth line through a few points (Catmull-Rom). */
   const curve = (p, n = 8) => {
     const out = [];
@@ -6126,11 +6135,17 @@ var mountCat = ({ stage, svg, read }, value) => {
   });
 
   function drawHead(lid, wide, gx, gz) {
-    const round = poly(hull([
+    const bowl = hull([
       ...ball([0, 0, 0], SK, 72, head, headDir),
       ...ball([-17.5, 6, -10.5], [24, 20, 18], 72, head, headDir),
       ...ball([17.5, 6, -10.5], [24, 20, 18], 72, head, headDir)
-    ]));
+    ]);
+    const muzzle = hull([
+      ...ball([-6.5, 27, -12], [9.5, 12, 8.5], 48, head, headDir), // Two whisker pads
+      ...ball([6.5, 27, -12], [9.5, 12, 8.5], 48, head, headDir),
+      ...ball([0, 24, -21.5], [10.5, 11, 7.5], 48, head, headDir) // And a small round chin
+    ]);
+    const round = poly(union(bowl, muzzle));
     skull.setAttribute("d", round);
     clipSkull.setAttribute("d", round);
     jaw.setAttribute("d", round);
@@ -6155,14 +6170,14 @@ var mountCat = ({ stage, svg, read }, value) => {
       pupil.setAttribute("d", shut ? "" : poly(patch2(pa, pe, pw, ph, 1.2)));
       glint.setAttribute("d", shut ? "" : poly(patch2(pa + 0.035, pe + 0.08 * lid, 0.03, 0.036 * lid, 1.4, 14)));
     }
-    const mz = (x, z, y = 33) => at(head([x, y, z])); // The muzzle stands a little proud of the skull
-    nose.setAttribute("d", poly(fillet([[-4.6, -4.6], [4.6, -4.6], [0, -8.8]], [1.4, 1.4, 1.2]).map((p) => mz(p[0], p[1], 34))));
-    mouth.setAttribute("d", open(curve([[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) +
-      open(curve([[0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) + seg(mz(0, -8.6, 34), mz(0, -11.2, 33)));
-    patch.setAttribute("d", poly(curve([[0, -11.2], [0, -8], [3.2, -6.4], [6.4, -7.6], [7.4, -10.8], [6.6, -13.8], [5.5, -14.2]].map((p) => mz(...p, 33.2 - Math.abs(p[0]) * 0.25))).concat(curve([[5.5, -14.2], [1.6, -13.4], [0, -11.2]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25))))));
-    const lip = [[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]];
-    beard.setAttribute("d", poly(curve(lip.map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25))).concat(curve([[9.5, -11.6, 30.6], [12, -16, 29.5], [12.5, -22, 28], [9, -30, 28], [0, -34, 28], [-9, -30, 28], [-12.5, -22, 28], [-12, -16, 29.5], [-9.5, -11.6, 30.6]].map((p) => mz(...p))).slice(1, -1))));
-    chin.setAttribute("d", open(curve([[-4.5, -18.4], [0, -19.6], [4.5, -18.4]].map((p) => mz(...p, 30)))));
+    const mz = (x, z, y = 37) => at(head([x, y, z])); // The muzzle stands a little proud of the skull
+    nose.setAttribute("d", poly(fillet([[-4.6, -4.6], [4.6, -4.6], [0, -8.8]], [1.4, 1.4, 1.2]).map((p) => mz(p[0], p[1], 37.5))));
+    mouth.setAttribute("d", open(curve([[-9.5, -11.6], [-5.5, -15.4], [-1.8, -14.2], [0, -11.2]].map((p) => mz(...p, 37 - Math.abs(p[0]) * 0.25)))) +
+      open(curve([[0, -11.2], [1.8, -14.2], [5.5, -15.4], [9.5, -11.6]].map((p) => mz(...p, 37 - Math.abs(p[0]) * 0.25)))) + seg(mz(0, -8.6, 37.5), mz(0, -11.2, 37)));
+    patch.setAttribute("d", poly(curve([[0, -11.2], [0, -8], [3.2, -6.4], [6.4, -7.6], [7.4, -10.8], [6.6, -13.8], [5.5, -15.4]].map((p) => mz(...p, 37.2 - Math.abs(p[0]) * 0.25))).concat(curve([[5.5, -15.4], [1.8, -14.2], [0, -11.2]].map((p) => mz(...p, 37 - Math.abs(p[0]) * 0.25))))));
+    const lip = [[-9.5, -11.6], [-5.5, -15.4], [-1.8, -14.2], [0, -11.2], [1.8, -14.2], [5.5, -15.4], [9.5, -11.6]];
+    beard.setAttribute("d", poly(curve(lip.map((p) => mz(...p, 37 - Math.abs(p[0]) * 0.25))).concat(curve([[9.5, -11.6, 34.6], [12, -16, 32], [12.5, -22, 29], [9, -32, 28], [0, -36, 28], [-9, -32, 28], [-12.5, -22, 29], [-12, -16, 32], [-9.5, -11.6, 34.6]].map((p) => mz(...p))).slice(1, -1))));
+    chin.setAttribute("d", open(curve([[-4.2, -21.4], [0, -22.8], [4.2, -21.4]].map((p) => mz(...p, 34)))));
     brows.forEach((el, i) => {
       const s = i < 2 ? -1 : 1, k = i % 2;
       const a = 0.4 + k * 0.13, e = 0.47 - k * 0.04;

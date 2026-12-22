@@ -17,6 +17,7 @@
   --color-paper: #f0eee9;
   --color-paper-2: oklch(90.5% 0.011 88);
   --color-paper-3: oklch(86.5% 0.015 88);
+  --color-white: #fff; /* Only the white fur of the cat */
   --color-ink: oklch(27% 0.1 260);
   --color-ink-2: oklch(34% 0.085 258);
   --color-muted: oklch(42% 0.07 256);
@@ -972,6 +973,7 @@ main > .hero {
 /* The cat sits at the bottom right, on the lower edge of the section */
 .cat-figure {
   --hairline-plate: var(--color-paper-2);
+  --hairline-white: var(--color-white);
   --hairline-hi: var(--color-ink);
   --hairline-edge: var(--color-ink-2);
   --hairline-mid: var(--color-muted);

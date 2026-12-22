@@ -1556,6 +1556,7 @@ main > .page-head {
 
   /* Buttons print as links */
   .actions :is(a, button),
+  .json button,
   .converter-start > a,
   .blog a[role='button'],
   .blog > div > a {
@@ -1565,14 +1566,16 @@ main > .page-head {
     height: auto;
     padding: 0;
     border: 0;
-    background: none;
-    box-shadow: none;
+    appearance: none;
+    background: none !important;
+    box-shadow: none !important;
     color: var(--color-ink) !important;
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
   .actions :is(a, button) *,
+  .json button *,
   .converter-start > a *,
   .blog > div > a * {
     color: inherit !important;
@@ -1696,6 +1699,39 @@ main > .page-head {
     padding-block-start: var(--space-sm);
   }
 
+  /* Nothing below the last line, or Safari adds an empty page */
+  main > :last-child,
+  main > .hero {
+    margin-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  main > .hero {
+    padding-block-start: var(--space-sm);
+  }
+
+  .hero-news {
+    margin-block: 0;
+  }
+
+  .hero-text .actions {
+    margin-block-start: 0;
+  }
+
+  .faq-list p {
+    padding-block-end: var(--space-xs);
+  }
+
+  .faq-list summary {
+    padding-block: var(--space-xs) var(--space-2xs);
+  }
+
+  /* The pictures of these two fill a page with their heading */
+  #moon,
+  #mycologia {
+    break-before: page;
+  }
+
   /* Where a page may end. Safari ignores break-after: avoid, so a heading also reserves room for what follows */
   .head::after,
   .converter-migration > h3::after {
@@ -1731,6 +1767,7 @@ main > .page-head {
   .projects tr,
   .faq-list details,
   .distance,
+  figcaption,
   .legal-contact {
     break-inside: avoid;
   }

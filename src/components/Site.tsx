@@ -40,7 +40,7 @@ export function Site({lang}: {lang: Lang}) {
           <div>
             <Head id="results" title={t.results.head} />
             <Facts rows={t.results.rows} />
-            <Link href={links.samples} hasUnderline>{t.results.samples}</Link>
+            <Link href={links.samples[lang]} hasUnderline>{t.results.samples}</Link>
           </div>
         </section>
 

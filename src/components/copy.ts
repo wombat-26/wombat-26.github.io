@@ -26,7 +26,10 @@ export const links = {
     en: 'https://github.com/wombat-26/ReMargin',
     de: 'https://github.com/wombat-26/ReMargin/blob/main/ReMargin.popclipext/Readme.de.md',
   },
-  samples: 'https://quelltext-klartext.de/me/portfolio-page.html',
+  samples: {
+    en: 'https://quelltext-klartext.de/me/portfolio-page.html',
+    de: 'https://quelltext-klartext.de/me/arbeitsproben.html',
+  },
   blog: {
     en: 'https://quelltext-klartext.de/me/blog/software-documentation-2027-en.html',
     de: 'https://quelltext-klartext.de/me/blog/softwaredokumentation-2027.html',
@@ -307,7 +310,7 @@ const de: typeof en = {
       ['Release Notes', 'Per Python-Skript über die Document360-API veröffentlicht (Lobster DATA)'],
       ['Lokalisierung', 'Pilotprojekt mit Crowdin Enterprise aufgesetzt, mit KI-Übersetzung, Terminologie, Style Guide und Translation Memory (Lobster DATA)'],
     ],
-    samples: 'Arbeitsproben (Englisch)',
+    samples: 'Arbeitsproben',
   },
   beyond: {
     head: 'Mehr als Schreiben',

@@ -36,7 +36,7 @@ All apps with screenshots: [Projects](https://quelltext-klartext.de/projects/)
 
 - [CV in English](https://quelltext-klartext.de/me/cv-english.html)
 - [CV in German](https://quelltext-klartext.de/me/)
-- [Portfolio of writing samples](https://quelltext-klartext.de/me/portfolio-page.html)
+- [Portfolio of writing samples and software projects](https://quelltext-klartext.de/me/portfolio-page.html) ([German version](https://quelltext-klartext.de/me/arbeitsproben.html))
 - [LinkedIn](https://www.linkedin.com/in/meckardt26/)
 - [GitHub](https://github.com/wombat-26)
 

@@ -6114,6 +6114,12 @@ var mountCat = ({ stage, svg, read }, value) => {
   const clip = mk("clipPath", { id: `hl-cat-${Math.random().toString(36).slice(2, 9)}` }, g), clipSkull = mk("path", {}, clip);
   const beard = white(path("fo")); // The white chin, cut off where the head ends
   const jaw = path("nf sil"); // The outline of the head once more, over the white
+  for (const e of ears) { // The same ear once more, for when the head turns it to the front: then it stands before the skull
+    e.near = mk("g", {}, g);
+    e.fill = mk("path", { class: "fo" }, e.near);
+    e.pink = tint(mk("path", { class: "fo" }, e.near), "ear");
+    e.line = mk("path", { class: "nf sil" }, e.near);
+  }
   const jowls = [path("nf lo"), path("nf lo")];
   const whiskers = Array.from({ length: 6 }, () => tint(path("nf"), "whisker", "stroke"));
   const brows = Array.from({ length: 4 }, () => { // Two short hairs above each eye, finer than the whiskers
@@ -6134,6 +6140,29 @@ var mountCat = ({ stage, svg, read }, value) => {
     return on(a + ra * Math.cos(t), e + re * Math.sin(t), out);
   });
 
+  /** The part of a ring of points on the head that the skull does not hide: the longest run. */
+  const unhidden = (ring) => {
+    const eye = turnX(turnZ([0, ZF, K], -yaw - YAW), -pitch).map((v, j) => v / SK[j]);
+    const free = (p) => {
+      const q = p.map((v, j) => v / SK[j]), dot = (u, v) => u.reduce((sum, w, j) => sum + w * v[j], 0);
+      const a = dot(eye, eye), b = dot(q, eye), c = dot(q, q) - 1;
+      return c > 0 && (b > 0 || b * b < a * c);
+    };
+    const pts = ring.flatMap((p, i) => {
+      const q = ring[(i + 1) % ring.length], m = Math.max(1, Math.ceil(Math.hypot(...p.map((v, j) => q[j] - v))));
+      return Array.from({ length: m }, (_, k) => p.map((v, j) => lerp(v, q[j], k / m)));
+    });
+    const n = pts.length, clear = pts.map(free);
+    let out = [];
+    for (let i = 0; i < n; i++) {
+      if (!clear[i] || clear[(i + n - 1) % n]) continue; // A run starts here
+      const run = [];
+      for (let k = i; clear[k % n] && run.length < n; k++) run.push(at(head(pts[k % n])));
+      if (run.length > out.length) out = run;
+    }
+    return out;
+  };
+
   function drawHead(lid, wide, gx, gz) {
     const bowl = hull([
       ...ball([0, 0, 0], SK, 72, head, headDir),
@@ -6149,13 +6178,21 @@ var mountCat = ({ stage, svg, read }, value) => {
     skull.setAttribute("d", round);
     clipSkull.setAttribute("d", round);
     jaw.setAttribute("d", round);
-    for (const { s, shell, inner } of ears) {
+    for (const { s, shell, inner, near, fill, pink, line } of ears) {
       const tri = (y, k) => {
-        const m = [s * 22.5, 23], q = [[s * 11, 24], [s * 28.5, 38.5], [s * 34, 10]].map((p) => [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k]);
-        return fillet(q, [2, 13 * k, 2], 9).map((p) => at(head([p[0], y - (p[1] - 22) * 0.12, p[1]])));
+        const m = [s * 22.5, 23], q = [[s * 10, 22], [s * 28, 39], [s * 31, 6]].map((p) => [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k]);
+        return fillet(q, [2, 13 * k, 2], 9).map((p) => [p[0], y + 9 + (p[1] - 22) * 0.06, p[1] + 1.5]); // Rooted before the middle of the skull
       };
-      shell.setAttribute("d", poly(hull(tri(3, 1).concat(tri(-3, 1)))));
-      inner.setAttribute("d", poly(tri(3, 0.6)));
+      const flatEar = new Map(tri(3, 1).concat(tri(-3, 1)).map((p) => [at(head(p)), p])), rind = hull([...flatEar.keys()]);
+      shell.setAttribute("d", poly(rind));
+      inner.setAttribute("d", poly(tri(3, 0.6).map((p) => at(head(p)))));
+      const f = clamp((headDir([s * 0.52, 0.31, 0.8]).reduce((sum, v, j) => sum + v * [0, ZF, K][j], 0) + 0.1) / 0.1, 0, 1); // How far its root faces the reader
+      near.style.opacity = f;
+      if (!f) continue;
+      const seen = unhidden(rind.map((p) => flatEar.get(p))), lining = unhidden(tri(3, 0.6));
+      fill.setAttribute("d", seen.length > 2 ? poly(seen) : "");
+      line.setAttribute("d", seen.length > 2 ? open(seen) : "");
+      pink.setAttribute("d", lining.length > 2 ? poly(lining) : "");
     }
     jowls.forEach((el, i) => {
       const s = i ? 1 : -1;

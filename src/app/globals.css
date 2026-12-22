@@ -1503,6 +1503,8 @@ main > .page-head {
   .device-switch,
   .json-bar,
   .json-zoom,
+  .json > .actions,
+  .json .actions button,
   .actions a[href^='#'] {
     display: none !important;
   }
@@ -1556,7 +1558,6 @@ main > .page-head {
 
   /* Buttons print as links */
   .actions :is(a, button),
-  .json button,
   .converter-start > a,
   .blog a[role='button'],
   .blog > div > a {
@@ -1575,7 +1576,6 @@ main > .page-head {
   }
 
   .actions :is(a, button) *,
-  .json button *,
   .converter-start > a *,
   .blog > div > a * {
     color: inherit !important;
@@ -1739,6 +1739,10 @@ main > .page-head {
     display: block;
     height: 8rem;
     margin-block-end: -8rem;
+  }
+
+  .close .head::after {
+    content: none; /* It would reach past the end and add an empty page */
   }
 
   .converter-migration > h3,

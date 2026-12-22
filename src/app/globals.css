@@ -1433,10 +1433,11 @@ main > .page-head {
 @media print {
   :root {
     --gutter: 0px;
-    --section-gap: 22px;
-    --section-gap-s: 22px;
-    --space-xl: 18px;
-    --space-2xl: 22px;
+    --section-gap: 16px;
+    --section-gap-s: 16px;
+    --space-lg: 14px;
+    --space-xl: 14px;
+    --space-2xl: 18px;
     --space-3xl: 28px;
     --text-lead: 1.0625rem;
     --text-section: 1.625rem;
@@ -1456,7 +1457,21 @@ main > .page-head {
   }
 
   body {
-    line-height: 1.5;
+    line-height: 1.45;
+  }
+
+  main a {
+    color: var(--color-ink) !important;
+  }
+
+  .dim,
+  .dim * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .distance-scale {
+    min-height: 0;
   }
 
   :lang(de) main h1 {
@@ -1487,6 +1502,7 @@ main > .page-head {
 
   .nav {
     position: static;
+    background: none;
   }
 
   .nav-row {
@@ -1555,11 +1571,23 @@ main > .page-head {
     color: inherit !important;
   }
 
+  .actions a svg {
+    margin-inline-start: 3px;
+  }
+
   .facts > div {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
     gap: var(--space-lg);
-    padding-block: var(--space-xs);
+    padding-block: 6px;
+  }
+
+  .converter-vars dl > div {
+    padding-block: 5px;
+  }
+
+  .converter-migration p {
+    margin-block-start: var(--space-xs);
   }
 
   /* The sample whole, both sides next to each other */
@@ -1640,7 +1668,15 @@ main > .page-head {
     max-width: 130mm;
   }
 
-  /* Where a page may end */
+  /* Where a page may end. Safari ignores break-after: avoid, so the long sections start their own page */
+  #beyond,
+  #flareconverter,
+  #projects,
+  #moon,
+  #mycologia {
+    break-before: page;
+  }
+
   h1,
   h2,
   h3,

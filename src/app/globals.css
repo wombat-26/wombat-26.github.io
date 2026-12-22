@@ -1660,6 +1660,36 @@ main > .page-head {
     display: none; /* The switch between the formats */
   }
 
+  /* Rows as inline blocks too: Safari cuts table rows at the end of a page */
+  #projects :is(table, thead, tbody) {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #projects :is(thead, tbody) {
+    line-height: 0;
+  }
+
+  #projects tr {
+    display: inline-grid !important;
+    grid-template-columns: 21% 1fr 20% 9% 17%;
+    box-sizing: border-box;
+    width: 100%;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  #projects :is(td, th) {
+    display: block !important;
+    align-content: center;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding-inline: 0 0.75ch !important;
+    overflow: visible !important;
+  }
+
   /* Answers print open */
   .faq-list details::details-content {
     display: block;

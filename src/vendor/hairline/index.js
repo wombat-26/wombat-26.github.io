@@ -6026,6 +6026,8 @@ var mountCat = ({ stage, svg, read }, value) => {
   };
   const g = mk("g", {}, svg);
   const path = (cls, d = "") => mk("path", d ? { class: cls, d } : { class: cls }, g);
+  /** Paws, bib and chin take their own fill, --hairline-white. */
+  const white = (el) => { el.style.fill = "var(--hairline-white, var(--hl-plate))"; return el; };
 
   // The plinth
   const disc = (r, z) => circ(r, 96).map((q) => at([q.u, q.v + 2, z]));
@@ -6033,7 +6035,7 @@ var mountCat = ({ stage, svg, read }, value) => {
   path("nf lo", poly(disc(61.5, 0)));
 
   // Far side first
-  path("sil", poly(ball([-25, 22, 6], [9.5, 15, 6])));
+  white(path("sil", poly(ball([-25, 22, 6], [9.5, 15, 6]))));
   path("sil", poly(ball([-23, -4, 22], [15, 25, 21])));
   const root = path("sil");
   // The body: a broad barrel and a deep chest under one skin
@@ -6047,18 +6049,22 @@ var mountCat = ({ stage, svg, read }, value) => {
     path("fo", poly(pts));
     // Walk the outline from the open top so that the foot end is hidden by the paw
     path("nf sil", part(pts, (p) => p[1] > cut));
-    path("sil", poly(ball([x, 31, 6], [10.5, 12.5, 6.5])));
+    white(path("sil", poly(ball([x, 31, 6], [10.5, 12.5, 6.5]))));
     for (const t of [-3.4, 3.4]) path("nf", open([[x + t, 42, 7.4], [x + t * 1.05, 43, 3.6]].map((p) => at(body(p)))));
   };
   leg(-11.5);
   leg(11.5);
+  // The bib: a triangle on the chest, its broad side under the chin
+  const bib = curve([[-20, 23, 68], [-11, 28, 46], [0, 30, 25]]).concat(curve([[0, 30, 25], [11, 28, 46], [20, 23, 68]]).slice(1)).map((p) => at(body(p)));
+  white(path("fo", poly(bib)));
+  path("nf", open(bib));
 
   // The near haunch, open towards the back, and its paw
   const thigh = ball([25, -5, 23], [16, 27, 22]);
   path("fo", poly(thigh));
   const back = at(body([25, -26, 30]));
   path("nf sil", part(thigh, (p) => p[0] < back[0] || !within(p, trunk)));
-  path("sil", poly(ball([29, 23, 6], [10, 15, 6.5])));
+  white(path("sil", poly(ball([29, 23, 6], [10, 15, 6.5]))));
   for (const t of [-3.4, 3.4]) path("nf", open([[29 + t, 36.4, 7.2], [29 + t * 1.05, 37.6, 3.6]].map((p) => at(body(p)))));
 
   // The tail lies round the near side: thick at the root, blunt at the tip
@@ -6089,6 +6095,9 @@ var mountCat = ({ stage, svg, read }, value) => {
   const ear = (s) => ({ s, shell: path("sil"), inner: path("nf lo") });
   const ears = [ear(-1), ear(1)];
   const skull = path("sil");
+  const clip = mk("clipPath", { id: `hl-cat-${Math.random().toString(36).slice(2, 9)}` }, g), clipSkull = mk("path", {}, clip);
+  const beard = white(path("fo")); // The white chin, cut off where the head ends
+  const jaw = path("nf sil"); // The outline of the head once more, over the white
   const jowls = [path("nf lo"), path("nf lo")];
   const whiskers = Array.from({ length: 6 }, () => path("nf"));
   const brows = Array.from({ length: 4 }, () => { // Two short hairs above each eye, finer than the whiskers
@@ -6098,6 +6107,7 @@ var mountCat = ({ stage, svg, read }, value) => {
   });
   const face = [-1, 1].map((s) => ({ s, eye: path("sil hi"), pupil: path("dot"), glint: path("fo") }));
   const nose = path("dot"), mouth = path("nf hi"), chin = path("nf lo");
+  for (const el of [beard, chin]) el.setAttribute("clip-path", `url(#${clip.id})`);
   /** A point on the front of the head: a and e are angles from straight ahead, out lifts it off. */
   const skin = (a, e, out = 0) => [(SK[0] + out) * Math.sin(a) * Math.cos(e), (SK[1] + out) * Math.cos(a) * Math.cos(e), (SK[2] + out) * Math.sin(e)];
   const on = (a, e, out) => at(head(skin(a, e, out)));
@@ -6107,11 +6117,14 @@ var mountCat = ({ stage, svg, read }, value) => {
   });
 
   function drawHead(lid, wide, gx, gz) {
-    skull.setAttribute("d", poly(hull([
+    const round = poly(hull([
       ...ball([0, 0, 0], SK, 72, head, headDir),
       ...ball([-15, 6, -9], [23.5, 20, 18.5], 72, head, headDir),
       ...ball([15, 6, -9], [23.5, 20, 18.5], 72, head, headDir)
-    ])));
+    ]));
+    skull.setAttribute("d", round);
+    clipSkull.setAttribute("d", round);
+    jaw.setAttribute("d", round);
     for (const { s, shell, inner } of ears) {
       const tri = (y, k) => {
         const m = [s * 22.5, 23], q = [[s * 9, 25], [s * 28, 41], [s * 33, 10]].map((p) => [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k]);
@@ -6137,6 +6150,8 @@ var mountCat = ({ stage, svg, read }, value) => {
     nose.setAttribute("d", poly(fillet([[-3.9, -5], [3.9, -5], [0, -8.8]], [1.4, 1.4, 1.2]).map((p) => mz(p[0], p[1], 34))));
     mouth.setAttribute("d", open(curve([[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) +
       open(curve([[0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]].map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25)))) + seg(mz(0, -8.6, 34), mz(0, -11.2, 33)));
+    const lip = [[-9.5, -11.6], [-5.5, -14.2], [-1.6, -13.4], [0, -11.2], [1.6, -13.4], [5.5, -14.2], [9.5, -11.6]];
+    beard.setAttribute("d", poly(curve(lip.map((p) => mz(...p, 33 - Math.abs(p[0]) * 0.25))).concat(curve([[9.5, -11.6, 30.6], [12, -16, 29.5], [12.5, -22, 28], [9, -30, 28], [0, -34, 28], [-9, -30, 28], [-12.5, -22, 28], [-12, -16, 29.5], [-9.5, -11.6, 30.6]].map((p) => mz(...p))).slice(1, -1))));
     chin.setAttribute("d", open(curve([[-4.5, -18.4], [0, -19.6], [4.5, -18.4]].map((p) => mz(...p, 30)))));
     brows.forEach((el, i) => {
       const s = i < 2 ? -1 : 1, k = i % 2;

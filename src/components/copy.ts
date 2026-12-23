@@ -395,7 +395,7 @@ const de: typeof en = {
     head: 'So arbeite ich am liebsten',
     figure: 'Ein Team als zwölf Kacheln um einen Knoten: erst lose, ordnen sie sich, wenn der Mauszeiger näher kommt',
     lead: 'Ich blühe auf, wo ich mitgestalten kann. Das motiviert mich und gibt meiner Arbeit Sinn. Ich suche ein Team mit modernen Werkzeugen: Doku in Git, Prüfung im Review, Veröffentlichung per CI/CD. Ein laufender Umstieg dorthin ist mir willkommen. Vorausgesetzt, Doku wird im ganzen Unternehmen als fester Bestandteil des Produkts und als Schlüssel zu hoher inhaltlicher Qualität und Verständlichkeit gesehen, nicht als Bremser.',
-    gain: 'Ihr Team bekommt Doku, die zum Release fertig, wie Code geprüft und am Produkt getestet ist. Fehlt ein Werkzeug oder Automation, baue ich es.',
+    gain: 'Ihr Team bekommt Doku, die zum Release fertig, wie Code geprüft und am Produkt getestet ist. Fehlt ein Werkzeug oder eine Automatisierung, baue ich sie.',
     rows: [
       ['Schreiben', 'AsciiDoc, Markdown, Writerside'],
       ['Prüfen', 'Vale, manni (Doku gegen den Code)'],

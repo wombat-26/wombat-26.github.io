@@ -12,22 +12,30 @@ export function Head({id, title, level = 2, children}: {id: string; title: strin
   );
 }
 
-/** Turns the first occurrence of each word in `hrefs` into a link. */
-function linked(text: string, hrefs: Record<string, string>) {
-  const hit = Object.keys(hrefs).find((word) => text.includes(word));
+/** Turns the first occurrence of each word in `hrefs` into a link; other websites open in a new tab. */
+function linked(text: string, hrefs: Record<string, string>, newTab: string): ReactNode {
+  const [hit] = Object.keys(hrefs).filter(word => text.includes(word)).sort((a, b) => text.indexOf(a) - text.indexOf(b));
   if (!hit) return text;
-  const [before, ...after] = text.split(hit);
-  return <>{before}<Link href={hrefs[hit]} hasUnderline>{hit}</Link>{after.join(hit)}</>;
+  const at = text.indexOf(hit);
+  const {[hit]: href, ...rest} = hrefs;
+  const external = /^https?:/.test(href) && !href.startsWith('https://quelltext-klartext.de/');
+  return (
+    <>
+      {text.slice(0, at)}
+      <Link href={href} hasUnderline {...(external && {isExternalLink: true, newTabLabel: newTab})}>{hit}</Link>
+      {linked(text.slice(at + hit.length), rest, newTab)}
+    </>
+  );
 }
 
 /** Term and text in rows. */
-export function Facts({rows, hrefs = {}}: {rows: string[][]; hrefs?: Record<string, string>}) {
+export function Facts({rows, hrefs = {}, newTab = ''}: {rows: string[][]; hrefs?: Record<string, string>; newTab?: string}) {
   return (
     <dl className="facts wide-facts">
       {rows.map(([term, text]) => (
         <div key={term}>
           <dt>{term}</dt>
-          <dd>{linked(text, hrefs)}</dd>
+          <dd>{linked(text, hrefs, newTab)}</dd>
         </div>
       ))}
     </dl>

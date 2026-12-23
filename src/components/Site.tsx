@@ -58,7 +58,7 @@ export function Site({lang}: {lang: Lang}) {
               {t.tools.gain}
               <footer>Matthias Eckardt</footer>
             </blockquote>
-            <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
+            <Facts rows={t.tools.rows} hrefs={{Vale: links.vale, manni: links.blogManni[lang]}} newTab={t.newTab} />
           </div>
         </section>
 

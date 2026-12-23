@@ -110,7 +110,12 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="wrap" id="projects" aria-labelledby="projects-title">
           <Head id="projects" title={t.index.head} />
-          <ProjectTable t={t.index} newTab={t.newTab} projects={asset(projectsPath[lang])} />
+          {(['tools', 'apps'] as const).map(group => (
+            <div key={group} className="project-group" id={group === 'tools' ? 'writing-tools' : 'app-projects'}>
+              <Heading level={3}>{t.nav[group]}</Heading>
+              <ProjectTable t={t.index} group={group} newTab={t.newTab} projects={asset(projectsPath[lang])} />
+            </div>
+          ))}
         </section>
 
         <section className="wrap blog" id="blog" aria-labelledby="blog-title">

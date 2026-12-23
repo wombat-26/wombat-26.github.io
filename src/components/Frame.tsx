@@ -18,7 +18,8 @@ export function Frame({lang, page, other: otherPage, children}: {lang: Lang; pag
         <div className="wrap nav-row">
           <a className="wordmark" href={home}>Matthias Eckardt</a>
           <nav aria-label={t.nav.label}>
-            <a href={section('projects')}>{t.nav.projects}</a>
+            <a href={section('writing-tools')}><span className="nav-long">{t.nav.tools}</span><span className="nav-short">{t.nav.toolsShort}</span></a>
+            <a href={section('app-projects')}><span className="nav-long">{t.nav.apps}</span><span className="nav-short">{t.nav.appsShort}</span></a>
             <a href={links.blogIndex[lang]}>{t.nav.blog}</a>
             <a href={section('contact')}>{t.nav.contact}</a>
             <a className="nav-cv" href={t.cv}>{t.nav.cv}</a>

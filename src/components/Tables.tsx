@@ -6,11 +6,14 @@ import type {Copy} from './copy';
 
 type Project = Copy['index']['rows'][number];
 
-export function ProjectTable({t, newTab, projects}: {t: Copy['index']; newTab: string; projects: string}) {
+/** The projects that are tools for technical writers; all others are app projects. */
+const writingTools = ['converter', 'remargin'];
+
+export function ProjectTable({t, group, newTab, projects}: {t: Copy['index']; group: 'tools' | 'apps'; newTab: string; projects: string}) {
   return (
     <div className="projects">
       <Table<Project>
-        data={t.rows}
+        data={t.rows.filter(row => writingTools.includes(row.id) === (group === 'tools'))}
         idKey="id"
         density="spacious"
         columns={[

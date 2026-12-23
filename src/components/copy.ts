@@ -61,7 +61,7 @@ const en = {
   description:
     'Senior technical writer seeking a permanent role in Munich or remote, available at short notice. Over 12 years: docs-as-code, API portals, release notes.',
   skip: 'Skip to content',
-  nav: {label: 'Main', projects: 'Projects', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
+  nav: {label: 'Main', tools: 'Technical writing tools', toolsShort: 'Tools', apps: 'App projects', appsShort: 'Apps', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['Senior Technical Writer', 'for your software team.'],
@@ -340,7 +340,7 @@ const de: typeof en = {
   description:
     'Senior Technical Writer sucht Festanstellung in München oder remote, kurzfristig verfügbar. Über 12 Jahre: Docs-as-Code, API-Portale, Release Notes.',
   skip: 'Zum Inhalt springen',
-  nav: {label: 'Hauptnavigation', projects: 'Projekte', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
+  nav: {label: 'Hauptnavigation', tools: 'Technical Writing Tools', toolsShort: 'Tools', apps: 'App-Projekte', appsShort: 'Apps', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
     head: ['Senior Technical Writer', 'für Euer Software-Team.'],

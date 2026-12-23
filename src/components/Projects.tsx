@@ -1,11 +1,13 @@
 import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
 import {Button} from '@astryxdesign/core/Button';
+import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {LazyFigure} from './LazyFigure';
 import {asset, copy, links, projectsPath, type Lang} from './copy';
 import {Devices} from './Devices';
+import {DraftCheck} from './DraftCheck';
 import {Frame} from './Frame';
 import {MatchJson} from './MatchJson';
 import {MoonDistance} from './MoonDistance';
@@ -46,6 +48,51 @@ export function Projects({lang}: {lang: Lang}) {
         <section className="wrap page-head" aria-labelledby="page-title">
           <Head id="page" level={1} title={t.projectsPage.title}>{t.projectsPage.lead}</Head>
           <Link href={asset(`${home}#projects`)} hasUnderline>{t.projectsPage.back}</Link>
+        </section>
+
+        <section className="wrap" id="remargin" aria-labelledby="remargin-title">
+          <Head id="remargin" title={t.remargin.head}>{t.remargin.lead}</Head>
+          <DraftCheck t={t.remargin.demo} />
+          <p className="draft-popclip">
+            {t.remargin.popclip[0]}
+            <Link href={links.popclip} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.remargin.popclip[1]}</Link>
+            {t.remargin.popclip[2]}
+          </p>
+          <div className="draft-start" id="remargin-start">
+            <div>
+              <Heading level={3}>{t.remargin.startHead}</Heading>
+              <ol className="steps">
+                {t.remargin.steps.map(([step, text], i) => (
+                  <li key={step}>
+                    <strong>{step}</strong>
+                    {text && <p>{text}</p>}
+                    {i === 1 && (
+                      <div className="actions">
+                        <Button label={t.remargin.primary} href={links.remarginDownload} />
+                        <Button label={t.remargin.map} href={links.sentenceMapDownload} />
+                      </div>
+                    )}
+                    {i === 2 && t.remargin.needs.map(([name, before, console, after]) => (
+                      <p key={name}>
+                        <b>{name}</b>{before}
+                        {console && <Link href={links.claudeConsole} hasUnderline isExternalLink newTabLabel={t.newTab}>{console}</Link>}
+                        {after}
+                      </p>
+                    ))}
+                  </li>
+                ))}
+              </ol>
+              <Link href={links.remargin[lang]} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.remargin.secondary}</Link>
+            </div>
+            <dl className="facts">
+              {t.remargin.facts.map(([term, text]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section className="wrap" id="eintracht" aria-labelledby="eintracht-title">

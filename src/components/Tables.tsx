@@ -14,14 +14,16 @@ export function ProjectTable({t, newTab, projects}: {t: Copy['index']; newTab: s
         idKey="id"
         density="spacious"
         columns={[
-          {key: 'name', header: t.cols.name, renderCell: p => <Link href={p.id === 'converter' ? '#flareconverter' : p.id === 'remargin' ? p.href : `${projects}#${p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
+          {key: 'name', header: t.cols.name, renderCell: p => <Link href={p.id === 'converter' ? '#flareconverter' : `${projects}#${p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
           {key: 'what', header: t.cols.what},
           {key: 'on', header: t.cols.on},
           {key: 'since', header: t.cols.since, renderCell: p => <span className="num">{p.since}</span>},
           {
             key: 'get',
             header: t.cols.get,
-            renderCell: p => (p.href ? <Link href={p.href} isExternalLink newTabLabel={newTab} hasUnderline>{p.get}</Link> : p.get),
+            renderCell: p => p.href.startsWith('#')
+              ? <Link href={`${projects}${p.href}`} hasUnderline>{p.get}</Link>
+              : p.href ? <Link href={p.href} isExternalLink newTabLabel={newTab} hasUnderline>{p.get}</Link> : p.get,
           },
         ]}
       />

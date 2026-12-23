@@ -658,7 +658,7 @@ main > .hero {
   position: relative;
   margin: 0 0 var(--space-xl);
   padding-inline-start: 6rem;
-  padding-block-end: 3.75rem;
+  padding-block-end: 1rem;
   color: var(--color-ink);
   font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
   font-style: italic;
@@ -674,6 +674,13 @@ main > .hero {
   font-style: normal;
   font-weight: 600;
   line-height: 0;
+}
+
+.tools-gain footer {
+  margin-block-start: var(--space-md);
+  font-size: var(--text-md);
+  font-style: normal;
+  font-weight: 400;
 }
 
 /* The glyphs fill only a small part of their line, hence the offsets */
@@ -701,7 +708,7 @@ main > .hero {
   .tools-gain {
     --mark: 9rem;
     padding-inline-start: 0;
-    padding-block: 3.5rem 3rem;
+    padding-block: 3.5rem 0.5rem;
   }
 }
 

@@ -113,7 +113,7 @@ export function Site({lang}: {lang: Lang}) {
           {(['tools', 'apps'] as const).map(group => (
             <div key={group} className="project-group" id={group === 'tools' ? 'writing-tools' : 'app-projects'}>
               <Heading level={3}>
-                <Link href={asset(`${projectsPath[lang]}#${group === 'tools' ? 'converter' : 'eintracht'}`)} hasUnderline>{t.nav[group]}</Link>
+                <Link href={asset(`${projectsPath[lang]}${group === 'tools' ? '' : '#eintracht'}`)} hasUnderline>{t.nav[group]}</Link>
               </Heading>
               <ProjectTable t={t.index} group={group} newTab={t.newTab} projects={asset(projectsPath[lang])} />
             </div>

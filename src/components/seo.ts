@@ -39,7 +39,7 @@ export function projectsData(lang: Lang) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage', '@id': `${url}#page`, url, name: t.projectsPage.title, description: t.projectsPage.seo, inLanguage: lang,
     isPartOf: {'@id': `${origin}/#website`}, author: {'@id': person},
-    hasPart: ['remargin', 'eintracht', 'moon', 'mycologia', 'burstmanager'].map(id => ({'@id': `${origin}/#${id}`})),
+    hasPart: ['converter', 'remargin', 'eintracht', 'moon', 'mycologia', 'burstmanager'].map(id => ({'@id': `${origin}/#${id}`})),
   };
 }
 

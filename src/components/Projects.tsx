@@ -5,6 +5,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {LazyFigure} from './LazyFigure';
+import {ConverterFigure} from './ConverterFigure';
 import {asset, copy, links, projectsPath, type Lang} from './copy';
 import {Devices} from './Devices';
 import {DraftCheck} from './DraftCheck';
@@ -48,6 +49,20 @@ export function Projects({lang}: {lang: Lang}) {
         <section className="wrap page-head" aria-labelledby="page-title">
           <Head id="page" level={1} title={t.projectsPage.title}>{t.projectsPage.lead}</Head>
           <Link href={asset(`${home}#projects`)} hasUnderline>{t.projectsPage.back}</Link>
+        </section>
+
+        <section className="wrap" id="converter" aria-labelledby="converter-title">
+          <div className="converter-intro">
+            <div>
+              <Head id="converter" title={t.converter.head}>{t.converter.answer} {t.converter.licence}</Head>
+              <div className="actions">
+                <Button label={t.converter.primary} href={links.converterApp} {...ext} />
+                <Link href={asset(`${home}#flareconverter`)} hasUnderline>{t.converter.more}</Link>
+                <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
+              </div>
+            </div>
+            <ConverterFigure t={t.converter} />
+          </div>
         </section>
 
         <section className="wrap" id="remargin" aria-labelledby="remargin-title">

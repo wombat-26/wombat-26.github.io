@@ -124,7 +124,7 @@ const en = {
       ['Migrating', 'Move MadCap Flare to docs-as-code with no ramp-up'],
     ],
   },
-  projectsPage: {title: 'Projects: apps and tools', lead: 'Two helpers for writing, three Apple apps and a command line tool that I build on the side.', seo: 'ReMargin and Sentence Map for better texts on the Mac, EintrachtHeute, MoonToolX and Mycologia for iPhone, iPad and Mac, and the prototype BurstManager.', back: 'Back to the start page'},
+  projectsPage: {title: 'Projects: apps and tools', lead: 'Tools for technical writers, three Apple apps and a command line tool that I build on the side.', seo: 'MadCap Converter, ReMargin and Sentence Map for technical writers; the apps EintrachtHeute, MoonToolX and Mycologia; and the prototype BurstManager.', back: 'Back to the start page'},
   converter: {
     head: 'Your whole Flare project in AsciiDoc or Writerside',
     lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
@@ -141,6 +141,7 @@ const en = {
     faqLead: 'Short answers about MadCap Converter: what it reads, what it writes, and where your files go.',
     faqSeo: 'Moving from MadCap Flare to AsciiDoc or Writerside: what MadCap Converter keeps, what happens to variables, how it differs from Pandoc, where your files go and what it costs.',
     faqBack: 'Back to the converter',
+    more: 'More about the converter',
     figure: 'An online help page taken apart into layers: window, table of contents, topic and breadcrumbs',
     faq: [
       ['Can I convert a MadCap Flare project without a Flare licence?', 'Yes. MadCap Converter reads the project files directly, that is the Content and Project folders. Flare does not have to be installed.'],
@@ -403,7 +404,7 @@ const de: typeof en = {
       ['Umstieg', 'Ohne Vorlauf MadCap Flare zu Docs-as-Code migrieren'],
     ],
   },
-  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Zwei Schreibhelfer, drei Apple-Apps und ein Kommandozeilenwerkzeug, die nebenbei entstehen.', seo: 'ReMargin und Sentence Map für bessere Texte am Mac, EintrachtHeute, MoonToolX und Mycologia für iPhone, iPad und Mac sowie der Prototyp BurstManager.', back: 'Zurück zur Startseite'},
+  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Werkzeuge für Technical Writer, drei Apple-Apps und ein Kommandozeilenwerkzeug, die nebenbei entstehen.', seo: 'MadCap Converter, ReMargin und Sentence Map für Technical Writer, dazu die Apps EintrachtHeute, MoonToolX und Mycologia sowie der Prototyp BurstManager.', back: 'Zurück zur Startseite'},
   converter: {
     head: 'Ihr ganzes Flare-Projekt in AsciiDoc oder Writerside',
     lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',
@@ -420,6 +421,7 @@ const de: typeof en = {
     faqLead: 'Kurze Antworten zu MadCap Converter: was er liest, was er schreibt und wo Ihre Dateien landen.',
     faqSeo: 'Von MadCap Flare zu AsciiDoc oder Writerside: was MadCap Converter übernimmt, was mit Variablen passiert, was ihn von Pandoc unterscheidet, wo Ihre Dateien landen und was er kostet.',
     faqBack: 'Zurück zum Konverter',
+    more: 'Mehr zum Konverter',
     figure: 'Eine Online-Hilfe in Ebenen zerlegt: Fenster, Inhaltsverzeichnis, Topic und Breadcrumbs',
     faq: [
       ['Kann ich ein MadCap-Flare-Projekt ohne Flare-Lizenz konvertieren?', 'Ja. MadCap Converter liest die Projektdateien direkt, also die Ordner Content und Project. Flare muss nicht installiert sein.'],

@@ -3,6 +3,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
+import {ChangeFigure} from './ChangeFigure';
 import {Conversion} from './Conversion';
 import {ConverterFigure} from './ConverterFigure';
 import {asset, copy, faqPath, flarePath, links, projectsPath, type Lang} from './copy';
@@ -140,11 +141,14 @@ export function FlarePage({lang}: {lang: Lang}) {
 
       <section className="band" id="move" aria-labelledby="move-title">
         <div className="wrap flare-close">
-          <Head id="move" title={t.closeHead}>{t.close}</Head>
-          <div className="actions">
-            <Button label={close.primary} variant="primary" href={cv} />
-            <Email label={close.email} />
+          <div>
+            <Head id="move" title={t.closeHead}>{t.close}</Head>
+            <div className="actions">
+              <Button label={close.primary} variant="primary" href={cv} />
+              <Email label={close.email} />
+            </div>
           </div>
+          <ChangeFigure label={t.closeFigure} fly={t.closeFly} />
         </div>
       </section>
     </Frame>

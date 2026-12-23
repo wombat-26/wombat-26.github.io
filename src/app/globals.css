@@ -931,6 +931,189 @@ main > .hero {
   margin: 0 0 var(--space-sm);
 }
 
+/* ReMargin and Sentence Map: a sample draft under a PopClip bar, and what the two buttons show */
+
+.draft {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 var(--space-2xl);
+}
+
+.draft-text {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+}
+
+.draft-text p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.marked {
+  padding-block: 0.2em;
+  background: color-mix(in oklab, var(--color-ink) 15%, transparent);
+}
+
+.popbar {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  margin: 0 auto var(--space-lg);
+  border-radius: 10px;
+  background: var(--color-ink);
+}
+
+/* The tip that points at the selected text */
+.popbar::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(50% - 8px);
+  border: 8px solid transparent;
+  border-block-start-color: var(--color-ink);
+  border-block-end-width: 0;
+}
+
+.popbar button {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-paper);
+  font: 500 1rem / 1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.popbar button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.popbar button:hover {
+  background: color-mix(in oklab, var(--color-paper) 18%, transparent);
+}
+
+.popbar button:focus-visible {
+  outline-color: var(--color-paper);
+  outline-offset: -5px;
+}
+
+.popbar-map {
+  margin-inline: 0;
+}
+
+.popbar-map::after {
+  content: none;
+}
+
+.popbar-map button {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: 48px;
+  height: 64px;
+  padding: 10px 0;
+}
+
+.popbar-map button > span {
+  width: 18px;
+  background: var(--color-paper);
+  opacity: 0.6;
+}
+
+.popbar-map button:is(:hover, [aria-pressed='true']) > span {
+  opacity: 1;
+}
+
+.draft-result {
+  align-self: center;
+  min-height: 15rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.draft-result p {
+  margin: 0;
+}
+
+.draft-result .draft-label {
+  margin-block-end: var(--space-md);
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+}
+
+.draft-result ol {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: finding;
+}
+
+.draft-result li,
+.steps li {
+  position: relative;
+  padding-inline-start: 2em;
+  counter-increment: finding;
+}
+
+.draft-result li::before,
+.steps li::before {
+  content: counter(finding);
+  position: absolute;
+  inset-inline-start: 0;
+  font-family: var(--font-outlier);
+  font-weight: 500;
+}
+
+.draft figcaption {
+  grid-column: 1 / -1;
+  max-width: 76ch;
+}
+
+.draft-popclip {
+  max-width: 68ch;
+  margin: var(--space-2xl) 0 0;
+}
+
+.draft-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-xl) var(--space-2xl);
+  margin-block-start: var(--space-2xl);
+}
+
+.draft-start .facts {
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: finding;
+}
+
+.steps :is(strong, b) {
+  font-weight: 600;
+}
+
+.steps p {
+  margin: var(--space-2xs) 0 0;
+  color: var(--color-ink-2);
+}
+
+.steps .actions {
+  margin-block-start: var(--space-sm);
+}
+
 /* BurstManager */
 
 .burst {
@@ -1064,6 +1247,8 @@ main > .hero {
   .moon-app,
   .burst,
   .aside-row,
+  .draft,
+  .draft-start,
   .footer {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1097,6 +1282,10 @@ main > .hero {
 
   .moon-app {
     margin-block-start: var(--space-2xl);
+  }
+
+  .draft-result {
+    margin-block-start: var(--space-lg);
   }
 }
 
@@ -1734,6 +1923,57 @@ main > .page-head {
 
   .moon-app .frame {
     max-width: 130mm;
+  }
+
+  /* The draft with its findings; the bar to click is left out */
+  .popbar,
+  .draft figcaption {
+    display: none;
+  }
+
+  .draft,
+  .draft-start {
+    display: block;
+  }
+
+  .draft-text,
+  .draft-result,
+  .steps li {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    vertical-align: top;
+  }
+
+  .draft-text {
+    padding: var(--space-sm);
+  }
+
+  .draft-text p,
+  .draft-result {
+    min-height: 0;
+    margin-block-start: var(--space-xs);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .marked {
+    background: none;
+  }
+
+  .draft-result ol,
+  .steps {
+    display: block;
+  }
+
+  .draft-popclip,
+  .draft-start {
+    max-width: none;
+    margin-block-start: var(--space-sm);
+  }
+
+  .steps li {
+    margin-block-end: var(--space-xs);
   }
 
   main > #beyond {

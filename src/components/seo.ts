@@ -39,7 +39,7 @@ export function projectsData(lang: Lang) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage', '@id': `${url}#page`, url, name: t.projectsPage.title, description: t.projectsPage.seo, inLanguage: lang,
     isPartOf: {'@id': `${origin}/#website`}, author: {'@id': person},
-    hasPart: ['eintracht', 'moon', 'mycologia', 'burstmanager'].map(id => ({'@id': `${origin}/#${id}`})),
+    hasPart: ['remargin', 'eintracht', 'moon', 'mycologia', 'burstmanager'].map(id => ({'@id': `${origin}/#${id}`})),
   };
 }
 
@@ -59,7 +59,7 @@ export function structuredData(lang: Lang) {
   const what = (id: string) => t.index.rows.find(row => row.id === id)!;
   const app = (id: string, more: object) => ({
     '@type': 'SoftwareApplication', '@id': `${origin}/#${id}`, name: what(id).name, description: what(id).what,
-    url: id === 'converter' ? `${url}#flareconverter` : id === 'remargin' ? links.remargin[lang] : `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
+    url: id === 'converter' ? `${url}#flareconverter` : `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
   });
   return {
     '@context': 'https://schema.org',
@@ -83,7 +83,7 @@ export function structuredData(lang: Lang) {
         installUrl: links.converterApp, sameAs: links.converterSource, softwareVersion: '1.2.0', license: 'https://opensource.org/license/isc-license-txt',
         featureList: t.converter.facts.map(([term, text]) => `${term}: ${text}`), offers: free,
       }),
-      app('remargin', {applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS', downloadUrl: links.remargin.en, sameAs: [links.remargin.en, links.remargin.de], softwareVersion: '1.3', inLanguage: ['en', 'de'], offers: free}),
+      app('remargin', {applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS', downloadUrl: links.remarginDownload, sameAs: [links.remargin.en, links.remargin.de], softwareVersion: '1.4', softwareRequirements: 'PopClip 2026.7.1 or later', inLanguage: ['en', 'de'], offers: free}),
       app('eintracht', {applicationCategory: 'SportsApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.eintrachtStore, sameAs: links.eintrachtStore, inLanguage: ['de', 'en', 'fr', 'tr'], offers: free}),
       app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 26.6 or later, tvOS 26.6 or later', downloadUrl: links.moonDownload, sameAs: links.moonSource, license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
       app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.mycologiaStore[lang], sameAs: [links.mycologiaStore.de, links.mycologiaSource], inLanguage: ['en', 'de']}),

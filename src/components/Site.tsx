@@ -87,7 +87,7 @@ export function Site({lang}: {lang: Lang}) {
               <Heading level={3}>
                 <Link href={asset(`${projectsPath[lang]}${group === 'tools' ? '' : '#eintracht'}`)} hasUnderline>{t.nav[group]}</Link>
               </Heading>
-              <ProjectTable t={t.index} group={group} newTab={t.newTab} projects={asset(projectsPath[lang])} />
+              <ProjectTable t={t.index} group={group} newTab={t.newTab} projects={asset(projectsPath[lang])} converter={converterPage} />
             </div>
           ))}
         </section>

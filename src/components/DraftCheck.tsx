@@ -28,13 +28,6 @@ export function DraftCheck({t}: {t: Copy['remargin']['demo']}) {
           <button type="button" aria-pressed={tool === 'review'} onClick={() => setTool('review')}>ReMargin</button>
           <button type="button" aria-pressed={tool === 'map'} onClick={() => { setTool('map'); setPicked(undefined); }}>Sentence Map</button>
         </div>
-        <p>
-          {t.draft.map((sentence, i) => (
-            <span key={sentence} className={all || picked === i ? 'marked' : undefined}>{sentence}{i < t.draft.length - 1 && ' '}</span>
-          ))}
-        </p>
-      </div>
-      <div className="draft-result">
         {tool === 'map' && (
           <div className="popbar popbar-map" role="group" aria-label={t.bars}>
             {words.map((count, i) => (
@@ -44,6 +37,13 @@ export function DraftCheck({t}: {t: Copy['remargin']['demo']}) {
             ))}
           </div>
         )}
+        <p>
+          {t.draft.map((sentence, i) => (
+            <span key={sentence} className={all || picked === i ? 'marked' : undefined}>{sentence}{i < t.draft.length - 1 && ' '}</span>
+          ))}
+        </p>
+      </div>
+      <div className="draft-result">
         <div role="status">
           {tool === 'review' ? (
             <>

@@ -66,6 +66,11 @@ export function Projects({lang}: {lang: Lang}) {
                   <li key={step}>
                     <strong>{step}</strong>
                     {text && <p>{text}</p>}
+                    {i === 0 && (
+                      <div className="actions">
+                        <Button label={t.remargin.getPopclip} href={links.popclipDownload} {...ext} />
+                      </div>
+                    )}
                     {i === 1 && (
                       <div className="actions">
                         <Button label={t.remargin.primary} href={links.remarginDownload} />

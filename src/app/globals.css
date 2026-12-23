@@ -642,8 +642,15 @@ main > .hero {
   --hairline-plate: var(--color-paper);
 }
 
-#flareconverter .head {
+#converter .head {
   margin-block-end: var(--space-lg);
+}
+
+/* What the team gains stands out from what I look for */
+.tools-gain {
+  margin-block: 0 var(--space-lg);
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .converter-intro {

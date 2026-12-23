@@ -17,7 +17,7 @@ export function ProjectTable({t, group, newTab, projects}: {t: Copy['index']; gr
         idKey="id"
         density="spacious"
         columns={[
-          {key: 'name', header: t.cols.name, renderCell: p => <Link href={p.id === 'converter' ? '#flareconverter' : `${projects}#${p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
+          {key: 'name', header: t.cols.name, renderCell: p => <Link href={`${projects}#${p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
           {key: 'what', header: t.cols.what},
           {key: 'on', header: t.cols.on},
           {key: 'since', header: t.cols.since, renderCell: p => <span className="num">{p.since}</span>},

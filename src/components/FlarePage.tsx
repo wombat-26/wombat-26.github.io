@@ -25,7 +25,8 @@ export const flareMetadata = (lang: Lang): Metadata => {
 const command = `git clone https://github.com/wombat-26/madcap-converter
 cd madcap-converter
 npm install
-npx tsx src/flare2adoc/cli.ts "/path/to/Flare Project" out --validate`;
+npx tsx src/flare2adoc/cli.ts \\
+  "/path/to/Flare Project" out --validate`;
 
 /** Text with `code` in backticks. */
 const coded = (text: string) => text.split('`').map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));

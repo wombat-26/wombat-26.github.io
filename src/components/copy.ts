@@ -165,7 +165,7 @@ const en = {
       text: [
         'Many documentation teams sit on years of MadCap Flare content: HTML topics full of variables, snippets, glossary terms and conditional text. The moment they move to docs-as-code, they hit a wall.',
         'General converters such as Pandoc see only plain HTML and lose exactly what makes Flare valuable. And without a Flare licence, all you can reuse is the published output, with every variable already replaced by its value. A new product name then means search and replace in hundreds of files.',
-        'MadCap Converter reads the Flare source, not the output: the variable sets (.flvar), the topics in Content and the targets in Project. Every variable stays a variable. In AsciiDoc it becomes an attribute in _variables.adoc, in Writerside an entry in v.list. Values that a target overrides go into that target’s book or instance. Snippets, glossaries, conditions, cross-references and tables of contents stay intact as well.',
+        'MadCap Converter reads the Flare source, not the output: the variable sets (.flvar), the topics in Content and the targets in Project. Every variable stays a variable. In AsciiDoc it becomes an attribute in _variables.adoc, in Writerside an entry in v.list. Values that a target overrides go into that target’s book or instance. Snippets, conditions, cross-references and tables of contents stay intact as well.',
         'Word documents work too: each chapter becomes a topic, API calls written as normal text become code blocks, and template placeholders become variables. The web app uploads only text; your images stay local. The interface is in English and German.',
       ],
       example: 'One Flare variable after the migration: the label of a button in the user interface. Rename the button, and you change one value instead of every topic. Ideal for translation, too: the variable names stay the same in every localisation project, you only provide the translated variables.',
@@ -188,7 +188,7 @@ const en = {
     map: [
       ['Topic', 'One `.adoc` file per topic, in the same folders', 'One Markdown file per topic, named after its title'],
       ['Table of contents', 'A book, `book-….adoc`', 'An instance, `….tree`'],
-      ['Variable', '`{general-productname}`, with its value in `_variables.adoc`', '`%ProductName%`, with its value in `v.list`'],
+      ['Variable', '`{general-productname}`, with its value in `_variables.adoc`', '`%ProductName%`, or `%General_ProductName%` if there are several variable sets, with its value in `v.list`'],
       ['Snippet', 'Inserted, or a file of its own with `include::`', 'Inserted, or a file of its own with `<include>`'],
       ['Condition', 'Resolved, or kept as `ifndef::…[]`', 'Resolved, or kept as `<if instance="…">`'],
       ['Target', 'A folder or a book per target', 'A folder or an instance per target'],
@@ -221,7 +221,7 @@ const en = {
       'I also compared four HTML5 outputs built with Flare: they contain the same topics, apart from one that was created after the build. I have not yet built the Writerside output with the Writerside builder.',
     ],
     closeHead: 'Is your team facing this move?',
-    close: 'I know both sides: years of work in Flare, and docs-as-code introduced across a company. I am available at short notice for a permanent role, in Munich or remote.',
+    close: 'I know both sides: I have worked in Flare and introduced docs-as-code across a company. I am available at short notice for a permanent role, in Munich or remote.',
   },
   moon: {
     head: 'How far away the Moon is now',
@@ -492,7 +492,7 @@ const de: typeof en = {
       text: [
         'Viele Doku-Teams sitzen auf jahrelang gepflegten MadCap-Flare-Inhalten: HTML-Topics voller Variablen, Snippets, Glossarbegriffe und bedingter Texte. Sobald sie auf Docs-as-Code umsteigen wollen, stoßen sie an eine Wand.',
         'Allgemeine Konverter wie Pandoc sehen nur einfaches HTML und verlieren genau das, was Flare wertvoll macht. Und ohne Flare-Lizenz bleibt nur die veröffentlichte Ausgabe, in der jede Variable schon durch ihren Wert ersetzt ist. Ein neuer Produktname heißt dann Suchen und Ersetzen in Hunderten Dateien.',
-        'MadCap Converter liest die Flare-Quelle, nicht die Ausgabe: die Variablensätze (.flvar), die Topics in Content und die Targets in Project. Jede Variable bleibt eine Variable. In AsciiDoc wird sie zum Attribut in _variables.adoc, in Writerside zum Eintrag in v.list. Werte, die ein Target überschreibt, landen im Buch oder in der Instanz dieses Targets. Auch Snippets, Glossare, Bedingungen, Querverweise und Inhaltsverzeichnisse bleiben erhalten.',
+        'MadCap Converter liest die Flare-Quelle, nicht die Ausgabe: die Variablensätze (.flvar), die Topics in Content und die Targets in Project. Jede Variable bleibt eine Variable. In AsciiDoc wird sie zum Attribut in _variables.adoc, in Writerside zum Eintrag in v.list. Werte, die ein Target überschreibt, landen im Buch oder in der Instanz dieses Targets. Auch Snippets, Bedingungen, Querverweise und Inhaltsverzeichnisse bleiben erhalten.',
         'Word-Dokumente gehen ebenfalls: Jedes Kapitel wird ein Topic, als normaler Text geschriebene API-Aufrufe werden Codeblöcke und Platzhalter aus Vorlagen werden Variablen. Die Web-App lädt nur Text hoch; Ihre Bilder bleiben lokal. Die Oberfläche gibt es auf Deutsch und Englisch.',
       ],
       example: 'Eine Flare-Variable nach der Migration: die Beschriftung eines Buttons in der Oberfläche. Wird der Button umbenannt, ändern Sie einen Wert statt jedes Topic. Auch ideal für Übersetzungen: Die Variablennamen bleiben in jedem Lokalisierungsprojekt gleich, Sie müssen lediglich die übersetzten Variablen bereitstellen.',
@@ -515,7 +515,7 @@ const de: typeof en = {
     map: [
       ['Topic', 'Eine `.adoc`-Datei pro Topic, in denselben Ordnern', 'Eine Markdown-Datei pro Topic, benannt nach dem Titel'],
       ['Inhaltsverzeichnis', 'Ein Buch, `book-….adoc`', 'Eine Instanz, `….tree`'],
-      ['Variable', '`{general-productname}`, der Wert steht in `_variables.adoc`', '`%ProductName%`, der Wert steht in `v.list`'],
+      ['Variable', '`{general-productname}`, der Wert steht in `_variables.adoc`', '`%ProductName%`, bei mehreren Variablensätzen `%General_ProductName%`, der Wert steht in `v.list`'],
       ['Snippet', 'Eingefügt oder als eigene Datei mit `include::`', 'Eingefügt oder als eigene Datei mit `<include>`'],
       ['Bedingung', 'Aufgelöst oder beibehalten als `ifndef::…[]`', 'Aufgelöst oder beibehalten als `<if instance="…">`'],
       ['Target', 'Ein Ordner oder ein Buch pro Target', 'Ein Ordner oder eine Instanz pro Target'],
@@ -548,7 +548,7 @@ const de: typeof en = {
       'Dazu habe ich vier mit Flare gebaute HTML5-Ausgaben verglichen: Sie enthalten dieselben Topics, bis auf eines, das erst nach dem Build entstand. Mit dem Writerside-Builder habe ich die Writerside-Ausgabe noch nicht gebaut.',
     ],
     closeHead: 'Steht Ihr Team vor diesem Umstieg?',
-    close: 'Ich kenne beide Seiten: jahrelange Arbeit mit Flare und Docs-as-Code, unternehmensweit eingeführt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote.',
+    close: 'Ich kenne beide Seiten: Ich habe mit Flare gearbeitet und Docs-as-Code unternehmensweit eingeführt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote.',
   },
   moon: {
     head: 'So weit ist der Mond gerade entfernt',

@@ -655,10 +655,10 @@ main > .hero {
 /* What the team gains: set like a testimonial, between giant quotation marks */
 .tools-gain {
   --mark: 12rem;
+  max-width: none;
   position: relative;
   margin: 0 0 var(--space-xl);
   padding-inline-start: 6rem;
-  padding-block-end: 1rem;
   color: var(--color-ink);
   font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
   font-style: italic;
@@ -676,8 +676,10 @@ main > .hero {
   line-height: 0;
 }
 
+/* Signed on the right, below the closing mark */
 .tools-gain footer {
-  margin-block-start: var(--space-md);
+  margin-block-start: calc(var(--mark) * 0.27 + 1.5rem);
+  text-align: end;
   font-size: var(--text-md);
   font-style: normal;
   font-weight: 400;
@@ -691,7 +693,7 @@ main > .hero {
 
 .tools-gain::after {
   content: '\201D';
-  inset: auto 0 -0.1em auto;
+  inset: auto -0.035em calc(2.5rem - 0.1em) auto;
 }
 
 /* German marks: the opening one sits low, the closing one is the English opening one */
@@ -708,7 +710,7 @@ main > .hero {
   .tools-gain {
     --mark: 9rem;
     padding-inline-start: 0;
-    padding-block: 3.5rem 0.5rem;
+    padding-block-start: 3.5rem;
   }
 }
 

@@ -21,8 +21,8 @@ export function Frame({lang, page, other: otherPage, children}: {lang: Lang; pag
             <a href={section('writing-tools')}><span className="nav-long">{t.nav.tools}</span><span className="nav-short">{t.nav.toolsShort}</span></a>
             <a href={section('app-projects')}><span className="nav-long">{t.nav.apps}</span><span className="nav-short">{t.nav.appsShort}</span></a>
             <a href={links.blogIndex[lang]}>{t.nav.blog}</a>
-            <a href={section('contact')}>{t.nav.contact}</a>
             <a className="nav-cv" href={t.cv}>{t.nav.cv}</a>
+            <a href={section('contact')}>{t.nav.contact}</a>
             <a className="nav-lang" href={asset(other)} lang={t.nav.otherLang} hrefLang={t.nav.otherLang}>{t.nav.other}</a>
           </nav>
         </div>

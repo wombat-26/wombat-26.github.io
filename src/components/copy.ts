@@ -59,13 +59,13 @@ const en = {
   title: 'Matthias Eckardt: Senior Technical Writer, Munich or remote',
   shareTitle: 'Matthias Eckardt: technical writer seeking a permanent role, Munich or remote',
   description:
-    'Senior technical writer seeking a permanent role in Munich or remote, available at short notice. Over 12 years: docs-as-code, API portals, release notes.',
+    'Senior technical writer seeking a permanent role in Munich or remote, available at short notice. Over 11 years: docs-as-code, API portals, release notes.',
   skip: 'Skip to content',
   nav: {label: 'Main', tools: 'Technical writing tools', toolsShort: 'Tools', apps: 'App projects', appsShort: 'Apps', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['Senior Technical Writer', 'for your software team.'],
-    lede: 'I introduced docs-as-code across a company and reduced the manual work on API changelogs. I am available at short notice for a permanent role, in Munich or remote. With more than 12 years in software documentation, mostly for enterprise and SaaS, including API portals and release notes.',
+    lede: 'I introduced docs-as-code across a company and reduced the manual work on API changelogs. I am available at short notice for a permanent role, in Munich or remote. With more than 11 years in software documentation, mostly for enterprise and SaaS, including API portals and release notes.',
     projects: 'See my projects',
     primary: 'Write an email',
     secondary: 'Read my CV',
@@ -340,13 +340,13 @@ const de: typeof en = {
   title: 'Matthias Eckardt: Senior Technical Writer, München oder remote',
   shareTitle: 'Matthias Eckardt: Technical Writer sucht Festanstellung, München oder remote',
   description:
-    'Senior Technical Writer sucht Festanstellung in München oder remote, kurzfristig verfügbar. Über 12 Jahre: Docs-as-Code, API-Portale, Release Notes.',
+    'Senior Technical Writer sucht Festanstellung in München oder remote, kurzfristig verfügbar. Über 11 Jahre: Docs-as-Code, API-Portale, Release Notes.',
   skip: 'Zum Inhalt springen',
   nav: {label: 'Hauptnavigation', tools: 'Technical Writing Tools', toolsShort: 'Tools', apps: 'App-Projekte', appsShort: 'Apps', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
   hero: {
     head: ['Senior Technical Writer', 'für Euer Software-Team.'],
-    lede: 'Ich habe Docs-as-Code unternehmensweit eingeführt und die Handarbeit beim API-Changelog verringert. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote. Mit mehr als 12 Jahren Erfahrung in der Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld, darunter API-Portale und Release Notes.',
+    lede: 'Ich habe Docs-as-Code unternehmensweit eingeführt und die Handarbeit beim API-Changelog verringert. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote. Mit mehr als 11 Jahren Erfahrung in der Softwaredokumentation, überwiegend im Enterprise- und SaaS-Umfeld, darunter API-Portale und Release Notes.',
     projects: 'Meine Projekte',
     primary: 'E-Mail schreiben',
     secondary: 'Lebenslauf lesen',

@@ -310,7 +310,7 @@ const en = {
       {id: 'b', kind: 'Balanced', score: '14\u00a0to\u00a026', nice: '0'},
       {id: 'c', kind: 'Compute-bound', score: '27\u00a0to\u00a039', nice: '+10'},
     ],
-    note: 'Still an experimental prototype, and the source code is private; a release is undecided. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
+    note: 'Still an experimental prototype, and the source code is private; a release is undecided, as this is a niche product for geeks. It only changes priorities when told to. The current version, 1.1.0, dates from August 2025.',
   },
   blog: {
     head: 'When AI reads your manual',
@@ -591,7 +591,7 @@ const de: typeof en = {
       {id: 'b', kind: 'Ausgewogen', score: '14\u00a0bis\u00a026', nice: '0'},
       {id: 'c', kind: 'Rechen\u00adintensiv', score: '27\u00a0bis\u00a039', nice: '+10'},
     ],
-    note: 'Noch ein experimenteller Prototyp mit privatem Quellcode, Veröffentlichung offen. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
+    note: 'Noch ein experimenteller Prototyp mit privatem Quellcode, Veröffentlichung offen, da Nischenprodukt für Geeks. Prioritäten ändert er nur auf Anweisung. Die aktuelle Version 1.1.0 stammt vom August 2025.',
   },
   blog: {
     head: 'Wenn die KI Ihr Handbuch liest',

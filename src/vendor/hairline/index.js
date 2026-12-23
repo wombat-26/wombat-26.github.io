@@ -1,4 +1,4 @@
-// Fork of @lucasmarkes/hairline 0.5.1 (MIT, see LICENSE) with three added figures, help(), cat() and morph().
+// Fork of @lucasmarkes/hairline 0.5.1 (MIT, see LICENSE) with three added figures, help(), cat() and shift().
 // src/core/styles.ts
 var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
 var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
@@ -568,7 +568,8 @@ var TABLE = {
   exploded: [12, 28, 40],
   help: [12, 28, 40],
   cat: [0, 0.5, 1],
-  morph: [0, 0.5, 1],
+  shift: [6, 12, 18],
+  // skew of the old slabs, degrees
   // gap, viewBox units
   phosphor: [150, 520, 1500],
   // afterglow, ms
@@ -6281,286 +6282,108 @@ function cat(el, options) {
     engine: mountCat
   }, el, options);
 }
-// Added for quelltext-klartext.de: a metamorphosis on a twig that forks and merges like a Git history.
-// A bookworm of old manuals crawls in from the left, a chrysalis hangs in the middle, and on the upper branch
-// sits a butterfly: a commit graph for the veins of its wings, angle brackets at the ends of its feelers.
-// q runs from 0 (wings still folded) to 1 (wings open); a press sends the butterfly round to the worm and back.
+// Added for quelltext-klartext.de: a change in stages. On the left the old block, its slabs lying askew;
+// steps lead from it, first down and then up, to a raised platform where the same slabs stand in order.
+// q runs from 0 (nothing moved) to 1 (all moved); every position follows from q alone, so the
+// figure can be scrubbed both ways. Travel is along -y, which is to the upper right on screen.
+var SHIFT_REST = 0.54;
+var SHIFT_HALF = 7;
+var SHIFT_T = 5;
+var SHIFT_BASE = 4;
+var SHIFT_STEPS = [9, 4, 14, 26, 38];
+var SHIFT_TOP = 48;
+var SHIFT_NEW = -156;
+var SHIFT_PITCH = 25;
 var ease3 = (t) => t * t * (3 - 2 * t);
-/** A smooth line through pts (Catmull-Rom), sampled. */
-function curve(pts, closed = false, n = 8) {
-  const m = pts.length, out = [], at3 = (i) => closed ? pts[(i + m) % m] : pts[clamp(i, 0, m - 1)];
-  for (let i = 0; i < (closed ? m : m - 1); i++) {
-    const [a, b, c, d] = [at3(i - 1), at3(i), at3(i + 1), at3(i + 2)];
-    for (let k = 0; k < n; k++) {
-      const t = k / n;
-      out.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t)));
-    }
-  }
-  if (!closed) out.push(pts[m - 1]);
-  return out;
-}
-/** The outline of a line drawn w thick, w a function of 0..1 along it. */
-function limb(line, w) {
-  const m = line.length - 1, a = [], b = [];
-  line.forEach((p, i) => {
-    const u = line[Math.max(0, i - 1)], v = line[Math.min(m, i + 1)], l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, h = w(i / m) / 2;
-    const nx = -(v[1] - u[1]) / l * h, ny = (v[0] - u[0]) / l * h;
-    a.push([p[0] + nx, p[1] + ny]);
-    b.push([p[0] - nx, p[1] - ny]);
-  });
-  return poly(a.concat(b.reverse()));
-}
-var TWIG = curve([[8, 226], [60, 217], [112, 214], [160, 208], [214, 206], [268, 208], [322, 200], [362, 184], [392, 168]]);
-var BOUGH = curve([[156, 209], [184, 190], [224, 170], [276, 158], [326, 162], [364, 183]]);
-var MANUALS = [[15, 27], [13, 33], [17, 30], [14, 37], [16, 31], [13, 34], [15, 28]]; // Width and height of each volume
-// The wings in units along the wing (u) and along the body (v): outline, then veins, then commits on them
-var FORE = curve([[2, 9], [20, 33], [46, 51], [66, 57], [73, 50], [69, 32], [62, 14], [50, 5], [24, 2], [2, 1]], true, 5);
-var HIND = curve([[2, 1], [26, 0], [48, 0], [57, -8], [56, -22], [48, -33], [44, -46], [37, -47], [33, -37], [18, -30], [6, -16]], true, 5);
-var FORE_VEINS = [[[4, 6], [26, 25], [48, 40], [64, 49]], [[14, 14], [30, 17], [46, 24], [61, 34]], [[30, 17], [42, 13], [57, 15]], [[46, 24], [50, 33], [48, 40]]];
-var FORE_NODES = [[26, 25], [48, 40], [64, 49], [30, 17], [46, 24], [61, 34], [57, 15]];
-var HIND_VEINS = [[[4, -2], [22, -8], [38, -10], [50, -12]], [[22, -8], [32, -20], [40, -40]], [[32, -20], [42, -20], [38, -10]]];
-var HIND_NODES = [[22, -8], [38, -10], [50, -12], [32, -20], [40, -40]];
-var SEAT2 = [286, 118];
-var mountMorph = ({ stage, svg, read }, value) => {
+var SHIFT_COLS = [[0, 0, 8], [-1, 0, 4], [0, -1, 4], [1, 0, 4], [0, 1, 4], [-1, -1, 3], [1, -1, 3], [-1, 1, 3], [1, 1, 3]];
+var SHIFT_SKEW = [0.7, -1, 0.4, -0.5, 1, -0.8, 0.9, -0.3, 0.6, -0.9, 0.3, 0.8, -0.6, 1, -0.4, 0.5, -1, 0.2];
+var mountShift = ({ stage, svg, read }, value) => {
   const bag = disposer();
-  let lively = value, q = 1, energy = 0, beat = 0, flight = -1;
-  const open2 = spring(1, { k: 40, c: 11, eps: 1e-3 }), crawl = spring(1, { k: 26, c: 11, eps: 1e-3 });
-  const sway = spring(0, { k: 30, c: 2.6, eps: 0.02 }), gx = spring(0, { k: 90, c: 16 }), gy = spring(0, { k: 90, c: 16 });
-  const g = mk("g", {}, svg);
-  const ink = (parent, cls, d) => mk("path", d ? { class: cls, d } : { class: cls }, parent);
-  const ball = (parent, r, cls, ry = r) => mk("ellipse", { rx: r, ry, class: cls }, parent);
-  const near2 = (line, x) => { // The point on the line at x, and its slope
-    let i = line.findIndex((p) => p[0] >= x);
-    i = clamp(i, 1, line.length - 1);
-    const a = line[i - 1], b = line[i], t = (x - a[0]) / (b[0] - a[0] || 1);
-    return [x, lerp(a[1], b[1], t), Math.atan2(b[1] - a[1], b[0] - a[0])];
+  let skew = value, stale = false;
+  const C = Cam(45, 0.5, 1.6);
+  const stepY = (i) => -(37 + i * 15);
+  fit(C, [[-28, 28, 0], [28, 28, 0], [28, -28, 0], [-28, -28, 0], [-44, SHIFT_NEW - 44, SHIFT_TOP], [44, SHIFT_NEW - 44, SHIFT_TOP], [44, SHIFT_NEW + 44, 0], [0, SHIFT_NEW, SHIFT_TOP + 8 * SHIFT_T]], 200, 162);
+  const P = proj(C), front2 = facing(C);
+  const g = mk("g", {}, svg), ground = mk("g", {}, g), movers = mk("g", {}, g);
+  const block = (x0, y0, x1, y1, r, z0, z1) => {
+    const ring = rrect(x0, y0, x1, y1, r, 6), s = solid(ground);
+    put(s, slab3(P, front2, ring, inset(C, ring, 1.2), z0, z1));
+    return ring;
   };
+  const slot = (x, y, z) => mk("path", { d: poly(ringAt(P, rrect(x - SHIFT_HALF, y - SHIFT_HALF, x + SHIFT_HALF, y + SHIFT_HALF, 2, 4), z)), class: "nf dash" }, ground);
 
-  // The chrysalis: hangs from the twig, drawn before it
-  const HANG = near2(TWIG, 222), pupa = mk("g", {}, g);
-  const LEN = 78, girth = (s) => 19 * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.72)), 0.8) * (1 - 0.18 * s) + 0.4;
-  const side = (k) => Array.from({ length: 41 }, (_, i) => [k * girth(i / 40), 9 + LEN * i / 40]);
-  ink(pupa, "hi nf", "M0 0L0 10M-2.5 2L0 10L2.5 2");
-  ink(pupa, "hi", poly(side(1).concat(side(-1).reverse())));
-  for (const s of [0.12, 0.22, 0.33, 0.74, 0.83, 0.91]) {
-    const r = girth(s), y = 9 + LEN * s;
-    ink(pupa, "nf sil", `M${r2(-r)} ${r2(y)}Q0 ${r2(y + r * 0.5)} ${r2(r)} ${r2(y)}`);
+  // The platform, its phases as strata, then the steps from back to front, then the old ground
+  const plinth = block(-44, SHIFT_NEW - 44, 44, SHIFT_NEW + 44, 6, 0, SHIFT_TOP);
+  for (const z of [16, 32]) mk("path", { d: open(ringAt(P, run(plinth, front2), z)), class: "nf" }, ground);
+  for (let i = SHIFT_STEPS.length - 1; i >= 0; i--) block(-15, stepY(i) - 7, 15, stepY(i) + 7, 2.5, 0, SHIFT_STEPS[i]);
+  block(-28, -28, 28, 28, 5, 0, SHIFT_BASE);
+  for (const x of [-16, 0, 16]) for (const y of [-16, 0, 16]) slot(x, y, SHIFT_BASE);
+  for (const [cx, cy] of SHIFT_COLS) slot(cx * SHIFT_PITCH, SHIFT_NEW + cy * SHIFT_PITCH, SHIFT_TOP);
+
+  // Taken from the top and from the side of the steps first; set down layer by layer
+  const from = [];
+  for (const layer of [3, 2, 1, 0]) for (const y of [-16, 0, 16]) for (const x of [16, -16, 0]) from.push([x, y, SHIFT_BASE + layer * SHIFT_T]);
+  const to = [];
+  for (let l = 0; l < 8; l++) SHIFT_COLS.forEach(([cx, cy, h], c) => { if (l < h) to.push([cx * SHIFT_PITCH, SHIFT_NEW + cy * SHIFT_PITCH, SHIFT_TOP + l * SHIFT_T, c]); });
+  const window2 = (q, i, n, dur) => clamp((q - i / (n - 1) * (1 - dur)) / dur, 0, 1);
+  const slabs = from.map((a, i) => ({ i, a, b: to[i], el: solid(movers), depth: 0, key: "" }));
+  for (const s of slabs) if (s.b[3] === 0) s.el.sil.classList.add("hi");
+  function drawSlab(s, q) {
+    const t = window2(q, s.i, slabs.length, 0.2), h = ease3(clamp((t - 0.1) / 0.8, 0, 1)), w = 1 - ease3(clamp(t / 0.8, 0, 1));
+    const j = SHIFT_SKEW[(s.i * 7) % 18];
+    const x = lerp(s.a[0], s.b[0], h) + 1.6 * j * w, y = lerp(s.a[1], s.b[1], h) - 1.4 * SHIFT_SKEW[(s.i * 5 + 4) % 18] * w;
+    const z = lerp(s.a[2], s.b[2], ease3(t)) + 34 * Math.sin(Math.PI * t);
+    s.depth = x + y + 0.3 * z;
+    const key = [x, y, z, w].map((v) => v.toFixed(2)).join();
+    if (key === s.key && !stale) return;
+    s.key = key;
+    const r = turned(x, y, SHIFT_HALF, 2, skew * j * w);
+    put(s.el, slab3(P, front2, r, inset(C, r, 1), z, z + SHIFT_T));
   }
-  for (const [a, b] of [[0.14, 0.5], [0.3, 0.68], [0.52, 0.88]]) { // Silk, wound round
-    const y0 = 9 + LEN * a, y1 = 9 + LEN * b;
-    ink(pupa, "nf dash", `M${r2(-girth(a))} ${r2(y0)}Q${r2(girth(a) * 0.6)} ${r2(y0 + 4)} ${r2(girth(b))} ${r2(y1)}`);
-  }
-  const slit = ink(pupa, "hi"), folds = ink(pupa, "nf sil");
 
-  // The twig: a history that forks and merges
-  const wt = (u) => 7.5 - 3 * u, wb = (u) => 4 + 1.2 * Math.abs(u - 0.5);
-  ink(g, "hi", limb(TWIG, wt));
-  ink(g, "hi", limb(BOUGH, wb));
-  ink(g, "fo", limb(TWIG, (u) => wt(u) - 1.3));
-  ink(g, "fo", limb(BOUGH.slice(1, -1), (u) => wb(u) - 1.3));
-  for (const [line, x] of [[TWIG, 20], [TWIG, 157], [TWIG, 262], [TWIG, 318], [TWIG, 363], [TWIG, 390], [BOUGH, 204], [BOUGH, 336]]) place(ball(g, 4.4, "hi"), near2(line, x));
-
-  // The bookworm: one volume after the other, painted from tail to head
-  const worm = mk("g", {}, g);
-  const volumes = MANUALS.map(([w, h], i) => {
-    const v = mk("g", {}, worm), bulge = 2.4, D13 = [6.5, -5.5];
-    ink(v, "hi", `M${-w / 2} ${-h}L${-w / 2 + D13[0]} ${-h + D13[1]}L${w / 2 + D13[0]} ${-h + D13[1]}L${w / 2 + D13[0]} ${D13[1]}L${w / 2} 0Z`);
-    let d = "";
-    for (const f of [0.25, 0.5, 0.75]) d += seg([-w / 2 + D13[0] * f + 1.5, -h + D13[1] * f - 1], [w / 2 + D13[0] * f - 1.5, -h + D13[1] * f - 1]); // Pages
-    ink(v, "nf sil", d);
-    const arc = (y) => `M${-w / 2} ${r2(y)}Q0 ${r2(y + 2 * bulge)} ${w / 2} ${r2(y)}`;
-    ink(v, "hi", `${arc(-h)}L${w / 2} 0Q0 ${2 * bulge} ${-w / 2} 0Z`);
-    ink(v, "nf sil", arc(-h + 5) + arc(-h + 7.5) + arc(-7));
-    if (i % 2) ink(v, "nf sil", `M${-w / 2 + 3.5} ${-h * 0.56}Q0 ${-h * 0.56 + 2.6} ${w / 2 - 3.5} ${-h * 0.56}L${w / 2 - 3.5} ${-h * 0.36}Q0 ${-h * 0.36 + 2.6} ${-w / 2 + 3.5} ${-h * 0.36}Z`);
-    else ink(v, "nf sil", arc(-h * 0.5));
-    const feet = mk("g", {}, worm);
-    for (const x of [-w / 4, w / 4]) ball(feet, 2.5, "hi", 3).setAttribute("cx", String(x));
-    worm.insertBefore(feet, v);
-    return { v, feet, w, h };
-  });
-  const head = mk("g", {}, worm);
-  const horns = ink(head, "nf hi");
-  const tips = [ball(head, 1.7, "dot"), ball(head, 1.7, "dot")];
-  ball(head, 13, "hi", 12.4);
-  const eyes = [-4.2, 5.4].map((x) => { const e = ball(head, 4.1, "hi", 4.7), p = ball(head, 1.9, "dot"); return { x, e, p }; });
-  const smile = ink(head, "nf hi");
-  const specs = ink(head, "nf hi");
-
-  // The butterfly: an orthonormal frame seen from behind and a little above; the wings turn on the body's axis
-  const fly2 = mk("g", {}, g);
-  const legs = ink(fly2, "nf hi");
-  const wing = () => {
-    const w = mk("g", {}, fly2);
-    return { g: w, out: ink(w, "hi"), rim: ink(w, "nf lo"), vein: ink(w, "nf sil"), dots: [] };
-  };
-  const wings = [[HIND, HIND_VEINS, HIND_NODES, -1], [HIND, HIND_VEINS, HIND_NODES, 1], [FORE, FORE_VEINS, FORE_NODES, -1], [FORE, FORE_VEINS, FORE_NODES, 1]].map(([shape, veins, nodes, sgn]) => {
-    const w = { ...wing(), shape, veins: veins.map((v) => curve(v, false, 6)), nodes, sgn, fore: shape === FORE };
-    w.dots = nodes.map(() => ball(w.g, 2.1, "hi"));
-    return w;
-  });
-  const trunk = mk("g", {}, fly2);
-  const abdomen = ink(trunk, "hi"), bands2 = ink(trunk, "nf sil"), thorax = ink(trunk, "hi"), crown = ball(trunk, 5, "hi");
-  const feelers = ink(trunk, "nf hi");
-  const yaw = rad(12), tip = rad(28), lean2 = rad(15);
-  const frame3 = (roll) => { // Screen vectors of: out along the wing, along the body to the head, off the back
-    const turn3 = ([x, y, z]) => {
-      const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
-      const y1 = y * Math.cos(tip) + z1 * Math.sin(tip), a = lean2 + roll;
-      return [x1 * Math.cos(a) + y1 * Math.sin(a), x1 * Math.sin(a) - y1 * Math.cos(a)];
-    };
-    return [turn3([1, 0, 0]), turn3([0, 1, 0]), turn3([0, 0, 1])];
-  };
-  const mix = (o, F2, a, b, c) => [o[0] + a * F2[0][0] + b * F2[1][0] + c * F2[2][0], o[1] + a * F2[0][1] + b * F2[1][1] + c * F2[2][1]];
-
-  function drawWorm() {
-    const c = crawl.x, wave = c * Math.PI * 7;
-    let x = 18 + 24 * c;
-    const hopAt = (i) => 5 * Math.max(0, Math.sin(wave - i * 0.75)) * (c > 0 && c < 1 ? 1 : 0.35);
-    volumes.forEach((b, i) => {
-      const [px, py, a] = near2(TWIG, x + b.w / 2), up = hopAt(i);
-      b.v.setAttribute("transform", `translate(${r2(px)} ${r2(py - 7 - up)}) rotate(${r2(a * 57.3 + up * 0.8)})`);
-      b.feet.setAttribute("transform", `translate(${r2(px)} ${r2(py - 5.4 - up * 0.4)})`);
-      x += b.w + 0.6;
-    });
-    const [hx, hy] = near2(TWIG, x + 11), up = hopAt(volumes.length), X = gx.x, Y = gy.x;
-    head.setAttribute("transform", `translate(${r2(hx + X * 1.6)} ${r2(hy - 23 - up + Y * 1.6)}) rotate(${r2(X * 5)})`);
-    for (const e of eyes) {
-      place(e.e, [e.x + X * 1.4, -2.4 + Y]);
-      place(e.p, [e.x + X * 3, -2.2 + Y * 2.8]);
+  const sp = spring(SHIFT_REST, { k: 34, c: 11.5, eps: 5e-4 });
+  let order2 = "";
+  function draw() {
+    const q = clamp(sp.x, 0, 1);
+    for (const s of slabs) drawSlab(s, q);
+    stale = false;
+    const seq = slabs.map((s) => [s.depth, s.el.g, s.i]).sort((a, b) => a[0] - b[0]);
+    const id = seq.map((e) => e[2]).join();
+    if (id !== order2) {
+      order2 = id;
+      for (const e of seq) movers.appendChild(e[1]);
     }
-    const ex = X * 1.4, ey = -2.4 + Y;
-    specs.setAttribute("d", `M${r2(-8.3 + ex)} ${r2(ey)}L${r2(-12.4)} ${r2(ey - 1.5)}`);
-    smile.setAttribute("d", `M${r2(-3 + X * 2)} ${r2(5.4 + Y)}Q${r2(1 + X * 2)} ${r2(9 + Y)} ${r2(5 + X * 2)} ${r2(5 + Y)}`);
-    const t0 = [-7 + X * 2, -24 + Y * 2], t1 = [9 + X * 2, -25 + Y * 2];
-    horns.setAttribute("d", `M-4 -11Q-3 -18 ${r2(t0[0])} ${r2(t0[1])}M4 -11Q4 -19 ${r2(t1[0])} ${r2(t1[1])}`);
-    place(tips[0], t0);
-    place(tips[1], t1);
-  }
-  function drawPupa() {
-    pupa.setAttribute("transform", `translate(${r2(HANG[0])} ${r2(HANG[1])}) rotate(${r2(sway.x)})`);
-    const w = 1.5 + 7.5 * clamp(open2.x, 0, 1.1), y0 = 9 + LEN * 0.36, y1 = 9 + LEN * 0.72, m = (y0 + y1) / 2;
-    slit.setAttribute("d", `M0 ${r2(y0)}Q${r2(w * 2)} ${r2(m)} 0 ${r2(y1)}Q${r2(-w * 1.5)} ${r2(m)} 0 ${r2(y0)}Z`);
-    let d = "";
-    for (const f of [-0.5, -0.05, 0.4, 0.8]) d += `M0 ${r2(y0 + 2)}Q${r2(w * f * 1.8)} ${r2(m)} 0 ${r2(y1 - 2)}`; // Pages, folding anew
-    folds.setAttribute("d", d);
-  }
-  function drawFly() {
-    const t = flight < 0 ? 0 : flight, air = Math.sin(Math.PI * t), lift3 = Math.min(1, air * 3);
-    const o = [SEAT2[0] - 168 * ease3(0.5 - 0.5 * Math.cos(2 * Math.PI * t)), SEAT2[1] - 26 * Math.sin(2 * Math.PI * t) - 6 * lift3 + 3 * lift3 * Math.sin(beat)];
-    const F2 = frame3(rad(-34 * Math.sin(2 * Math.PI * t)));
-    const w = clamp(open2.x, 0, 1.15), size2 = 0.42 + 0.58 * w;
-    const flap = Math.sin(beat) * (0.1 + 0.42 * Math.max(energy, lift3));
-    for (const s of wings) {
-      const phi = lerp(1.35, 0.42, w) + flap * (s.fore ? 1 : 0.8) + (s.fore ? 0 : 0.1), c = Math.cos(phi), z = Math.sin(phi);
-      const M7 = (u, v) => mix(o, F2, s.sgn * (2 + u * size2 * c), (s.fore ? 5 : 1) + v * size2, 2 + u * size2 * z);
-      s.out.setAttribute("d", poly(s.shape.map(([u, v]) => M7(u, v))));
-      const cu = s.fore ? 40 : 34, cv = s.fore ? 26 : -16;
-      s.rim.setAttribute("d", poly(s.shape.map(([u, v]) => M7(cu + (u - cu) * 0.92, cv + (v - cv) * 0.9))));
-      s.vein.setAttribute("d", s.veins.map((v) => open(v.map(([a, b]) => M7(a, b)))).join(""));
-      s.nodes.forEach(([a, b], i) => {
-        const p = M7(a, b);
-        place(s.dots[i], p);
-      });
-    }
-    const tube5b = (a, b, r) => limb(Array.from({ length: 17 }, (_, i) => mix(o, F2, 0, lerp(a, b, i / 16), 2)), (u) => 2 * r * Math.sqrt(Math.max(0.02, 1 - (2 * u - 1) ** 2)));
-    abdomen.setAttribute("d", tube5b(2, -34, 4.4));
-    bands2.setAttribute("d", [-8, -14, -20, -26].map((v) => seg(mix(o, F2, -3.4, v, 3), mix(o, F2, 3.4, v, 3))).join(""));
-    thorax.setAttribute("d", tube5b(17, -4, 5.8));
-    place(crown, mix(o, F2, 0, 20, 2));
-    // Feelers with < and > at their ends
-    let d = "";
-    for (const k of [-1, 1]) {
-      const a = mix(o, F2, k * 2, 24, 2), m = mix(o, F2, k * 4, 38, 3), e = mix(o, F2, k * 15, 46, 3);
-      d += `M${r2(a[0])} ${r2(a[1])}Q${r2(m[0])} ${r2(m[1])} ${r2(e[0])} ${r2(e[1])}`;
-      const c = [e[0] + k * 5, e[1] - 3]; // Upright on screen, so that they read as brackets
-      d += open([[c[0] - k * 3, c[1] - 6], [c[0] + k * 4, c[1]], [c[0] - k * 3, c[1] + 6]]);
-    }
-    feelers.setAttribute("d", d);
-    let l = "";
-    for (const [k, v, x] of [[-1, 6, -10], [1, 6, 12], [-1, -4, -4], [1, -4, 7]]) {
-      const a = mix(o, F2, k * 3, v, -2), foot = near2(BOUGH, SEAT2[0] + x), p = [lerp(foot[0], a[0] + k * 3, lift3), lerp(foot[1] - 2, a[1] + 12, lift3)];
-      l += open([a, [lerp(a[0], p[0], 0.5) + k * 7, lerp(a[1], p[1], 0.35)], p]);
-    }
-    legs.setAttribute("d", l);
   }
   const loop = register(stage, (dt) => {
-    let m = false;
-    for (const s of [open2, crawl, sway, gx, gy]) if (stepS(s, dt)) m = true;
-    if (reducedMotion()) {
-      energy = 0;
-      flight = -1;
-      beat = 0;
-    } else if (energy > 0 || flight >= 0) {
-      if (flight >= 0) {
-        flight += dt / 4.2;
-        if (flight >= 1) {
-          flight = -1;
-          energy = 1;
-        }
-      }
-      beat += dt * (flight >= 0 ? 17 : 2.4 + 4 * energy);
-      energy = Math.max(0, energy - dt / 3.5); // Settles by itself a few seconds after the last touch
-      m = true;
-    }
-    drawWorm();
-    drawPupa();
-    drawFly();
+    const m = stepS(sp, dt);
+    draw();
     return m;
   });
   bag.add(loop.unregister);
-  function aim2(next, pt) {
-    if (Math.abs(next - q) > 1e-3) {
-      sway.v += (next - q) * 160 * lively;
-      energy = Math.max(energy, lively);
-    }
-    q = next;
-    crawl.t = q;
-    open2.t = ease3(clamp((q - 0.3) / 0.6, 0, 1));
-    const dx = pt ? pt[0] - 160 : 90, dy = pt ? pt[1] - 185 : -60, l = Math.max(60, Math.hypot(dx, dy));
-    gx.t = dx / l;
-    gy.t = dy / l;
-    loop.wake();
-  }
-  const depart = () => {
-    if (reducedMotion() || flight >= 0) return;
-    flight = 0;
-    read.textContent = "flight";
+  const aim2 = (q) => {
+    sp.t = q;
+    read.textContent = q === SHIFT_REST ? "rest" : `moved ${Math.round(q * 100)}`;
     loop.wake();
   };
   bag.add(pointer(stage, {
-    move: (p, e) => {
-      if (e && Math.hypot(p[0] - SEAT2[0], p[1] - SEAT2[1]) < 80) energy = Math.max(energy, 0.8 * lively);
-      aim2(e ? 1 : clamp(p[0] / 400, 0, 1), e ? p : null); // The pointer is looked at; steer() sets the stage of the change
-    },
-    down: (p) => { aim2(1, p); depart(); },
-    leave: () => aim2(1, null)
+    move: (p) => aim2(clamp((p[0] - 40) / 320, 0, 1)),
+    leave: () => aim2(SHIFT_REST)
   }));
   bag.add(() => svg.replaceChildren());
-  aim2(1, null);
-  energy = 0;
-  gx.x = gx.t;
-  gy.x = gy.t;
-  drawWorm();
-  drawPupa();
-  drawFly();
+  draw();
   read.textContent = "rest";
-  return { set: (v) => { lively = v; loop.wake(); }, destroy: bag.dispose };
+  return { set: (v) => { skew = v; stale = true; loop.wake(); }, destroy: bag.dispose };
 };
-/** Presses a figure as if at pt. */
-function press(el, pt) {
-  handlers.get(el)?.down?.(pt);
-}
-function morph(el, options) {
+function shift(el, options) {
   return create({
-    id: "morph",
-    label: "A metamorphosis on a twig that forks and merges: a bookworm of old manuals, a chrysalis, and a butterfly with a commit graph in its wings. A press sends the butterfly on a round.",
+    id: "shift",
+    label: "A block of slabs lying askew is taken apart; the slabs travel over steps to a raised platform and stand there in order.",
     rest: "rest",
-    engine: mountMorph
+    engine: mountShift
   }, el, options);
 }
 export {
-  morph,
-  press,
+  shift,
   cat,
   help,
   steer,

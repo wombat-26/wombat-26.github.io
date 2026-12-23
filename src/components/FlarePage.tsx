@@ -148,7 +148,7 @@ export function FlarePage({lang}: {lang: Lang}) {
               <Email label={close.email} />
             </div>
           </div>
-          <ChangeFigure label={t.closeFigure} fly={t.closeFly} />
+          <ChangeFigure label={t.closeFigure} />
         </div>
       </section>
     </Frame>

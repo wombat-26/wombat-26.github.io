@@ -31,8 +31,8 @@ export const links = {
   popclip: 'https://www.popclip.app/',
   popclipDownload: 'https://www.popclip.app/download',
   setapp: {
-    en: 'https://setapp.com/apps/popclip',
-    de: 'https://setapp.com/de/apps/popclip',
+    en: 'https://setapp.com/',
+    de: 'https://setapp.com/de',
   },
   claudeConsole: 'https://platform.claude.com/',
   samples: {

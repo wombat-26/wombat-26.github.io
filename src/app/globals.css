@@ -1627,6 +1627,13 @@ main > .page-head {
   padding-block-end: 0;
 }
 
+/* Projects that follow each other on the same paper: one gap between them, not two */
+main > #eintracht,
+main > #moon {
+  padding-block-start: 0;
+  scroll-margin-block-start: var(--space-2xl);
+}
+
 /* Print and PDF: one column of text in a smaller size, without the parts that need a pointer */
 @page {
   margin: 14mm 15mm;

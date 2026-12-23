@@ -505,7 +505,7 @@ const de: typeof en = {
     },
   },
   flarePage: {
-    title: 'Von MadCap Flare nach AsciiDoc migrieren',
+    title: 'MadCap Flare nach AsciiDoc konvertieren',
     seo: 'Ganze MadCap-Flare-Projekte nach AsciiDoc oder Writerside konvertieren, kostenlos und ohne Flare-Lizenz. Variablen, Snippets, Bedingungen und Targets kommen mit.',
     head: 'Von MadCap Flare nach AsciiDoc oder Writerside migrieren',
     all: 'Alle Projekte',

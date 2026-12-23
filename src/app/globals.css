@@ -663,11 +663,17 @@ main > .hero {
 }
 
 /* What the team gains: set like a testimonial, between giant quotation marks */
+.quote-panel {
+  margin-block-end: var(--space-xl);
+  padding: var(--space-xl);
+  background: var(--color-paper-2);
+}
+
 .tools-gain {
   --mark: 12rem;
   max-width: none;
   position: relative;
-  margin: 0 0 var(--space-xl);
+  margin: 0;
   padding-inline-start: 6rem;
   color: var(--color-ink);
   font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
@@ -718,6 +724,10 @@ main > .hero {
 }
 
 @media (max-width: 40rem) {
+  .quote-panel {
+    padding: var(--space-lg);
+  }
+
   .tools-gain {
     --mark: 9rem;
     padding-inline-start: 0;

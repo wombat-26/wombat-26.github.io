@@ -51,7 +51,9 @@ export function Projects({lang}: {lang: Lang}) {
           <Link href={asset(`${home}#projects`)} hasUnderline>{t.projectsPage.back}</Link>
         </section>
 
-        <section className="wrap" id="converter" aria-labelledby="converter-title">
+        <section className="wrap" id="flareconverter" aria-labelledby="converter-title">
+          {/* Old links to #converter still land here. */}
+          <span id="converter" />
           <div className="converter-intro">
             <div>
               <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>

@@ -638,11 +638,16 @@ main > .hero {
 }
 
 /* On the projects page the figure stands on the lighter paper */
-#converter .converter-figure {
+#flareconverter:not(.band) .converter-figure {
   --hairline-plate: var(--color-paper);
 }
 
-#converter .head {
+/* The old anchor: clear of the menu bar */
+#converter {
+  scroll-margin-block-start: var(--space-2xl);
+}
+
+#flareconverter:not(.band) .head {
   margin-block-end: var(--space-lg);
 }
 

@@ -4,7 +4,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {ConverterFigure} from './ConverterFigure';
 import {CatFigure} from './CatFigure';
 import {Conversion} from './Conversion';
-import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
+import {asset, copy, faqPath, flarePath, links, projectsPath, type Lang} from './copy';
 import {Email} from './Email';
 import {Frame} from './Frame';
 import {LazyFigure} from './LazyFigure';
@@ -16,7 +16,7 @@ import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
   const t = copy[lang];
-  const converterPage = asset(`${projectsPath[lang]}#flareconverter`);
+  const converterPage = asset(flarePath[lang]);
   const ext = {target: '_blank', rel: 'noopener noreferrer'} as const;
   return (
     <Frame lang={lang}>

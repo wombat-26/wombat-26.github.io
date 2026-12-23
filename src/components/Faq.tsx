@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
-import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
+import {asset, copy, faqPath, flarePath, links, type Lang} from './copy';
 import {WebApp} from './Parts';
 import {Frame} from './Frame';
 import {origin, pageOpenGraph} from './seo';
@@ -47,7 +47,7 @@ export function Faq({lang}: {lang: Lang}) {
         </div>
         <div className="actions">
           <Button label={t.primary} variant="primary" href={links.converterApp} {...ext} />
-          <Link href={asset(`${projectsPath[lang]}#flareconverter`)} hasUnderline>{t.faqBack}</Link>
+          <Link href={asset(flarePath[lang])} hasUnderline>{t.faqBack}</Link>
         </div>
       </article>
     </Frame>

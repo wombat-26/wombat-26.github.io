@@ -16,7 +16,7 @@ import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
   const t = copy[lang];
-  const converterPage = asset(`${projectsPath[lang]}#converter`);
+  const converterPage = asset(`${projectsPath[lang]}#flareconverter`);
   const ext = {target: '_blank', rel: 'noopener noreferrer'} as const;
   return (
     <Frame lang={lang}>

@@ -246,7 +246,7 @@ const en = {
       ['Sentence Map', ' needs no key and no internet, only the Accessibility permission for PopClip in System Settings, under Privacy & Security.'],
     ],
     facts: [
-      ['What it costs', 'Both add-ons are free and open source. ReMargin uses the AI Claude: for that you pay its provider, Anthropic, by usage.'],
+      ['What it costs', 'Both add-ons are free and open source. ReMargin uses the AI Claude: for that you pay its provider, Anthropic, by usage. The cheapest model, Haiku, is usually enough. It is the default.'],
       ['Where your text goes', 'ReMargin sends the text you selected to Claude, and only when you click. With Sentence Map, nothing leaves your Mac.'],
       ['What ReMargin looks for', 'Ten areas to choose from, including gaps for first-time readers, jargon, clarity, tone and facts to verify. It does not check spelling or grammar.'],
       ['How reliable it is', 'The AI can be wrong, and it can miss things. Check each finding before you change your text.'],
@@ -525,7 +525,7 @@ const de: typeof en = {
       ['Sentence Map', ' braucht weder Schlüssel noch Internet, nur die Erlaubnis „Bedienungshilfen“ für PopClip in den Systemeinstellungen unter „Datenschutz & Sicherheit“.'],
     ],
     facts: [
-      ['Was es kostet', 'Beide Erweiterungen sind kostenlos und quelloffen. ReMargin nutzt die KI Claude: Dafür zahlen Sie je nach Nutzung an den Anbieter Anthropic.'],
+      ['Was es kostet', 'Beide Erweiterungen sind kostenlos und quelloffen. ReMargin nutzt die KI Claude: Dafür zahlen Sie je nach Nutzung an den Anbieter Anthropic. Meist reicht das günstigste Modell, Haiku. Es ist voreingestellt.'],
       ['Wohin Ihr Text geht', 'ReMargin schickt den markierten Text an Claude, und nur, wenn Sie klicken. Bei Sentence Map verlässt nichts Ihren Mac.'],
       ['Worauf ReMargin achtet', 'Zehn Schwerpunkte stehen zur Wahl, darunter Lücken für Leser ohne Vorwissen, Fachjargon, Klarheit, Ton und Fakten zum Nachprüfen. Rechtschreibung und Grammatik prüft es nicht.'],
       ['Wie verlässlich es ist', 'Die KI kann sich irren und etwas übersehen. Prüfen Sie jeden Befund, bevor Sie Ihren Text ändern.'],

@@ -9,13 +9,14 @@ import {Email} from './Email';
 import {Frame} from './Frame';
 import {LazyFigure} from './LazyFigure';
 import {Particles} from './Particles';
-import {Facts, Head, WebApp} from './Parts';
+import {Facts, Head} from './Parts';
 import {ProjectTable} from './Tables';
 import {ResultsFigure} from './ResultsFigure';
 import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
   const t = copy[lang];
+  const converterPage = asset(`${projectsPath[lang]}#converter`);
   const ext = {target: '_blank', rel: 'noopener noreferrer'} as const;
   return (
     <Frame lang={lang}>
@@ -24,9 +25,9 @@ export function Site({lang}: {lang: Lang}) {
             <Heading level={1}>{t.hero.head.join(' ')}</Heading>
             <p className="lead">{t.hero.lede}</p>
             <div className="actions">
-              <Button label={t.hero.projects} variant="primary" href="#projects" />
+              <Button label={t.hero.secondary} variant="primary" href={t.cv} />
+              <Button label={t.hero.projects} href="#projects" />
               <Email label={t.hero.primary} />
-              <Button label={t.hero.secondary} href={t.cv} />
             </div>
             <p className="hero-news">{t.blog.news} <Link href={links.blog[lang]} hasUnderline>{t.blog.newsTitle}</Link></p>
           </div>
@@ -46,13 +47,14 @@ export function Site({lang}: {lang: Lang}) {
 
         <section className="wrap" id="beyond" aria-labelledby="beyond-title">
           <Head id="beyond" title={t.beyond.head}>{t.beyond.lead}</Head>
-          <Facts rows={t.beyond.rows} hrefs={{'MadCap Converter': '#flareconverter', 'llms.txt': asset('/llms.txt')}} />
+          <Facts rows={t.beyond.rows} hrefs={{'MadCap Converter': converterPage, 'llms.txt': asset('/llms.txt')}} />
         </section>
 
         <section className="wrap tools" id="tools" aria-labelledby="tools-title">
           <TeamFigure label={t.tools.figure} />
           <div>
             <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
+            <p className="lead tools-gain">{t.tools.gain}</p>
             <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
           </div>
         </section>
@@ -63,47 +65,14 @@ export function Site({lang}: {lang: Lang}) {
           <div className="wrap">
             <div className="converter-intro">
               <div>
-                <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
-                <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong></p>
-                <div className="converter-start">
+                <Head id="converter" title={t.converter.head}>{t.converter.answer} {t.converter.licence}</Head>
+                <div className="actions">
                   <Button label={t.converter.primary} variant="primary" href={links.converterApp} {...ext} />
-                  <p className="converter-server">
-                    <WebApp text={t.converter.server[0]} newTab={t.newTab} />
-                    <Link href={links.converterLocal} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[1]}</Link>
-                    {t.converter.server[2]}
-                    <Link href={links.converterCli} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[3]}</Link>
-                    {t.converter.server[4]}
-                  </p>
+                  <Link href={converterPage} hasUnderline>{t.converter.more}</Link>
+                  <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
                 </div>
               </div>
               <ConverterFigure t={t.converter} />
-            </div>
-            <dl className="facts converter-facts">
-              {t.converter.facts.map(([term, text]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{text}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="converter-migration" id="flare-migration">
-              <Heading level={3}>{t.converter.migration.head}</Heading>
-              {t.converter.migration.text.map((text) => <p key={text}><WebApp text={text} newTab={t.newTab} /></p>)}
-              <figure className="converter-vars">
-                <figcaption>{t.converter.migration.example}</figcaption>
-                <dl>
-                  {t.converter.migration.rows.map(([format, code]) => (
-                    <div key={format}>
-                      <dt>{format}</dt>
-                      <dd><code>{code}</code></dd>
-                    </div>
-                  ))}
-                </dl>
-              </figure>
-            </div>
-            <div className="actions">
-              <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
-              <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
             </div>
           </div>
         </section>

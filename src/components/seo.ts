@@ -59,7 +59,7 @@ export function structuredData(lang: Lang) {
   const what = (id: string) => t.index.rows.find(row => row.id === id)!;
   const app = (id: string, more: object) => ({
     '@type': 'SoftwareApplication', '@id': `${origin}/#${id}`, name: what(id).name, description: what(id).what,
-    url: id === 'converter' ? `${url}#flareconverter` : `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
+    url: `${origin}${projectsPath[lang]}#${id}`, author: {'@id': person}, ...more,
   });
   return {
     '@context': 'https://schema.org',

@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
-import {asset, copy, faqPath, links, type Lang} from './copy';
+import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {WebApp} from './Parts';
 import {Frame} from './Frame';
 import {origin, pageOpenGraph} from './seo';
@@ -29,7 +29,6 @@ function faqData(lang: Lang) {
 /** The converter questions on a page of their own, so that the main page stays short. */
 export function Faq({lang}: {lang: Lang}) {
   const t = copy[lang].converter;
-  const home = lang === 'en' ? '/' : '/de/';
   const ext = {target: '_blank', rel: 'noopener noreferrer'} as const;
   return (
     <Frame lang={lang} other={faqPath[lang === 'en' ? 'de' : 'en']}>
@@ -48,7 +47,7 @@ export function Faq({lang}: {lang: Lang}) {
         </div>
         <div className="actions">
           <Button label={t.primary} variant="primary" href={links.converterApp} {...ext} />
-          <Link href={asset(`${home}#flareconverter`)} hasUnderline>{t.faqBack}</Link>
+          <Link href={asset(`${projectsPath[lang]}#converter`)} hasUnderline>{t.faqBack}</Link>
         </div>
       </article>
     </Frame>

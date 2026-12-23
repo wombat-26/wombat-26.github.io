@@ -6,14 +6,14 @@ import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {LazyFigure} from './LazyFigure';
 import {ConverterFigure} from './ConverterFigure';
-import {asset, copy, links, projectsPath, type Lang} from './copy';
+import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
 import {Devices} from './Devices';
 import {DraftCheck} from './DraftCheck';
 import {Frame} from './Frame';
 import {MatchJson} from './MatchJson';
 import {MoonDistance} from './MoonDistance';
 import {Particles} from './Particles';
-import {Head} from './Parts';
+import {Head, WebApp} from './Parts';
 import {pageOpenGraph, projectsData} from './seo';
 import {ClassTable} from './Tables';
 
@@ -54,14 +54,47 @@ export function Projects({lang}: {lang: Lang}) {
         <section className="wrap" id="converter" aria-labelledby="converter-title">
           <div className="converter-intro">
             <div>
-              <Head id="converter" title={t.converter.head}>{t.converter.answer} {t.converter.licence}</Head>
-              <div className="actions">
+              <Head id="converter" title={t.converter.head}>{t.converter.lead}</Head>
+              <p className="lead converter-answer">{t.converter.answer} <strong>{t.converter.licence}</strong></p>
+              <div className="converter-start">
                 <Button label={t.converter.primary} href={links.converterApp} {...ext} />
-                <Link href={asset(`${home}#flareconverter`)} hasUnderline>{t.converter.more}</Link>
-                <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
+                <p className="converter-server">
+                  <WebApp text={t.converter.server[0]} newTab={t.newTab} />
+                  <Link href={links.converterLocal} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[1]}</Link>
+                  {t.converter.server[2]}
+                  <Link href={links.converterCli} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.server[3]}</Link>
+                  {t.converter.server[4]}
+                </p>
               </div>
             </div>
             <ConverterFigure t={t.converter} />
+          </div>
+          <dl className="facts converter-facts">
+            {t.converter.facts.map(([term, text]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="converter-migration" id="flare-migration">
+            <Heading level={3}>{t.converter.migration.head}</Heading>
+            {t.converter.migration.text.map((text) => <p key={text}><WebApp text={text} newTab={t.newTab} /></p>)}
+            <figure className="converter-vars">
+              <figcaption>{t.converter.migration.example}</figcaption>
+              <dl>
+                {t.converter.migration.rows.map(([format, code]) => (
+                  <div key={format}>
+                    <dt>{format}</dt>
+                    <dd><code>{code}</code></dd>
+                  </div>
+                ))}
+              </dl>
+            </figure>
+          </div>
+          <div className="actions">
+            <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
+            <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
           </div>
         </section>
 

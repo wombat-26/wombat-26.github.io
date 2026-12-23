@@ -13,6 +13,7 @@ export function Conversion({t, caption}: {t: Copy['converter']; caption: ReactNo
   return (
     <figure className="conversion">
       <div className="conversion-side">
+        <div className="conversion-head conversion-source">MadCap Flare</div>
         <CodeBlock code={flare} language="html" title={`${t.source}: CreateActivity.htm`} hasLanguageLabel={false} hasCopyButton={false} size="sm" width="100%" />
       </div>
       <div className="conversion-side">

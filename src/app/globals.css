@@ -447,8 +447,18 @@ main > .hero {
   margin-block-end: var(--space-sm);
 }
 
+/* Stands level with the format switch, so that both boxes start on one line */
+.conversion-source {
+  font-weight: 500;
+}
+
+.hero-sample .conversion-source {
+  display: none;
+}
+
 .conversion figcaption {
   grid-column: 1 / -1;
+  margin-block-start: var(--space-md);
 }
 
 .conversion + .actions,
@@ -788,6 +798,14 @@ main > .hero {
   .flare-variables {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.flare-steps .steps {
+  margin-block-start: 0;
+}
+
+.flare-steps .steps li:first-child {
+  padding-block-start: 0;
 }
 
 /* Phones: each row becomes a block, with the format named before its text */

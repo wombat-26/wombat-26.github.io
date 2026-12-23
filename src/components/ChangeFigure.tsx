@@ -20,9 +20,14 @@ export function ChangeFigure({label}: {label: string}) {
       const figure = h.shift(stage, {label, intensity: 0.6});
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => figure.destroy();
 
-      let hovered = false, frame = 0;
-      const enter = () => { hovered = true; };
-      const leave = () => { hovered = false; update(); };
+      let hovered = false, frame = 0, back = 0;
+      const enter = () => { clearTimeout(back); hovered = true; };
+      // The figure lets go in a timer of its own (mouse 0 ms, touch 1400 ms): return to the scroll state after it
+      const leave = (e: PointerEvent) => {
+        hovered = false;
+        clearTimeout(back);
+        back = window.setTimeout(update, e.pointerType === 'mouse' ? 0 : 1450);
+      };
       function update() {
         frame = 0;
         if (hovered || !stage) return;
@@ -41,6 +46,7 @@ export function ChangeFigure({label}: {label: string}) {
       update();
       return () => {
         cancelAnimationFrame(frame);
+        clearTimeout(back);
         stage.removeEventListener('pointerenter', enter);
         stage.removeEventListener('pointerleave', leave);
         window.removeEventListener('scroll', onScroll);

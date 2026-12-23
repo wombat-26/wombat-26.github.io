@@ -30,6 +30,10 @@ export const links = {
   sentenceMapDownload: 'https://github.com/wombat-26/ReMargin/releases/latest/download/SentenceMap.popclipextz',
   popclip: 'https://www.popclip.app/',
   popclipDownload: 'https://www.popclip.app/download',
+  setapp: {
+    en: 'https://setapp.com/apps/popclip',
+    de: 'https://setapp.com/de/apps/popclip',
+  },
   claudeConsole: 'https://platform.claude.com/',
   samples: {
     en: 'https://quelltext-klartext.de/me/portfolio-page.html',

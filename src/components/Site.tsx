@@ -54,7 +54,7 @@ export function Site({lang}: {lang: Lang}) {
           <TeamFigure label={t.tools.figure} />
           <div>
             <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
-            <p className="lead tools-gain">{t.tools.gain}</p>
+            <blockquote className="lead tools-gain">{t.tools.gain}</blockquote>
             <Facts rows={t.tools.rows} hrefs={{manni: links.blogManni[lang]}} />
           </div>
         </section>

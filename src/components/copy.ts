@@ -29,6 +29,7 @@ export const links = {
   remarginDownload: 'https://github.com/wombat-26/ReMargin/releases/latest/download/ReMargin.popclipextz',
   sentenceMapDownload: 'https://github.com/wombat-26/ReMargin/releases/latest/download/SentenceMap.popclipextz',
   popclip: 'https://www.popclip.app/',
+  popclipDownload: 'https://www.popclip.app/download',
   claudeConsole: 'https://platform.claude.com/',
   samples: {
     en: 'https://quelltext-klartext.de/me/portfolio-page.html',
@@ -251,6 +252,7 @@ const en = {
       ['How far to trust it', 'Findings are pointers, not verdicts. If one quotes words that are not in your text, ReMargin drops it.'],
       ['Where Sentence Map works', 'Wherever you can edit text, so not on a web page you are only reading'],
     ],
+    getPopclip: 'Get PopClip',
     primary: 'Download ReMargin',
     map: 'Download Sentence Map',
     secondary: 'Full instructions on GitHub',
@@ -529,6 +531,7 @@ const de: typeof en = {
       ['Wie verlässlich es ist', 'Befunde sind Hinweise, keine Urteile. Zitiert einer Wörter, die nicht in Ihrem Text stehen, verwirft ReMargin ihn.'],
       ['Wo Sentence Map funktioniert', 'Überall, wo Sie Text bearbeiten können, also nicht auf einer Webseite, die Sie nur lesen'],
     ],
+    getPopclip: 'PopClip laden',
     primary: 'ReMargin laden',
     map: 'Sentence Map laden',
     secondary: 'Ausführliche Anleitung auf GitHub',

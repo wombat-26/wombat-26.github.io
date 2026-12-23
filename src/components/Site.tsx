@@ -54,10 +54,12 @@ export function Site({lang}: {lang: Lang}) {
           <TeamFigure label={t.tools.figure} />
           <div>
             <Head id="tools" title={t.tools.head}>{t.tools.lead}</Head>
-            <blockquote className="lead tools-gain">
-              {t.tools.gain}
-              <footer>Matthias Eckardt</footer>
-            </blockquote>
+            <div className="quote-panel">
+              <blockquote className="lead tools-gain">
+                {t.tools.gain}
+                <footer>Matthias Eckardt</footer>
+              </blockquote>
+            </div>
             <Facts rows={t.tools.rows} hrefs={{Vale: links.vale, manni: links.blogManni[lang]}} newTab={t.newTab} />
           </div>
         </section>

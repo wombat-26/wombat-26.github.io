@@ -65,7 +65,13 @@ export function Projects({lang}: {lang: Lang}) {
                 {t.remargin.steps.map(([step, text], i) => (
                   <li key={step}>
                     <strong>{step}</strong>
-                    {text && <p>{text}</p>}
+                    {text && (
+                      <p>
+                        {text.split(/(Setapp)/).map((part, n) => part === 'Setapp'
+                          ? <Link key={n} href={links.setapp[lang]} hasUnderline isExternalLink newTabLabel={t.newTab}>{part}</Link>
+                          : part)}
+                      </p>
+                    )}
                     {i === 0 && (
                       <div className="actions">
                         <Button label={t.remargin.getPopclip} href={links.popclipDownload} {...ext} />

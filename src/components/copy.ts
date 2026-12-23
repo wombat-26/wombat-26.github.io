@@ -124,7 +124,7 @@ const en = {
       ['Migrating', 'Move MadCap Flare to docs-as-code with no ramp-up'],
     ],
   },
-  projectsPage: {title: 'Projects: apps and tools', lead: 'Tools for technical writers, three Apple apps and a command line tool that I build on the side.', seo: 'MadCap Converter, ReMargin and Sentence Map for technical writers; the apps EintrachtHeute, MoonToolX and Mycologia; and the prototype BurstManager.', back: 'Back to the start page'},
+  projectsPage: {title: 'Projects: apps and tools', lead: 'Tools for technical writers, three Apple apps and a command line tool, all growing and thriving.', seo: 'MadCap Converter, ReMargin and Sentence Map for technical writers; the apps EintrachtHeute, MoonToolX and Mycologia; and the prototype BurstManager.', back: 'Back to the start page'},
   converter: {
     head: 'Your whole Flare project in AsciiDoc or Writerside',
     lead: 'Years of Flare content hold variables, snippets and conditions. They are easily lost on the way to docs-as-code: general converters such as Pandoc see only HTML, and published output has fixed values where the variables were.',
@@ -404,7 +404,7 @@ const de: typeof en = {
       ['Umstieg', 'Ohne Vorlauf MadCap Flare zu Docs-as-Code migrieren'],
     ],
   },
-  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Werkzeuge für Technical Writer, drei Apple-Apps und ein Kommandozeilenwerkzeug, die nebenbei entstehen.', seo: 'MadCap Converter, ReMargin und Sentence Map für Technical Writer, dazu die Apps EintrachtHeute, MoonToolX und Mycologia sowie der Prototyp BurstManager.', back: 'Zurück zur Startseite'},
+  projectsPage: {title: 'Projekte: Apps und Werkzeuge', lead: 'Werkzeuge für Technical Writer, drei Apple-Apps und ein Kommandozeilenwerkzeug, die wachsen und gedeihen.', seo: 'MadCap Converter, ReMargin und Sentence Map für Technical Writer, dazu die Apps EintrachtHeute, MoonToolX und Mycologia sowie der Prototyp BurstManager.', back: 'Zurück zur Startseite'},
   converter: {
     head: 'Ihr ganzes Flare-Projekt in AsciiDoc oder Writerside',
     lead: 'In jahrelang gepflegten Flare-Inhalten stecken Variablen, Snippets und Bedingungen. Beim Umstieg auf Docs-as-Code gehen sie leicht verloren: Allgemeine Konverter wie Pandoc sehen nur HTML, und in der veröffentlichten Ausgabe stehen statt der Variablen feste Werte.',

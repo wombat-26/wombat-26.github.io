@@ -10,10 +10,8 @@ export type HairlineFigure = {update: (options: HairlineOptions) => void; destro
 export function help(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
 /** A sitting British Shorthair: the head follows the pointer, a press makes it blink. */
 export function cat(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
-/** A bookworm, a chrysalis and a butterfly on a twig; steer() runs the change by x, a press sends the butterfly on a round. */
-export function morph(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
-/** Presses a figure as if at pt (viewBox units). */
-export function press(el: HTMLElement, pt: [number, number]): void;
+/** A crooked stack moves over steps to a raised platform and stands there in order; x runs it from before to after. */
+export function shift(el: HTMLElement, options?: HairlineOptions): HairlineFigure;
 /** Moves a figure as if the pointer were at pt (viewBox units, 400 x 320); null lets it go. */
 export function steer(el: HTMLElement, pt: [number, number] | null): void;
 /** A hub and eight tiles on a grid: the tile under the pointer rises and its link turns solid. */

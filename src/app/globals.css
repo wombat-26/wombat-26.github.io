@@ -736,11 +736,6 @@ main > .hero {
 }
 
 /* The converter's own page */
-.change-figure {
-  position: relative;
-  cursor: pointer;
-}
-
 .flare-close {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

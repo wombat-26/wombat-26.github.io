@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {copy, links, projectsPath, type Lang} from './copy';
+import {copy, flarePath, links, projectsPath, type Lang} from './copy';
 
 /** Search engines and AI assistants: page metadata and structured data (schema.org). Facts here must also be visible on the page. */
 export const origin = 'https://quelltext-klartext.de';
@@ -43,6 +43,31 @@ export function projectsData(lang: Lang) {
   };
 }
 
+/** The converter's own page, with its place in the site. */
+export function flareData(lang: Lang) {
+  const {converter, flarePage, projectsPage} = copy[lang];
+  const url = `${origin}${flarePath[lang]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage', '@id': `${url}#page`, url, name: flarePage.title, description: flarePage.seo, inLanguage: lang,
+        isPartOf: {'@id': `${origin}/#website`}, author: {'@id': person}, mainEntity: {'@id': `${origin}/#converter`}, breadcrumb: {'@id': `${url}#breadcrumb`},
+      },
+      {
+        '@type': 'SoftwareApplication', '@id': `${origin}/#converter`, name: 'MadCap Converter', description: `${converter.answer} ${converter.licence}`, url,
+        applicationCategory: 'DeveloperApplication', operatingSystem: 'Web, macOS, Windows, Linux', installUrl: links.converterApp, sameAs: links.converterSource,
+        author: {'@type': 'Person', '@id': person, name: 'Matthias Eckardt', url: `${origin}/`}, offers: free,
+      },
+      {
+        '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+        itemListElement: [[projectsPage.title, `${origin}${projectsPath[lang]}`], [flarePage.title, url]]
+          .map(([name, item], i) => ({'@type': 'ListItem', position: i + 1, name, item})),
+      },
+    ],
+  };
+}
+
 /** Applies to every page; addresses and previews belong to the single page. */
 export const siteMetadata: Metadata = {
   metadataBase: new URL(origin),
@@ -59,7 +84,7 @@ export function structuredData(lang: Lang) {
   const what = (id: string) => t.index.rows.find(row => row.id === id)!;
   const app = (id: string, more: object) => ({
     '@type': 'SoftwareApplication', '@id': `${origin}/#${id}`, name: what(id).name, description: what(id).what,
-    url: `${origin}${projectsPath[lang]}#${id === 'converter' ? 'flareconverter' : id}`, author: {'@id': person}, ...more,
+    url: `${origin}${id === 'converter' ? flarePath[lang] : `${projectsPath[lang]}#${id}`}`, author: {'@id': person}, ...more,
   });
   return {
     '@context': 'https://schema.org',

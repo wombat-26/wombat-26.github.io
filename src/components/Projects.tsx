@@ -6,7 +6,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {LazyFigure} from './LazyFigure';
 import {ConverterFigure} from './ConverterFigure';
-import {asset, copy, faqPath, links, projectsPath, type Lang} from './copy';
+import {asset, copy, faqPath, flarePath, links, projectsPath, type Lang} from './copy';
 import {Devices} from './Devices';
 import {DraftCheck} from './DraftCheck';
 import {Frame} from './Frame';
@@ -79,22 +79,8 @@ export function Projects({lang}: {lang: Lang}) {
               </div>
             ))}
           </dl>
-          <div className="converter-migration" id="flare-migration">
-            <Heading level={3}>{t.converter.migration.head}</Heading>
-            {t.converter.migration.text.map((text) => <p key={text}><WebApp text={text} newTab={t.newTab} /></p>)}
-            <figure className="converter-vars">
-              <figcaption>{t.converter.migration.example}</figcaption>
-              <dl>
-                {t.converter.migration.rows.map(([format, code]) => (
-                  <div key={format}>
-                    <dt>{format}</dt>
-                    <dd><code>{code}</code></dd>
-                  </div>
-                ))}
-              </dl>
-            </figure>
-          </div>
           <div className="actions">
+            <Link href={asset(flarePath[lang])} hasUnderline>{t.flarePage.title}</Link>
             <Link href={asset(faqPath[lang])} hasUnderline>{t.converter.faqHead}</Link>
             <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.converter.secondary}</Link>
           </div>

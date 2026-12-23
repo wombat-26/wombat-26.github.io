@@ -4,6 +4,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const asset = (path: string) => `${base}${path}`;
 
 export const projectsPath = {en: '/projects/', de: '/de/projekte/'} as const;
+export const flarePath = {en: '/flare-to-asciidoc/', de: '/de/flare-nach-asciidoc/'} as const;
 export const faqPath = {en: '/faq/', de: '/de/faq/'} as const;
 
 export const links = {
@@ -175,6 +176,52 @@ const en = {
         ['Writerside', '%UI_SaveButton%'],
       ],
     },
+  },
+  flarePage: {
+    title: 'Convert MadCap Flare to AsciiDoc',
+    seo: 'Convert a whole MadCap Flare project to AsciiDoc or Writerside, free and without a Flare licence. Variables, snippets, conditions, targets and TOCs come along.',
+    head: 'Convert MadCap Flare to AsciiDoc or Writerside',
+    all: 'All projects',
+    sampleHead: 'One topic, before and after',
+    mapHead: 'What becomes of your Flare project',
+    mapCols: ['In Flare', 'In AsciiDoc', 'In Writerside'],
+    map: [
+      ['Topic', 'One `.adoc` file per topic, in the same folders', 'One Markdown file per topic, named after its title'],
+      ['Table of contents', 'A book, `book-….adoc`', 'An instance, `….tree`'],
+      ['Variable', '`{general-productname}`, with its value in `_variables.adoc`', '`%ProductName%`, with its value in `v.list`'],
+      ['Snippet', 'Inserted, or a file of its own with `include::`', 'Inserted, or a file of its own with `<include>`'],
+      ['Condition', 'Resolved, or kept as `ifndef::…[]`', 'Resolved, or kept as `<if instance="…">`'],
+      ['Target', 'A folder or a book per target', 'A folder or an instance per target'],
+      ['Cross-reference', '`xref:`, with the current title of the topic it points to', 'Link, with the current title of the topic it points to'],
+      ['Drop-down', 'Heading, or a collapsible block', 'Collapsible chapter'],
+      ['Glossary', 'On request, a document of its own, `glossary.adoc`', 'Only the glossary topics that Flare shows'],
+      ['Index keyword', '`indexterm:[…]`, with an index in the PDF', 'Left out, because Writerside has no index'],
+    ],
+    stepsHead: 'How to convert your project',
+    steps: [
+      ['Choose the format', 'Open the web app and pick AsciiDoc or Writerside.'],
+      ['Drop the project folder', 'Take the whole folder, the one with Content and Project in it. Your images stay on your computer.'],
+      ['Set the conditions', 'If your project uses conditions, the app lists them. You include or exclude each one as in Flare, or convert every target in one go.'],
+      ['Download the result', 'You get a ZIP file with all topics, books or instances, variables and images.'],
+    ],
+    cliHead: 'On the command line',
+    cli: 'For large projects, or if no file may leave your computer. You need Node.js.',
+    cliNote: ['`--validate` has Asciidoctor check every file. For Writerside, use `--writerside` instead. All options are in the ', 'instructions on GitHub', '.'],
+    limitsHead: 'What remains manual work',
+    limitsLead: 'No converter does everything. Better you know this before you start:',
+    limits: [
+      ['Layout', 'Skins, page layouts and stylesheets are not converted. The new look comes from Asciidoctor or Writerside.'],
+      ['Navigation aids', 'Related topics, relationship tables and mini-TOCs are left out.'],
+      ['Broken links', 'Links to missing topics and missing images are reported, not repaired.'],
+      ['Large projects', 'The web app takes up to about 4 MB of compressed text. Beyond that, use the command line.'],
+    ],
+    testHead: 'How it was tested',
+    test: [
+      'With conditions kept, I compared 29 books from 8 real Flare projects with the version in which their conditions were resolved. 25 are identical. The other 4 differ only in conditional headings and in links to topics that a target leaves out.',
+      'I also compared four HTML5 outputs built with Flare: they contain the same topics, apart from one that was created after the build. I have not yet built the Writerside output with the Writerside builder.',
+    ],
+    closeHead: 'Is your team facing this move?',
+    close: 'I know both sides: years of work in Flare, and docs-as-code introduced across a company. I am available at short notice for a permanent role, in Munich or remote.',
   },
   moon: {
     head: 'How far away the Moon is now',
@@ -456,6 +503,52 @@ const de: typeof en = {
         ['Writerside', '%UI_SaveButton%'],
       ],
     },
+  },
+  flarePage: {
+    title: 'MadCap Flare nach AsciiDoc konvertieren',
+    seo: 'Ganze MadCap-Flare-Projekte nach AsciiDoc oder Writerside konvertieren, kostenlos und ohne Flare-Lizenz. Variablen, Snippets, Bedingungen und Targets kommen mit.',
+    head: 'MadCap Flare nach AsciiDoc oder Writerside konvertieren',
+    all: 'Alle Projekte',
+    sampleHead: 'Ein Topic, vorher und nachher',
+    mapHead: 'Was aus Ihrem Flare-Projekt wird',
+    mapCols: ['In Flare', 'In AsciiDoc', 'In Writerside'],
+    map: [
+      ['Topic', 'Eine `.adoc`-Datei pro Topic, in denselben Ordnern', 'Eine Markdown-Datei pro Topic, benannt nach dem Titel'],
+      ['Inhaltsverzeichnis', 'Ein Buch, `book-….adoc`', 'Eine Instanz, `….tree`'],
+      ['Variable', '`{general-productname}`, der Wert steht in `_variables.adoc`', '`%ProductName%`, der Wert steht in `v.list`'],
+      ['Snippet', 'Eingefügt oder als eigene Datei mit `include::`', 'Eingefügt oder als eigene Datei mit `<include>`'],
+      ['Bedingung', 'Aufgelöst oder beibehalten als `ifndef::…[]`', 'Aufgelöst oder beibehalten als `<if instance="…">`'],
+      ['Target', 'Ein Ordner oder ein Buch pro Target', 'Ein Ordner oder eine Instanz pro Target'],
+      ['Querverweis', '`xref:`, mit dem aktuellen Titel des Ziel-Topics', 'Link, mit dem aktuellen Titel des Ziel-Topics'],
+      ['Drop-down', 'Überschrift oder aufklappbarer Block', 'Aufklappbares Kapitel'],
+      ['Glossar', 'Auf Wunsch ein eigenes Dokument, `glossary.adoc`', 'Nur die Glossar-Topics, die Flare anzeigt'],
+      ['Indexeintrag', '`indexterm:[…]`, mit Register im PDF', 'Entfällt, weil Writerside kein Register hat'],
+    ],
+    stepsHead: 'So konvertieren Sie Ihr Projekt',
+    steps: [
+      ['Format wählen', 'Öffnen Sie die Web-App und wählen Sie AsciiDoc oder Writerside.'],
+      ['Projektordner hineinziehen', 'Nehmen Sie den ganzen Ordner, in dem Content und Project liegen. Ihre Bilder bleiben auf Ihrem Rechner.'],
+      ['Bedingungen festlegen', 'Nutzt Ihr Projekt Bedingungen, listet die App sie auf. Sie schließen jede wie in Flare ein oder aus, oder Sie konvertieren alle Targets auf einmal.'],
+      ['Ergebnis herunterladen', 'Sie erhalten eine ZIP-Datei mit allen Topics, Büchern oder Instanzen, Variablen und Bildern.'],
+    ],
+    cliHead: 'Auf der Kommandozeile',
+    cli: 'Für große Projekte, oder wenn keine Datei Ihren Rechner verlassen darf. Sie brauchen Node.js.',
+    cliNote: ['Mit `--validate` prüft Asciidoctor jede Datei. Für Writerside nehmen Sie stattdessen `--writerside`. Alle Optionen stehen in der ', 'Anleitung auf GitHub', '.'],
+    limitsHead: 'Was Handarbeit bleibt',
+    limitsLead: 'Kein Konverter kann alles. Besser, Sie wissen das vorher:',
+    limits: [
+      ['Layout', 'Skins, Seitenlayouts und Stylesheets werden nicht übernommen. Das neue Aussehen kommt von Asciidoctor oder Writerside.'],
+      ['Navigationshilfen', 'Verwandte Topics, Beziehungstabellen und Mini-Inhaltsverzeichnisse entfallen.'],
+      ['Kaputte Links', 'Links auf fehlende Topics und fehlende Bilder werden gemeldet, nicht repariert.'],
+      ['Große Projekte', 'Die Web-App nimmt bis etwa 4 MB komprimierten Text an. Darüber hinaus hilft die Kommandozeile.'],
+    ],
+    testHead: 'Wie ich geprüft habe',
+    test: [
+      'Ich habe 29 Bücher aus 8 echten Flare-Projekten mit beibehaltenen Bedingungen gegen die Fassung verglichen, in der die Bedingungen aufgelöst sind. 25 sind identisch. Die anderen 4 weichen nur bei bedingten Überschriften ab und bei Links auf Topics, die ein Target weglässt.',
+      'Dazu habe ich vier mit Flare gebaute HTML5-Ausgaben verglichen: Sie enthalten dieselben Topics, bis auf eines, das erst nach dem Build entstand. Mit dem Writerside-Builder habe ich die Writerside-Ausgabe noch nicht gebaut.',
+    ],
+    closeHead: 'Steht Ihr Team vor diesem Umstieg?',
+    close: 'Ich kenne beide Seiten: jahrelange Arbeit mit Flare und Docs-as-Code, unternehmensweit eingeführt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote.',
   },
   moon: {
     head: 'So weit ist der Mond gerade entfernt',

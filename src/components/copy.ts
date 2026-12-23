@@ -116,7 +116,7 @@ const en = {
     head: 'How I like to work',
     figure: 'A team as twelve tiles round a hub: loose at first, they slide into order as the pointer nears',
     lead: 'I shine when I have a say in how my work is done. That motivates me and gives my work meaning. I am looking for a team with a modern toolchain: docs in Git, checked in review, published through CI/CD. A migration already under way is welcome. Provided that documentation is seen across the whole company as an integral part of the product and as the key to accurate, clear content, not as a brake.',
-    gain: 'Your software gets docs that are ready with the release, checked like code and tested against the product. If I’m missing a tool or an automation, I build it myself.',
+    gain: 'Your software gets docs that are ready with the release, checked like code and tested against the product. If a tool or automation is missing, I build it myself.',
     rows: [
       ['Writing', 'AsciiDoc, Markdown, Writerside'],
       ['Checking', 'Vale, manni (docs against code)'],

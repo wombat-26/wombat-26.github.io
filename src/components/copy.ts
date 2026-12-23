@@ -51,6 +51,7 @@ export const links = {
     en: 'https://quelltext-klartext.de/me/blog/manni-blog-post-en.html',
     de: 'https://quelltext-klartext.de/me/blog/manni-blogbeitrag-v3.html',
   },
+  vale: 'https://vale.sh/',
   linkedin: 'https://www.linkedin.com/in/meckardt26/',
 };
 

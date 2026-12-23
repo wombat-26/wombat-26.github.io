@@ -218,7 +218,7 @@ const en = {
     testHead: 'How it was tested',
     test: [
       'With conditions kept, I compared 29 books from 8 real Flare projects with the version in which their conditions were resolved. 25 are identical. The other 4 differ only in conditional headings and in links to topics that a target leaves out.',
-      'I also compared four HTML5 outputs built with Flare: they contain the same topics, apart from one that was created after the build. I have not yet built the Writerside output with the Writerside builder.',
+      'I also compared four HTML5 outputs built with Flare: they contain the same topics, apart from one that was created after the build.',
     ],
     closeHead: 'Is your team facing this move?',
     close: 'I know both sides: I have worked in Flare and introduced docs-as-code across a company. I am available at short notice for a permanent role, in Munich or remote.',
@@ -545,7 +545,7 @@ const de: typeof en = {
     testHead: 'Wie ich geprüft habe',
     test: [
       'Ich habe 29 Bücher aus 8 echten Flare-Projekten mit beibehaltenen Bedingungen gegen die Fassung verglichen, in der die Bedingungen aufgelöst sind. 25 sind identisch. Die anderen 4 weichen nur bei bedingten Überschriften ab und bei Links auf Topics, die ein Target weglässt.',
-      'Dazu habe ich vier mit Flare gebaute HTML5-Ausgaben verglichen: Sie enthalten dieselben Topics, bis auf eines, das erst nach dem Build entstand. Mit dem Writerside-Builder habe ich die Writerside-Ausgabe noch nicht gebaut.',
+      'Dazu habe ich vier mit Flare gebaute HTML5-Ausgaben verglichen: Sie enthalten dieselben Topics, bis auf eines, das erst nach dem Build entstand.',
     ],
     closeHead: 'Steht Ihr Team vor diesem Umstieg?',
     close: 'Ich kenne beide Seiten: Ich habe mit Flare gearbeitet und Docs-as-Code unternehmensweit eingeführt. Ich bin kurzfristig verfügbar für eine Festanstellung, in München oder remote.',

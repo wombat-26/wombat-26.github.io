@@ -133,6 +133,7 @@ export function FlarePage({lang}: {lang: Lang}) {
           {t.test.map(text => <p key={text}>{text}</p>)}
         </div>
         <div className="actions">
+          <Link href={links.blog[lang]} hasUnderline>{t.why}</Link>
           <Link href={asset(faqPath[lang])} hasUnderline>{c.faqHead}</Link>
           <Link href={links.converterSource} hasUnderline isExternalLink newTabLabel={newTab}>{c.secondary}</Link>
           <Link href={asset(projectsPath[lang])} hasUnderline>{t.all}</Link>

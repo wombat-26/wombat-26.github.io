@@ -14,7 +14,7 @@ MadCap Converter turns complete MadCap Flare projects into AsciiDoc books or Wri
 - [Source code and documentation](https://github.com/wombat-26/madcap-converter): command line use, targets, conditions, snippets
 - [Convert MadCap Flare to AsciiDoc or Writerside](https://quelltext-klartext.de/flare-to-asciidoc/): what becomes of topics, variables, snippets, conditions and targets, how to convert a project, what remains manual work ([German](https://quelltext-klartext.de/de/flare-nach-asciidoc/))
 - [Agent Skill](https://quelltext-klartext.de/skills/madcap-converter/SKILL.md): lets an AI agent run the converter on the command line; listed in the [ARD manifest](https://quelltext-klartext.de/.well-known/ard.json)
-- [FAQs about moving away from Flare](https://quelltext-klartext.de/faq/): what is carried over, Pandoc, where files go, running it locally, cost
+- [FAQs about MadCap Converter](https://quelltext-klartext.de/faq/): what is carried over, Pandoc, where files go, running it locally, cost
 
 ## Apple apps and tools
 

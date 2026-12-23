@@ -676,9 +676,10 @@ main > .hero {
   line-height: 0;
 }
 
-/* Signed on the right, below the closing mark */
+/* Signed on the right, above the closing mark */
 .tools-gain footer {
-  margin-block-start: calc(var(--mark) * 0.27 + 1.5rem);
+  margin-block-start: var(--space-sm);
+  padding-block-end: calc(var(--mark) * 0.27 + 0.75rem);
   text-align: end;
   font-size: var(--text-md);
   font-style: normal;
@@ -693,7 +694,7 @@ main > .hero {
 
 .tools-gain::after {
   content: '\201D';
-  inset: auto -0.035em calc(2.5rem - 0.1em) auto;
+  inset: auto -0.035em -0.1em auto;
 }
 
 /* German marks: the opening one sits low, the closing one is the English opening one */

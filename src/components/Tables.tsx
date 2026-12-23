@@ -9,7 +9,7 @@ type Project = Copy['index']['rows'][number];
 /** The projects that are tools for technical writers; all others are app projects. */
 const writingTools = ['converter', 'remargin'];
 
-export function ProjectTable({t, group, newTab, projects}: {t: Copy['index']; group: 'tools' | 'apps'; newTab: string; projects: string}) {
+export function ProjectTable({t, group, newTab, projects, converter}: {t: Copy['index']; group: 'tools' | 'apps'; newTab: string; projects: string; converter: string}) {
   return (
     <div className="projects">
       <Table<Project>
@@ -17,7 +17,7 @@ export function ProjectTable({t, group, newTab, projects}: {t: Copy['index']; gr
         idKey="id"
         density="spacious"
         columns={[
-          {key: 'name', header: t.cols.name, renderCell: p => <Link href={`${projects}#${p.id === 'converter' ? 'flareconverter' : p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
+          {key: 'name', header: t.cols.name, renderCell: p => <Link href={p.id === 'converter' ? converter : `${projects}#${p.id}`} weight="semibold" hasUnderline>{p.name}</Link>},
           {key: 'what', header: t.cols.what},
           {key: 'on', header: t.cols.on},
           {key: 'since', header: t.cols.since, renderCell: p => <span className="num">{p.since}</span>},

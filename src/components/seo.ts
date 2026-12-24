@@ -72,7 +72,7 @@ export function flareData(lang: Lang) {
 export const siteMetadata: Metadata = {
   metadataBase: new URL(origin),
   authors: [{name: 'Matthias Eckardt', url: origin}],
-  icons: {icon: [{url: '/favicon.ico', sizes: '48x48'}, {url: '/img/icon-192.png', sizes: '192x192', type: 'image/png'}], apple: '/img/apple-touch-icon.png'},
+  icons: {icon: [{url: '/favicon.ico?v=2', sizes: '48x48'}, {url: '/img/icon-192.png?v=2', sizes: '192x192', type: 'image/png'}], apple: '/img/apple-touch-icon.png?v=2'},
 };
 
 const person = `${origin}/#person`;

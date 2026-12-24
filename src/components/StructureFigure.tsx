@@ -40,6 +40,9 @@ const TREES: Record<'dita' | 'docbook', Row[]> = {
   ],
 };
 
+/** Sets **user interface texts** in semibold. */
+const withUi = (text: string) => text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
 const TOUR: Part[] = ['title', 'intro', 'step1', 'step2', 'step3', 'note'];
 const TOUR_STEP = 750; // six steps, so the tour ends within five seconds
 
@@ -91,10 +94,10 @@ export function StructureFigure({t}: {t: Copy['structure']}) {
           <p className="structure-title" {...mark('title')}>{t.topic.title}</p>
           <p {...mark('intro')}>{t.topic.intro}</p>
           <ol {...mark('steps')}>
-            <li {...mark('step1')}>{t.topic.steps[0]}</li>
-            <li {...mark('step2')}>{t.topic.steps[1]}</li>
+            <li {...mark('step1')}>{withUi(t.topic.steps[0])}</li>
+            <li {...mark('step2')}>{withUi(t.topic.steps[1])}</li>
             <li {...mark('step3')}>
-              {t.topic.steps[2]}
+              {withUi(t.topic.steps[2])}
               <p className="structure-note" {...mark('note')}>{t.topic.note}</p>
             </li>
           </ol>

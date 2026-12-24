@@ -88,6 +88,20 @@ const en = {
       {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Private prototype', href: ''},
     ],
   },
+  structure: {
+    head: 'Structured content is what I do every day',
+    lead: 'Since my time at censhare I have thought in topics, not in long documents: written once, reused in many publications, changed in one place. That is how I have written in MadCap Flare, in Schema ST4 and in other component content management systems (CCMS).',
+    reader: 'What readers see',
+    formats: 'Element tree in',
+    caption: 'One topic, two views. Point at a paragraph or an element to see what belongs together.',
+    reuse: 'Used in: admin guide, online help, quick start',
+    topic: {
+      title: 'Create a user',
+      intro: 'You create a user so that someone on the team can sign in.',
+      steps: ['Open Settings > Users.', 'Select New user.', 'Enter the email address and save.'],
+      note: 'The invitation is valid for 24 hours.',
+    },
+  },
   results: {
     head: 'What I have done in teams. The real ones, with people …',
     figure: 'A tree of linked tiles: touch one and every tile that depends on it rises after it',
@@ -416,6 +430,20 @@ const de: typeof en = {
       {id: 'mycologia', name: 'Mycologia', what: 'Öffnet zwei Pilzbücher, 1847 und 1855, Tafel für Tafel', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.de},
       {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Privater Prototyp', href: ''},
     ],
+  },
+  structure: {
+    head: 'Structured Content ist mein tägliches Brot',
+    lead: 'Seit meiner Zeit bei censhare denke ich in Topics statt in langen Dokumenten: einmal geschrieben, in vielen Publikationen wiederverwendet, an einer Stelle geändert. So sind meine Texte in MadCap Flare, in Schema ST4 und in anderen Redaktionssystemen (CCMS) entstanden.',
+    reader: 'Was Leser sehen',
+    formats: 'Elementbaum in',
+    caption: 'Ein Topic, zwei Ansichten. Zeigen Sie auf einen Absatz oder ein Element, dann sehen Sie, was zusammengehört.',
+    reuse: 'Verwendet in: Administratorhandbuch, Online-Hilfe, Schnelleinstieg',
+    topic: {
+      title: 'Benutzer anlegen',
+      intro: 'Sie legen einen Benutzer an, damit sich jemand aus dem Team anmelden kann.',
+      steps: ['Öffnen Sie Einstellungen > Benutzer.', 'Wählen Sie Neuer Benutzer.', 'Geben Sie die E-Mail-Adresse ein und speichern Sie.'],
+      note: 'Die Einladung ist 24 Stunden gültig.',
+    },
   },
   results: {
     head: 'Was ich in Teams erreicht habe. Den echten, mit Menschen …',

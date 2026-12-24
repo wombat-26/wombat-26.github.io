@@ -12,6 +12,7 @@ import {Particles} from './Particles';
 import {Facts, Head} from './Parts';
 import {ProjectTable} from './Tables';
 import {ResultsFigure} from './ResultsFigure';
+import {StructureFigure} from './StructureFigure';
 import {TeamFigure} from './TeamFigure';
 
 export function Site({lang}: {lang: Lang}) {
@@ -33,6 +34,13 @@ export function Site({lang}: {lang: Lang}) {
           </div>
           <div className="hero-sample">
             <Conversion t={t.converter} caption={<>{t.hero.sample} <a href="#flareconverter">{t.hero.sampleLink}</a></>} />
+          </div>
+        </section>
+
+        <section className="band" id="structured-content" aria-labelledby="structured-content-title">
+          <div className="wrap structure-intro">
+            <Head id="structured-content" title={t.structure.head}>{t.structure.lead}</Head>
+            <StructureFigure t={t.structure} />
           </div>
         </section>
 

@@ -98,7 +98,7 @@ const en = {
     topic: {
       title: 'Create a user',
       intro: 'You create a user so that someone on the team can sign in.',
-      steps: ['Open Settings > Users.', 'Select New user.', 'Enter the email address and save.'],
+      steps: ['Open **Settings > Users**.', 'Select **New user**.', 'Enter the email address and save.'],
       note: 'The invitation is valid for 24 hours.',
     },
   },
@@ -441,7 +441,7 @@ const de: typeof en = {
     topic: {
       title: 'Benutzer anlegen',
       intro: 'Sie legen einen Benutzer an, damit sich jemand aus dem Team anmelden kann.',
-      steps: ['Öffnen Sie Einstellungen > Benutzer.', 'Wählen Sie Neuer Benutzer.', 'Geben Sie die E-Mail-Adresse ein und speichern Sie.'],
+      steps: ['Öffnen Sie **Einstellungen > Benutzer**.', 'Wählen Sie **Neuer Benutzer**.', 'Geben Sie die E-Mail-Adresse ein und speichern Sie.'],
       note: 'Die Einladung ist 24 Stunden gültig.',
     },
   },

@@ -101,6 +101,8 @@ export function structuredData(lang: Lang) {
       {
         '@type': 'ProfilePage', '@id': `${url}#page`, url, name: t.title, description: t.description, inLanguage: lang,
         isPartOf: {'@id': `${origin}/#website`}, mainEntity: {'@id': person},
+        // Square, because Google crops the picture beside a search result to a square
+        primaryImageOfPage: {'@type': 'ImageObject', url: `${origin}/img/matthias-eckardt.webp`, width: 735, height: 735},
         hasPart: t.index.rows.map(row => ({'@id': `${origin}/#${row.id}`})),
       },
       app('converter', {

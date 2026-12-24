@@ -539,7 +539,9 @@ main > .hero {
   font-size: var(--text-sm);
 }
 
+/* As tall as the longer tree, so that switching the format moves nothing */
 .structure-tree {
+  min-height: calc(13 * (1lh + 2 * var(--space-2xs)) + 2 * var(--space-md) + 2px);
   list-style: none;
 }
 

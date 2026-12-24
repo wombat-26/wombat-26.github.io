@@ -67,7 +67,7 @@ const en = {
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
   hero: {
     head: ['Senior Technical Writer', 'for your software team.'],
-    lede: 'I introduced docs-as-code across a company and reduced the manual work on API changelogs. I am available at short notice for a permanent role, in Munich or remote. More than 11 years in software documentation, mostly for enterprise and SaaS, including API portals and release notes.',
+    lede: 'I introduced docs-as-code across a company and reduced the manual work on API changelogs. I am available at short notice for a permanent role, in Munich or remote. With more than 11 years in software documentation, mostly for enterprise and SaaS, including API portals and release notes.',
     projects: 'See my projects',
     primary: 'Write an email',
     secondary: 'Read my CV',

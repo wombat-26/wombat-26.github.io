@@ -432,7 +432,7 @@ const de: typeof en = {
     ],
   },
   structure: {
-    head: 'Structured Content ist mein tägliches Brot',
+    head: 'Strukturierte Inhalte sind mein tägliches Brot',
     lead: 'Seit meiner Zeit bei censhare denke ich in Topics statt in langen Dokumenten: einmal geschrieben, in vielen Publikationen wiederverwendet, an einer Stelle geändert. So sind meine Texte in MadCap Flare, in Schema ST4 und in anderen Redaktionssystemen (CCMS) entstanden.',
     reader: 'Was Leser sehen',
     formats: 'Elementbaum in',

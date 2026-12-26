@@ -179,6 +179,7 @@ export function Projects({lang}: {lang: Lang}) {
               </dl>
               <div className="actions">
                 <Button label={t.moon.primary} href={links.moonDownload} {...ext} />
+                <Link href={links.moonStoreTv[lang]} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.moon.tv}</Link>
                 <Link href={links.moonSource} hasUnderline isExternalLink newTabLabel={t.newTab}>{t.moon.secondary}</Link>
               </div>
             </div>

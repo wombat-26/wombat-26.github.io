@@ -26,7 +26,12 @@ export function ProjectTable({t, group, newTab, projects, converter}: {t: Copy['
             header: t.cols.get,
             renderCell: p => p.href.startsWith('#')
               ? <Link href={`${projects}${p.href}`} hasUnderline>{p.get}</Link>
-              : p.href ? <Link href={p.href} isExternalLink newTabLabel={newTab} hasUnderline>{p.get}</Link> : p.get,
+              : p.href ? (
+                <span className="get">
+                  <Link href={p.href} isExternalLink newTabLabel={newTab} hasUnderline>{p.get}</Link>
+                  {p.also && <Link href={p.also.href} isExternalLink newTabLabel={newTab} hasUnderline>{p.also.get}</Link>}
+                </span>
+              ) : p.get,
           },
         ]}
       />

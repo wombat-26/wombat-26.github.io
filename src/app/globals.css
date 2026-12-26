@@ -426,6 +426,13 @@ main > .hero {
   word-break: normal;
 }
 
+/* Two addresses for one project, one below the other */
+.projects .get {
+  display: inline-grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
 /* Converter */
 
 .conversion {

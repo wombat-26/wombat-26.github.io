@@ -14,6 +14,10 @@ export const links = {
   converterLocal: 'https://github.com/wombat-26/madcap-converter#web-app',
   moonDownload: 'https://github.com/wombat-26/MoonToolX/releases/latest',
   moonSource: 'https://github.com/wombat-26/MoonToolX',
+  moonStoreTv: {
+    en: 'https://apps.apple.com/app/id6849630233?platform=tv',
+    de: 'https://apps.apple.com/de/app/id6849630233?platform=tv',
+  },
   mycologiaSource: 'https://github.com/wombat-26/Mycologia',
   mycologiaStore: {
     en: 'https://apps.apple.com/app/mycologia/id6848523565',
@@ -83,7 +87,7 @@ const en = {
       {id: 'converter', name: 'MadCap Converter', what: 'Turns MadCap Flare projects into AsciiDoc or Writerside', on: 'Web, command line', since: '2024', get: 'Open the app', href: links.converterApp},
       {id: 'remargin', name: 'ReMargin', what: 'Shows gaps and overlong sentences in your own text, without rewriting it', on: 'macOS (PopClip)', since: '2026', get: 'Set up', href: '#remargin-start'},
       {id: 'eintracht', name: 'EintrachtHeute', what: 'Shows every Eintracht Frankfurt match since 1960', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.eintrachtStore},
-      {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 26, tvOS 26', since: '2026', get: 'Download', href: links.moonDownload},
+      {id: 'moon', name: 'MoonToolX', what: 'Gives the distance to the Moon, to the second', on: 'macOS 26, tvOS 26', since: '2026', get: 'Download', href: links.moonDownload, also: {get: 'Apple TV', href: links.moonStoreTv.en}},
       {id: 'mycologia', name: 'Mycologia', what: 'Opens two mushroom folios, 1847 and 1855, plate by plate', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.en},
       {id: 'burstmanager', name: 'BurstManager', what: 'Scores processes and suggests a priority for each', on: 'macOS', since: '2025', get: 'Private prototype', href: ''},
     ],
@@ -241,7 +245,7 @@ const en = {
   },
   moon: {
     head: 'How far away the Moon is now',
-    lead: 'MoonToolX shows this number on the Mac, next to the Moon as it stands in your sky.',
+    lead: 'MoonToolX shows this number on the Mac and on Apple TV, next to the Moon as it stands in your sky.',
     fixed: 'On 28 November 2026 at 09:13:02, Munich time',
     live: 'Now, from the centre of the Earth to the centre of the Moon',
     near: 'Nearest, next 12 months',
@@ -255,6 +259,7 @@ const en = {
       ['Seven languages', 'English, German, Spanish, French, Italian, Dutch, Japanese'],
     ],
     primary: 'Download for macOS 26 or later',
+    tv: 'Apple TV version in the App Store',
     secondary: 'Source on GitHub',
   },
   mycologia: {
@@ -426,7 +431,7 @@ const de: typeof en = {
       {id: 'converter', name: 'MadCap Converter', what: 'Wandelt MadCap-Flare-Projekte in AsciiDoc oder Writerside um', on: 'Web, Kommandozeile', since: '2024', get: 'App öffnen', href: links.converterApp},
       {id: 'remargin', name: 'ReMargin', what: 'Zeigt Lücken und zu lange Sätze im eigenen Text, ohne ihn umzuschreiben', on: 'macOS (PopClip)', since: '2026', get: 'Einrichten', href: '#remargin-start'},
       {id: 'eintracht', name: 'EintrachtHeute', what: 'Zeigt alle Spiele von Eintracht Frankfurt seit 1960', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.eintrachtStore},
-      {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 26, tvOS 26', since: '2026', get: 'Download', href: links.moonDownload},
+      {id: 'moon', name: 'MoonToolX', what: 'Nennt die Entfernung zum Mond, auf die Sekunde genau', on: 'macOS 26, tvOS 26', since: '2026', get: 'Download', href: links.moonDownload, also: {get: 'Apple TV', href: links.moonStoreTv.de}},
       {id: 'mycologia', name: 'Mycologia', what: 'Öffnet zwei Pilzbücher, 1847 und 1855, Tafel für Tafel', on: 'iPhone, iPad', since: '2026', get: 'App Store', href: links.mycologiaStore.de},
       {id: 'burstmanager', name: 'BurstManager', what: 'Bewertet Prozesse und schlägt eine Priorität vor', on: 'macOS', since: '2025', get: 'Privater Prototyp', href: ''},
     ],
@@ -584,7 +589,7 @@ const de: typeof en = {
   },
   moon: {
     head: 'So weit ist der Mond gerade entfernt',
-    lead: 'MoonToolX zeigt diese Zahl auf dem Mac, daneben den Mond, wie er am Himmel steht.',
+    lead: 'MoonToolX zeigt diese Zahl auf dem Mac und auf Apple TV, daneben den Mond, wie er am Himmel steht.',
     fixed: 'Am 28. November 2026 um 09:13:02 Uhr',
     live: 'Jetzt, vom Erdmittelpunkt zum Mondmittelpunkt',
     near: 'Kleinste in 12 Monaten',
@@ -598,6 +603,7 @@ const de: typeof en = {
       ['Sieben Sprachen', 'Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Japanisch'],
     ],
     primary: 'Download für macOS 26 oder neuer',
+    tv: 'Version für Apple TV im App Store',
     secondary: 'Quellcode auf GitHub',
   },
   mycologia: {

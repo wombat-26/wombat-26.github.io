@@ -112,7 +112,7 @@ export function structuredData(lang: Lang) {
       }),
       app('remargin', {applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS', downloadUrl: links.remarginDownload, sameAs: [links.remargin.en, links.remargin.de], softwareVersion: '1.4', softwareRequirements: 'PopClip 2026.7.1 or later', inLanguage: ['en', 'de'], offers: free}),
       app('eintracht', {applicationCategory: 'SportsApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.eintrachtStore, sameAs: links.eintrachtStore, inLanguage: ['de', 'en', 'fr', 'tr'], offers: free}),
-      app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 26 or later, tvOS 26 or later', downloadUrl: links.moonDownload, sameAs: links.moonSource, license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
+      app('moon', {applicationCategory: 'EducationalApplication', operatingSystem: 'macOS 26 or later, tvOS 26 or later', downloadUrl: links.moonDownload, installUrl: links.moonStoreTv[lang], sameAs: [links.moonStoreTv[lang], links.moonSource], license: 'https://www.gnu.org/licenses/gpl-3.0.html', inLanguage: ['en', 'de', 'es', 'fr', 'it', 'nl', 'ja'], offers: free}),
       app('mycologia', {applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', installUrl: links.mycologiaStore[lang], sameAs: [links.mycologiaStore.de, links.mycologiaSource], inLanguage: ['en', 'de']}),
       app('burstmanager', {applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS', softwareVersion: '1.1.0', creativeWorkStatus: 'Prototype'}),
       {

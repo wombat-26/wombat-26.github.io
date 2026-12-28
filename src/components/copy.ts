@@ -65,7 +65,7 @@ const en = {
   title: 'Matthias Eckardt: Senior Technical Writer, Munich or remote',
   shareTitle: 'Matthias Eckardt: technical writer seeking a permanent role, Munich or remote',
   description:
-    'Senior technical writer seeking a permanent role in Munich or remote, available at short notice. Over 11 years: docs-as-code, API portals, release notes.',
+    'Senior technical writer in Munich, Germany, seeking a permanent role there or remote. Over 11 years: docs-as-code, API portals, documentation engineering.',
   skip: 'Skip to content',
   nav: {label: 'Main', tools: 'Technical writing tools', toolsShort: 'Tools', apps: 'App projects', appsShort: 'Apps', blog: 'Blog', contact: 'Contact', cv: 'CV', other: 'Deutsch', otherHref: '/de/', otherLang: 'de'},
   cv: 'https://quelltext-klartext.de/me/cv-english.html',
@@ -122,7 +122,7 @@ const en = {
     head: 'More than writing',
     lead: 'My title has always been Technical Writer. Much of the work went further, into areas that other teams give job titles of their own.',
     rows: [
-      ['Docs tooling and CI/CD', 'Docs in Git, built and checked in the pipeline, and tools of my own such as MadCap Converter (often called documentation engineering)'],
+      ['Docs tooling and CI/CD', 'Docs in Git, built and checked in the pipeline, and tools of my own such as MadCap Converter (the work of a documentation engineer)'],
       ['Structure for large doc sets', 'Topics, tables of contents, variants and conditions that hold up across products and targets (information architecture)'],
       ['API docs for developers', 'API portals and changelogs generated from OpenAPI (developer documentation)'],
       ['UX copy', 'In the product team I like to review the texts in the interface, so that labels, error messages, hints and the manual use the same words (UX writing)'],
@@ -392,7 +392,7 @@ const en = {
   },
   close: {
     head: 'Hiring a technical writer?',
-    lead: 'Write to me. I am available at short notice for a permanent role, in Munich or remote. I build with Swift, TypeScript and Python, and with Claude Code.',
+    lead: 'Write to me. I am available at short notice for a permanent role, in Munich, Germany, or remote. I am open to roles as a documentation engineer or information architect, and as a senior, staff or principal technical writer. I build with Swift, TypeScript and Python, and with Claude Code.',
     email: 'Write an email',
     primary: 'Read my CV',
     figure: 'A British Shorthair cat, sitting with its tail round its paws; its head follows the pointer',
@@ -409,7 +409,7 @@ const de: typeof en = {
   title: 'Matthias Eckardt: Senior Technical Writer, München oder remote',
   shareTitle: 'Matthias Eckardt: Technical Writer sucht Festanstellung, München oder remote',
   description:
-    'Senior Technical Writer sucht Festanstellung in München oder remote, kurzfristig verfügbar. Über 11 Jahre: Docs-as-Code, API-Portale, Release Notes.',
+    'Senior Technical Writer in München, Deutschland, sucht Festanstellung vor Ort oder remote. Über 11 Jahre: Docs-as-Code, API-Portale, Documentation Engineering.',
   skip: 'Zum Inhalt springen',
   nav: {label: 'Hauptnavigation', tools: 'Technical Writing Tools', toolsShort: 'Tools', apps: 'App-Projekte', appsShort: 'Apps', blog: 'Blog', contact: 'Kontakt', cv: 'Lebenslauf', other: 'English', otherHref: '/', otherLang: 'en'},
   cv: 'https://quelltext-klartext.de/me/',
@@ -466,7 +466,7 @@ const de: typeof en = {
     head: 'Mehr als Schreiben',
     lead: 'Mein Titel war immer Technical Writer. Vieles an der Arbeit ging darüber hinaus, in Bereiche, für die andere Teams eigene Jobtitel haben.',
     rows: [
-      ['Doku-Werkzeuge und CI/CD', 'Doku in Git, in der Pipeline gebaut und geprüft, dazu eigene Werkzeuge wie MadCap Converter (oft Documentation Engineering genannt)'],
+      ['Doku-Werkzeuge und CI/CD', 'Doku in Git, in der Pipeline gebaut und geprüft, dazu eigene Werkzeuge wie MadCap Converter (die Arbeit eines Documentation Engineers)'],
       ['Struktur für große Doku-Bestände', 'Topics, Inhaltsverzeichnisse, Varianten und Bedingungen, die über Produkte und Targets hinweg tragen (Informationsarchitektur)'],
       ['API-Doku für Entwickler', 'API-Portale und aus OpenAPI erzeugte Changelogs (Entwicklerdokumentation)'],
       ['UX Copy', 'Im Produktteam schaue ich gern auf die Texte der Oberfläche, damit Beschriftungen, Fehlermeldungen, Hinweise und das Handbuch dieselben Begriffe verwenden (UX Writing)'],
@@ -736,7 +736,7 @@ const de: typeof en = {
   },
   close: {
     head: 'Stelle zu besetzen?',
-    lead: 'Schreiben Sie mir. Ich bin kurzfristig für eine Festanstellung verfügbar, in München oder remote. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
+    lead: 'Schreiben Sie mir. Ich bin kurzfristig für eine Festanstellung verfügbar, in München oder remote. Ich bin offen für Stellen als Documentation Engineer, als Information Architect und als Senior, Staff oder Principal Technical Writer. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
     email: 'E-Mail schreiben',
     primary: 'Lebenslauf lesen',
     figure: 'Eine sitzende Britisch-Kurzhaar-Katze, den Schwanz um die Pfoten gelegt; ihr Kopf folgt dem Mauszeiger',

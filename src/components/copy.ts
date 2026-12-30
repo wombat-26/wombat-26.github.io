@@ -392,7 +392,7 @@ const en = {
   },
   close: {
     head: 'Hiring a technical writer?',
-    lead: 'Write to me. I am available at short notice for a permanent role, in Munich, Germany, or remote. I am open to roles as a documentation engineer and as a senior, staff or principal technical writer. I build with Swift, TypeScript and Python, and with Claude Code.',
+    lead: 'Write to me. I am available at short notice for a permanent role, in Munich, Germany, or remote. I am open to roles as a documentation engineer and as a senior, staff or principal technical writer. I build with Swift, TypeScript and Python, and with Claude Code. Is AI more than ChatGPT to you? Then you have come to the right person: I have been using Claude for over three years.',
     email: 'Write an email',
     primary: 'Read my CV',
     figure: 'A British Shorthair cat, sitting with its tail round its paws; its head follows the pointer',
@@ -736,7 +736,7 @@ const de: typeof en = {
   },
   close: {
     head: 'Stelle zu besetzen?',
-    lead: 'Schreiben Sie mir. Ich bin kurzfristig für eine Festanstellung verfügbar, in München oder remote. Ich bin offen für Stellen als Documentation Engineer und als Senior, Staff oder Principal Technical Writer. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code.',
+    lead: 'Schreiben Sie mir. Ich bin kurzfristig für eine Festanstellung verfügbar, in München oder remote. Ich bin offen für Stellen als Documentation Engineer und als Senior, Staff oder Principal Technical Writer. Ich entwickle mit Swift, TypeScript und Python, und mit Claude Code. KI ist für Sie mehr als ChatGPT? Dann sind Sie bei mir richtig: Ich nutze Claude seit über drei Jahren.',
     email: 'E-Mail schreiben',
     primary: 'Lebenslauf lesen',
     figure: 'Eine sitzende Britisch-Kurzhaar-Katze, den Schwanz um die Pfoten gelegt; ihr Kopf folgt dem Mauszeiger',

@@ -5,6 +5,7 @@ import {asset, copy, type Lang} from './copy';
 import {Contact} from './Contact';
 import {Frame} from './Frame';
 import {Particles} from './Particles';
+import {Year} from './Year';
 import {legal, legalPath, owner, type LegalPage} from './legal';
 
 /** Kept out of search results, so that the postal address does not turn up there. */
@@ -46,6 +47,7 @@ export function Legal({lang, page}: {lang: Lang; page: LegalPage}) {
           </section>
         ))}
         {t.date && <p className="legal-date">{t.date}</p>}
+        {page === 'privacy' && <p className="legal-date">© <Year built={new Date().getFullYear()} /> {owner.name}</p>}
       </article>
     </Frame>
   );

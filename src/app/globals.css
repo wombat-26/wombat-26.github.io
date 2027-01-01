@@ -1927,6 +1927,10 @@ main > .hero {
   font-size: var(--text-sm);
 }
 
+.legal-date + .legal-date {
+  margin-block-start: var(--space-xs);
+}
+
 /* German words run longer; one step smaller keeps the second sentence on one line. */
 :lang(de) main h1 {
   font-size: clamp(2.25rem, 1.3rem + 3.2vw, 3.625rem);

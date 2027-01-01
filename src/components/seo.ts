@@ -8,7 +8,7 @@ const languages = {en: home.en, de: home.de, 'x-default': home.en};
 
 export function homeMetadata(lang: Lang): Metadata {
   const {title, shareTitle, description} = copy[lang]; // shareTitle: link cards (LinkedIn etc.)
-  const image = {url: `/img/senior-technical-writer-${lang}.png`, width: 1200, height: 630, alt: shareTitle};
+  const image = {url: `/img/technical-writer-job-${lang}.png`, width: 1200, height: 630, alt: shareTitle};
   return {
     title,
     description,
@@ -24,7 +24,7 @@ export function homeMetadata(lang: Lang): Metadata {
 
 /** Link cards for the pages beside the start page. */
 export function pageOpenGraph(lang: Lang, path: string, title: string, description: string): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const image = {url: `/img/senior-technical-writer-${lang}.png`, width: 1200, height: 630, alt: copy[lang].shareTitle};
+  const image = {url: `/img/technical-writer-job-${lang}.png`, width: 1200, height: 630, alt: copy[lang].shareTitle};
   return {
     openGraph: {type: 'website', url: path, siteName: 'Matthias Eckardt', title, description, images: [image], locale: lang === 'en' ? 'en_GB' : 'de_DE'},
     twitter: {card: 'summary_large_image', title, description, images: [image]},
